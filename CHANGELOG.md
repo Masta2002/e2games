@@ -1,7 +1,10 @@
 # Changelog
 
-## 0.7.009
+## 0.7.010
 
+- Little Wanderers and Turning Rings start with the level choice: any level reached so far, or
+  the unfinished one to go on with. MENU brings the choice back during a game.
+- Arrow Escape: BLUE chooses the level (it used to start again from level 1).
 - Turning Rings: fixed a crash on the receiver when a ring was chosen or turned (a name the game
   used was one Enigma2 keeps for its own screens).
 

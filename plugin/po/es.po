@@ -2330,3 +2330,19 @@ msgstr "ARRIBA / ABAJO: elegir anillo"
 
 msgid "YELLOW: start the puzzle again"
 msgstr "AMARILLO: empezar de nuevo"
+
+msgid "BLUE: choose the level"
+msgstr "AZUL: elegir el nivel"
+
+msgid "Choose the level"
+msgstr "Elegir el nivel"
+
+#, python-format
+msgid "LEFT / RIGHT: choose the level (1-%d)"
+msgstr "IZQUIERDA / DERECHA: elegir nivel (1-%d)"
+
+msgid "MENU: choose the level"
+msgstr "MENU: elegir el nivel"
+
+msgid "Press OK to go on"
+msgstr "Pulsa OK para continuar"

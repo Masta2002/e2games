@@ -2330,3 +2330,19 @@ msgstr "UPP / NER: välj en ring"
 
 msgid "YELLOW: start the puzzle again"
 msgstr "GUL: börja om pusslet"
+
+msgid "BLUE: choose the level"
+msgstr "BLÅ: välj nivå"
+
+msgid "Choose the level"
+msgstr "Välj nivå"
+
+#, python-format
+msgid "LEFT / RIGHT: choose the level (1-%d)"
+msgstr "VÄNSTER / HÖGER: välj nivå (1-%d)"
+
+msgid "MENU: choose the level"
+msgstr "MENU: välj nivå"
+
+msgid "Press OK to go on"
+msgstr "Tryck OK för att fortsätta"

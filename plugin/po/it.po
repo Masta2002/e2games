@@ -2331,3 +2331,19 @@ msgstr "SU / GIÙ: scegli un anello"
 
 msgid "YELLOW: start the puzzle again"
 msgstr "GIALLO: ricomincia il rompicapo"
+
+msgid "BLUE: choose the level"
+msgstr "BLU: scegli il livello"
+
+msgid "Choose the level"
+msgstr "Scegli il livello"
+
+#, python-format
+msgid "LEFT / RIGHT: choose the level (1-%d)"
+msgstr "SINISTRA / DESTRA: scegli il livello (1-%d)"
+
+msgid "MENU: choose the level"
+msgstr "MENU: scegli il livello"
+
+msgid "Press OK to go on"
+msgstr "Premi OK per continuare"

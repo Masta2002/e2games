@@ -62,7 +62,7 @@ def openArrows(session):
 
 class E2Arrows(Screen, HelpableScreen):
 	def __init__(self, session):
-		self.colorKeys = {"green": _("GREEN: hint"), "yellow": _("YELLOW: start the level again"), "blue": _("BLUE: new game from level 1")}
+		self.colorKeys = {"green": _("GREEN: hint"), "yellow": _("YELLOW: start the level again"), "blue": _("BLUE: choose the level")}
 		data = loadSettings()
 		self.bestLevel = int(data.get("best", 0))
 		saved, extra = gamesave.restore("arrows", ae, ae.Game)
@@ -157,9 +157,10 @@ class E2Arrows(Screen, HelpableScreen):
 		self["colorActions"] = HelpableActionMap(self, "ColorActions", {
 			"green": (self.keyHint, _("Hint")),
 			"yellow": (self.keyRestart, _("Start the level again")),
-			"blue": (self.keyNewGame, _("New game from level 1")),
+			"blue": (self.keyChoose, _("Choose the level")),
 		}, -1)
 
+		self.choosing = None         # the level being chosen (BLUE)
 		self.moving = None           # (cells it goes through, step, start time)
 		self.flash = None            # (arrow, until)
 		self.hinted = None
@@ -196,12 +197,24 @@ class E2Arrows(Screen, HelpableScreen):
 
 	# ---- keys -----------------------------------------------------------
 	def keyMove(self, dx, dy):
+		if self.choosing is not None:
+			top = max(self.bestLevel, self.game.best, self.game.level - 1) + 1
+			self.choosing = (self.choosing - 1 + (dx or -dy)) % top + 1
+			self.draw()
+			return
 		if self.game.state == self.game.PLAY:
 			self.game.move(dx, dy)
 			self.draw()
 
 	def keyOk(self):
 		game = self.game
+		if self.choosing is not None:
+			level, self.choosing = self.choosing, None
+			if level == game.level and game.state == game.PLAY:
+				self.draw()                 # the same level: go on with it
+			else:
+				self.goLevel(lambda: game.new_level(level))
+			return
 		if self.moving is not None:
 			self.finishMove()
 		if game.state == game.CLEARED:
@@ -228,17 +241,21 @@ class E2Arrows(Screen, HelpableScreen):
 		self.draw()
 
 	def keyHint(self):
-		if self.game.state == self.game.PLAY and self.moving is None:
+		if self.game.state == self.game.PLAY and self.moving is None and self.choosing is None:
 			self.hinted = self.game.hint()
 			if self.hinted is not None:
 				self.game.cursor = self.hinted.head()
 			self.draw()
 
 	def keyRestart(self):
+		self.choosing = None
 		self.goLevel(self.game.restart)
 
-	def keyNewGame(self):
-		self.goLevel(lambda: self.game.new_level(1))
+	def keyChoose(self):
+		"""Choose a level: any level up to the one after the best cleared
+		(BLUE again goes back to the game)."""
+		self.choosing = self.game.level if self.choosing is None else None
+		self.draw()
 
 	def goLevel(self, change):
 		"""Change the level; a board of another size opens the screen again."""
@@ -352,7 +369,10 @@ class E2Arrows(Screen, HelpableScreen):
 		if game.hints:
 			lines.append(_("Hints used: %d") % game.hints)
 		self.setText("info", "\n".join(lines))
-		if game.state == game.CLEARED and self.moving is None:
+		if self.choosing is not None:
+			top = max(self.bestLevel, game.best, game.level - 1) + 1
+			msg = _("Level %d") % self.choosing + "\n" + _("LEFT / RIGHT: choose the level (1-%d)") % top + "\n" + _("Press OK to start")
+		elif game.state == game.CLEARED and self.moving is None:
 			msg = _("Level %d cleared!") % game.level + "\n" + _("Press OK for the next level")
 		elif game.state == game.OVER:
 			msg = _("No hearts left") + "\n" + _("Press OK to try the level again")

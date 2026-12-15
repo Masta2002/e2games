@@ -2331,3 +2331,19 @@ msgstr "ΠΑΝΩ / ΚΑΤΩ: διάλεξε δαχτυλίδι"
 
 msgid "YELLOW: start the puzzle again"
 msgstr "ΚΙΤΡΙΝΟ: ξεκίνα ξανά το γρίφο"
+
+msgid "BLUE: choose the level"
+msgstr "ΜΠΛΕ: διάλεξε επίπεδο"
+
+msgid "Choose the level"
+msgstr "Διάλεξε επίπεδο"
+
+#, python-format
+msgid "LEFT / RIGHT: choose the level (1-%d)"
+msgstr "ΑΡΙΣΤΕΡΑ / ΔΕΞΙΑ: διάλεξε επίπεδο (1-%d)"
+
+msgid "MENU: choose the level"
+msgstr "MENU: διάλεξε επίπεδο"
+
+msgid "Press OK to go on"
+msgstr "Πάτα OK για να συνεχίσεις"

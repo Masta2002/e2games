@@ -148,7 +148,7 @@ class E2Wanderers(Screen, HelpableScreen):
 			self["skill%d" % i] = Label("%d  %s" % (i + 1, skillName(skill)))
 			self["count%d" % i] = Label("")
 		self["title"].setText(_("Little Wanderers"))
-		self["help"] = Label(_("Arrows: move the pointer, OK: give the job, 1-8 or CH+ / CH-: choose the job"))
+		self["help"] = Label(_("Arrows: move the pointer, OK: give the job, 1-8 or CH+ / CH-: choose the job") + "\n" + _("MENU: choose the level"))
 		keyLabels(self, self.colorKeys)
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {
@@ -161,6 +161,9 @@ class E2Wanderers(Screen, HelpableScreen):
 			"up": (self.keyHelpOnly, _("Move the pointer (hold down)")),
 			"down": (self.keyHelpOnly, _("Move the pointer (hold down)")),
 		}, -1)
+		self["menuActions"] = HelpableActionMap(self, "MenuActions", {
+			"menu": (self.keyMenu, _("Choose the level")),
+		}, -1)
 		self["colorActions"] = HelpableActionMap(self, "ColorActions", {
 			"red": (self.keyPause, _("Pause")),
 			"green": (self.keyFast, _("Fast forward")),
@@ -169,18 +172,24 @@ class E2Wanderers(Screen, HelpableScreen):
 		}, -1)
 
 		data = loadSettings()
-		self.game = we.Game(reached=int(data.get("reached", 0)), best=data.get("best", {}))
-		self.paused = False
+		self.reached = int(data.get("reached", 0))
+		self.best = data.get("best", {})
+		self.game = we.Game(reached=self.reached, best=self.best)
+		self.saved = None            # a level left unfinished last time
 		saved, extra = gamesave.restore("wanderers", we, we.Game)
 		if saved is not None and saved.state == saved.PLAY:
 			saved.reached = max(saved.reached, self.game.reached)
 			saved.best = self.game.best
-			self.game = saved            # the level you left last time, waiting paused
-			self.paused = True
+			self.saved = saved
+			self.game = saved
 			if extra:
 				self.px_, self.py_ = extra.get("pointer", (FIELD_W / 2.0, FIELD_H / 2.0))
 		if not hasattr(self, "px_"):
 			self.px_, self.py_ = FIELD_W / 2.0, FIELD_H / 2.0
+		self.paused = False
+		# first the level is chosen (the one left unfinished, if any, or the highest reached)
+		self.choosing = True
+		self.choice = self.game.number
 		self.fast = False
 		self.nukeAsked = -100.0
 		self.held = {}
@@ -229,14 +238,49 @@ class E2Wanderers(Screen, HelpableScreen):
 			eActionMap.getInstance().unbindAction("", self.rawKey)
 			self.keysBound = False
 		self.store()
-		game = self.game
-		if game.state == game.PLAY:
+		game = self.saved if self.choosing else self.game
+		if game is not None and game.state == game.PLAY:
 			gamesave.store("wanderers", game, we, {"pointer": [self.px_, self.py_]})
 		else:
 			gamesave.forget("wanderers")
 
 	def store(self):
-		saveSettings({"reached": self.game.reached, "best": self.game.best})
+		self.reached = max(self.reached, self.game.reached)
+		saveSettings({"reached": self.reached, "best": self.game.best})
+
+	# ---- choosing the level ----------------------------------------------
+	def keyMenu(self):
+		"""Back to choosing the level; an unfinished level can be continued."""
+		if self.choosing:
+			return
+		game = self.game
+		self.store()
+		self.saved = game if game.state == game.PLAY and game.ticks > 0 else None
+		self.choosing = True
+		self.choice = game.number
+		self.paused = False
+		self.draw()
+
+	def chooseLevel(self, step):
+		self.choice = (self.choice + step) % (self.reached + 1)
+		if self.saved is not None and self.choice == self.saved.number:
+			self.game = self.saved
+		else:
+			self.game = we.Game(reached=self.reached, best=self.game.best)
+			self.game.number = self.game.start_level = self.choice
+			self.game.load(self.choice)
+		self.newLevelShown()
+		self.draw()
+
+	def startChosen(self):
+		self.choosing = False
+		if self.saved is not None and self.game is self.saved:
+			self.lastTick = monotonic()      # go on where it was left
+		else:
+			self.game.start()
+			self.saved = None
+		self.newLevelShown()
+		self.draw()
 
 	def newLevelShown(self):
 		"""A new level (or the same one again): forget what was drawn on it."""
@@ -249,7 +293,7 @@ class E2Wanderers(Screen, HelpableScreen):
 
 	# ---- keys -----------------------------------------------------------
 	def keyPause(self):
-		if self.game.state == self.game.PLAY:
+		if self.game.state == self.game.PLAY and not self.choosing:
 			self.paused = not self.paused
 			self.held.clear()
 			self.lastTick = monotonic()
@@ -261,7 +305,7 @@ class E2Wanderers(Screen, HelpableScreen):
 
 	def keyRestart(self):
 		game = self.game
-		if game.state == game.TITLE:
+		if game.state == game.TITLE or self.choosing:
 			return
 		game.restart()
 		self.paused = False
@@ -270,7 +314,7 @@ class E2Wanderers(Screen, HelpableScreen):
 
 	def keyNuke(self):
 		now = monotonic()
-		if self.game.state != self.game.PLAY:
+		if self.game.state != self.game.PLAY or self.choosing:
 			return
 		if now - self.nukeAsked < 1.5:
 			self.game.nuke()
@@ -299,15 +343,11 @@ class E2Wanderers(Screen, HelpableScreen):
 				self.heldSince[key] = now
 			if not first:
 				return 1
-			if game.state == game.TITLE:
+			if self.choosing:
 				if key in KEY_OK:
-					game.start()
-					self.paused = False
-					self.newLevelShown()
-				elif key in (KEY_LEFT, KEY_RIGHT):
-					game.choose_level(1 if key == KEY_RIGHT else -1)
-					self.newLevelShown()
-				self.draw()
+					self.startChosen()
+				elif key in (KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN):
+					self.chooseLevel(1 if key in (KEY_RIGHT, KEY_UP) else -1)
 				return 1
 			if game.state == game.DONE:
 				if key in KEY_OK:
@@ -364,14 +404,14 @@ class E2Wanderers(Screen, HelpableScreen):
 		gliding = [k for k in (KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN) if k in self.held and now - self.heldSince.get(k, now) >= HOLD]
 		dx = (1 if KEY_RIGHT in gliding else 0) - (1 if KEY_LEFT in gliding else 0)
 		dy = (1 if KEY_DOWN in gliding else 0) - (1 if KEY_UP in gliding else 0)
-		if (dx or dy) and self.game.state == self.game.PLAY:
+		if (dx or dy) and self.game.state == self.game.PLAY and not self.choosing:
 			since = min(self.heldSince.get(k, now) for k in gliding)
 			speed = SPEED_FAST if now - since > 1.2 else SPEED
 			self.px_ = max(0.0, min(FIELD_W - 1.0, self.px_ + dx * speed * dt))
 			self.py_ = max(0.0, min(FIELD_H - 1.0, self.py_ + dy * speed * dt))
 		game = self.game
 		self.banner = max(0.0, self.banner - dt)
-		if not self.paused and game.state == game.PLAY:
+		if not self.paused and not self.choosing and game.state == game.PLAY:
 			before = game.state
 			game.update(dt, FAST if self.fast else 1)
 			if game.state != before:
@@ -426,7 +466,7 @@ class E2Wanderers(Screen, HelpableScreen):
 			self["bg"].instance.setPixmap(self.pic(bg))
 		self.drawPatches()
 		# the wanderers keep their widget while they are on the playfield
-		items = game.visible() if game.state != game.TITLE else []
+		items = game.visible() if game.state == game.PLAY or game.state == game.DONE else []
 		keys = set(k for k, p, x, y in items)
 		for k in list(self.slots):
 			if k not in keys:
@@ -461,7 +501,7 @@ class E2Wanderers(Screen, HelpableScreen):
 				self.drawn[name] = None
 				self[name].hide()
 		# the pointer: green over a wanderer who can take the job
-		if game.state == game.PLAY:
+		if game.state == game.PLAY and not self.choosing:
 			w = game.at(self.px_, self.py_, game.skill)
 			on = w is not None and game.can_take(w, game.skill) and game.skills[game.skill] > 0
 			self.place("pointer", "pointer_on" if on else "pointer", int(self.px_) - POINTER // 2, int(self.py_) - POINTER // 2)
@@ -482,12 +522,12 @@ class E2Wanderers(Screen, HelpableScreen):
 			self.drawn["mark"] = mark
 			self["skillMark"].instance.move(ePoint(self.px(SIDE_X - 4), self.px(mark)))
 
-		if game.state == game.TITLE:
+		if self.choosing:
 			msg = _("Little Wanderers") + "\n" + "%s %d: %s" % (_("Level"), game.number + 1, levelName(game.number)) + "\n"
 			msg += _("Bring %d of %d home") % (lv["need"], lv["count"]) + "\n"
-			if game.reached > 0:
-				msg += _("Start level: %d (LEFT / RIGHT)") % (game.start_level + 1) + "\n"
-			msg += _("Press OK to start")
+			if self.reached > 0:
+				msg += _("LEFT / RIGHT: choose the level (1-%d)") % (self.reached + 1) + "\n"
+			msg += _("Press OK to go on") if game is self.saved else _("Press OK to start")
 		elif game.state == game.DONE:
 			msg = (_("Well done!") if game.result else _("Not enough this time.")) + "\n"
 			msg += _("%d of %d home (%d needed)") % (game.saved, lv["count"], lv["need"]) + "\n"

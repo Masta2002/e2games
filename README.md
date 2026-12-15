@@ -67,8 +67,8 @@ the menu.
 Arrow Escape: the arrows move the cursor, OK sends the chosen arrow off the board. An arrow can go
 when nothing lies in front of its head all the way to the edge; choosing a blocked arrow costs one
 of your three hearts. Clear the board to go to the next level (the boards grow from 5 x 5 to
-12 x 12). GREEN = hint, YELLOW = start the level again, BLUE = new game from level 1, EXIT = back
-to the menu. Your best level is kept.
+12 x 12). GREEN = hint, YELLOW = start the level again, BLUE = choose the level (any level up to the one
+after the best cleared), EXIT = back to the menu. Your best level is kept.
 
 Domino: a double-six set; you and one to three computer players get 7 tiles (5 each with three or
 four players). LEFT / RIGHT choose a tile (the ones that fit stand higher, and the table shows
@@ -107,15 +107,18 @@ walls, floaters open an umbrella, a bomber goes off after five seconds, a blocke
 back, a builder lays a stair of twelve bricks, a basher digs straight ahead, a miner digs down at
 a slant and a digger digs straight down; steel can not be dug. A long fall, water and the bottom
 of the playfield are fatal. RED = pause, GREEN = fast forward, YELLOW = start the level again,
-BLUE twice = blow them all up, EXIT = back to the menu (the level waits, paused). Twelve levels;
-on the title LEFT / RIGHT choose among the levels reached.
+BLUE twice = blow them all up, MENU = choose the level, EXIT = back to the menu. Twelve levels;
+the game starts with the level choice (LEFT / RIGHT among the levels reached, OK to play), where an
+unfinished level can also be continued.
 
 Turning Rings: UP / DOWN choose a ring (its beads get a golden edge), LEFT / RIGHT turn it one bead.
 Turn the rings until every spoke from the middle outwards is one colour (every colour also has its
 own mark). A sign between two rings links them: turning the ring the arrow comes from turns the
 other one too, green the same way, orange the other way. The levels grow from three rings of six
 beads to five rings of twelve. RED = undo, YELLOW = start the puzzle again, BLUE = a new puzzle of
-the same level, OK = next level when solved, EXIT = back to the menu.
+the same level, OK = next level when solved, MENU = choose the level, EXIT = back to the menu. The
+game starts with the level choice (any level up to the one after the best solved), where an
+unfinished puzzle can also be continued.
 Tables: Classic (stand-up targets), Target Bank (drop targets and a saucer), Star Lanes (rollover lanes,
 posts and a saucer). Each table keeps its own high score.
 

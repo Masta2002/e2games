@@ -2330,3 +2330,19 @@ msgstr "YLÖS / ALAS: valitse rengas"
 
 msgid "YELLOW: start the puzzle again"
 msgstr "KELTAINEN: aloita tehtävä alusta"
+
+msgid "BLUE: choose the level"
+msgstr "SININEN: valitse taso"
+
+msgid "Choose the level"
+msgstr "Valitse taso"
+
+#, python-format
+msgid "LEFT / RIGHT: choose the level (1-%d)"
+msgstr "VASEN / OIKEA: valitse taso (1-%d)"
+
+msgid "MENU: choose the level"
+msgstr "MENU: valitse taso"
+
+msgid "Press OK to go on"
+msgstr "Paina OK jatkaaksesi"

@@ -2331,3 +2331,19 @@ msgstr "AUF / AB: Ring wählen"
 
 msgid "YELLOW: start the puzzle again"
 msgstr "GELB: Rätsel neu beginnen"
+
+msgid "BLUE: choose the level"
+msgstr "BLAU: Level wählen"
+
+msgid "Choose the level"
+msgstr "Level wählen"
+
+#, python-format
+msgid "LEFT / RIGHT: choose the level (1-%d)"
+msgstr "LINKS / RECHTS: Level wählen (1-%d)"
+
+msgid "MENU: choose the level"
+msgstr "MENU: Level wählen"
+
+msgid "Press OK to go on"
+msgstr "OK zum Weiterspielen"

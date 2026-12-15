@@ -113,6 +113,7 @@ class E2Rings(Screen, HelpableScreen):
 			_("UP / DOWN: choose a ring"),
 			_("LEFT / RIGHT: turn it"),
 			_("OK: next puzzle when solved"),
+			_("MENU: choose the level"),
 			_("EXIT: back to menu"),
 			"",
 			_("Turn the rings until every spoke from the middle outwards is one colour. A sign between two rings means they are linked: turning the ring the arrow comes from turns the other one too, green the same way, orange the other way."))))
@@ -128,6 +129,9 @@ class E2Rings(Screen, HelpableScreen):
 			"up": (lambda: self.keyRing(1), _("Next ring outwards")),
 			"down": (lambda: self.keyRing(-1), _("Next ring inwards")),
 		}, -1)
+		self["menuActions"] = HelpableActionMap(self, "MenuActions", {
+			"menu": (self.keyMenu, _("Choose the level")),
+		}, -1)
 		self["colorActions"] = HelpableActionMap(self, "ColorActions", {
 			"red": (self.keyUndo, _("Undo")),
 			"yellow": (self.keyRestart, _("Start the puzzle again")),
@@ -135,12 +139,15 @@ class E2Rings(Screen, HelpableScreen):
 		}, -1)
 
 		self.settings = loadSettings()
+		self.saved = None            # a puzzle left unfinished last time
 		saved, extra = gamesave.restore("rings", re_, re_.Game)
 		if saved is not None and saved.state == saved.PLAY:
-			self.game = saved
+			self.game = self.saved = saved
 		else:
 			self.game = re_.Game(int(self.settings.get("level", 1)))
 		self.game.best = max(self.game.best, int(self.settings.get("best", 0)))
+		# first the level is chosen: any level up to the one after the best solved
+		self.choosing = True
 		self.ringsShown = list(self.game.offsets)   # what is on screen (moves towards the offsets)
 		self.anim = None
 		self.pixmaps = {}
@@ -166,7 +173,7 @@ class E2Rings(Screen, HelpableScreen):
 
 	def gameStop(self):
 		self.timer.stop()
-		game = self.game
+		game = self.saved if self.choosing and self.saved is not None else self.game
 		self.settings["level"] = game.level + (1 if game.state == game.SOLVED else 0)
 		self.settings["best"] = game.best
 		saveSettings(self.settings)
@@ -175,14 +182,49 @@ class E2Rings(Screen, HelpableScreen):
 		else:
 			gamesave.forget("rings")
 
+	# ---- choosing the level ----------------------------------------------
+	def highest(self):
+		return max(self.game.best + 1, self.saved.level if self.saved else 1, 1)
+
+	def keyMenu(self):
+		if self.choosing:
+			return
+		self.finishAnim()
+		game = self.game
+		self.saved = game if game.state == game.PLAY and game.moves > 0 else None
+		self.choosing = True
+		self.draw()
+
+	def chooseLevel(self, step):
+		best = self.game.best
+		level = (self.game.level - 1 + step) % self.highest() + 1
+		if self.saved is not None and level == self.saved.level:
+			self.game = self.saved
+		else:
+			self.game = re_.Game(level)
+		self.game.best = max(self.game.best, best)
+		self.jump()
+
+	def startChosen(self):
+		self.choosing = False
+		if self.game is not self.saved:
+			self.saved = None
+		self.draw()
+
 	# ---- keys -----------------------------------------------------------
 	def keyRing(self, step):
+		if self.choosing:
+			self.chooseLevel(1 if step > 0 else -1)
+			return
 		if self.game.state == self.game.PLAY:
 			self.game.choose(step)
 			self.draw()
 
 	def keyTurn(self, step):
 		game = self.game
+		if self.choosing:
+			self.chooseLevel(step)
+			return
 		if game.state != game.PLAY:
 			return
 		self.finishAnim()
@@ -193,20 +235,29 @@ class E2Rings(Screen, HelpableScreen):
 				saveSettings(self.settings)
 
 	def keyUndo(self):
+		if self.choosing:
+			return
 		self.finishAnim()
 		if self.game.undo():
 			self.startAnim()
 
 	def keyRestart(self):
+		if self.choosing:
+			return
 		self.game.restart()
 		self.jump()
 
 	def keyNew(self):
+		if self.choosing:
+			return
 		self.game.new_level(self.game.level)
 		self.jump()
 
 	def keyOk(self):
 		game = self.game
+		if self.choosing:
+			self.startChosen()
+			return
 		if game.state == game.SOLVED:
 			game.next_level()
 			self.settings["level"] = game.level
@@ -298,7 +349,7 @@ class E2Rings(Screen, HelpableScreen):
 					a = math.radians(-90 + (i + self.ringsShown[r]) * 360.0 / n)
 					x = CX + math.cos(a) * rs[r] - BEAD / 2.0
 					y = CY + math.sin(a) * rs[r] - BEAD / 2.0
-					lit = "_on" if r == game.ring and game.state == game.PLAY else ""
+					lit = "_on" if r == game.ring and game.state == game.PLAY and not self.choosing else ""
 					self.place(name, "bead%d%s" % (game.pattern[i], lit), int(round(x)), int(round(y)))
 				else:
 					self.place(name, None)
@@ -318,7 +369,12 @@ class E2Rings(Screen, HelpableScreen):
 			_("Moves: %d") % game.moves + "   " + _("(scrambled with %d)") % game.par,
 			_("Best level: %d") % game.best]
 		self.setText("info", "\n".join(lines))
-		if game.state == game.SOLVED:
+		if self.choosing:
+			msg = _("Level %d") % game.level
+			if self.highest() > 1:
+				msg += "\n" + _("LEFT / RIGHT: choose the level (1-%d)") % self.highest()
+			msg += "\n" + (_("Press OK to go on") if game is self.saved else _("Press OK to start"))
+		elif game.state == game.SOLVED:
 			msg = _("Solved in %d moves!") % game.moves + "\n" + _("Press OK for the next level")
 		else:
 			msg = ""
