@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.008
+
+New game:
+
+- **Turning Rings**: rings inside rings with circles of coloured beads; turn them until every
+  spoke from the middle outwards is one colour. Later levels have more rings and beads, and
+  linked rings that turn each other the same way or the other way. Undo, and endless levels.
+
+Other changes:
+
+- Little Wanderers: the pointer moves more slowly; one press of an arrow moves it a little, and
+  it glides only when the arrow is held down.
+
 ## 0.7.007
 
 New game:

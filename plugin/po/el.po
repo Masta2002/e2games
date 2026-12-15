@@ -2280,3 +2280,54 @@ msgstr "Πάνω και πέρα"
 
 msgid "You finished every level!"
 msgstr "Τελείωσες όλα τα επίπεδα!"
+
+#, python-format
+msgid "%d rings, %d beads, %d colours"
+msgstr "%d δαχτυλίδια, %d χάντρες, %d χρώματα"
+
+#, python-format
+msgid "(scrambled with %d)"
+msgstr "(ανακατεύτηκε με %d)"
+
+msgid "A new puzzle"
+msgstr "Νέος γρίφος"
+
+msgid "BLUE: a new puzzle"
+msgstr "ΜΠΛΕ: νέος γρίφος"
+
+msgid "LEFT / RIGHT: turn it"
+msgstr "ΑΡΙΣΤΕΡΑ / ΔΕΞΙΑ: γύρισέ το"
+
+msgid "Next ring inwards"
+msgstr "Επόμενο δαχτυλίδι προς τα μέσα"
+
+msgid "Next ring outwards"
+msgstr "Επόμενο δαχτυλίδι προς τα έξω"
+
+msgid "OK: next puzzle when solved"
+msgstr "OK: επόμενος γρίφος όταν λυθεί"
+
+#, python-format
+msgid "Solved in %d moves!"
+msgstr "Λύθηκε σε %d κινήσεις!"
+
+msgid "Start the puzzle again"
+msgstr "Ξεκίνα ξανά το γρίφο"
+
+msgid "Turn the ring anticlockwise"
+msgstr "Γύρισε αριστερόστροφα"
+
+msgid "Turn the ring clockwise"
+msgstr "Γύρισε δεξιόστροφα"
+
+msgid "Turn the rings until every spoke from the middle outwards is one colour. A sign between two rings means they are linked: turning the ring the arrow comes from turns the other one too, green the same way, orange the other way."
+msgstr "Γύρισε τα δαχτυλίδια ώσπου κάθε ακτίνα από το κέντρο προς τα έξω να έχει ένα χρώμα. Ένα σήμα ανάμεσα σε δύο δαχτυλίδια σημαίνει ότι είναι συνδεδεμένα: όταν γυρίζεις αυτό από όπου ξεκινά το βέλος, γυρίζει και το άλλο, πράσινο προς την ίδια φορά, πορτοκαλί προς την αντίθετη."
+
+msgid "Turning Rings"
+msgstr "Περιστρεφόμενα δαχτυλίδια"
+
+msgid "UP / DOWN: choose a ring"
+msgstr "ΠΑΝΩ / ΚΑΤΩ: διάλεξε δαχτυλίδι"
+
+msgid "YELLOW: start the puzzle again"
+msgstr "ΚΙΤΡΙΝΟ: ξεκίνα ξανά το γρίφο"

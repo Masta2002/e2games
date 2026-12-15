@@ -1,5 +1,5 @@
 SUMMARY = "E2games - games for Enigma2 receivers"
-DESCRIPTION = "A game menu with 30 games: pinball, card, board and puzzle games, \
+DESCRIPTION = "A game menu with 31 games: pinball, card, board and puzzle games, \
 action games and a knight platformer. English, Finnish, German, Italian, Greek, \
 Swedish, Spanish and Portuguese, chosen from the system language. HD, FHD and WQHD skins."
 HOMEPAGE = "https://github.com/onni-k/e2games"

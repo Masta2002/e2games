@@ -2280,3 +2280,54 @@ msgstr "Hinauf und hinüber"
 
 msgid "You finished every level!"
 msgstr "Du hast alle Level geschafft!"
+
+#, python-format
+msgid "%d rings, %d beads, %d colours"
+msgstr "%d Ringe, %d Perlen, %d Farben"
+
+#, python-format
+msgid "(scrambled with %d)"
+msgstr "(mit %d Zügen gemischt)"
+
+msgid "A new puzzle"
+msgstr "Ein neues Rätsel"
+
+msgid "BLUE: a new puzzle"
+msgstr "BLAU: ein neues Rätsel"
+
+msgid "LEFT / RIGHT: turn it"
+msgstr "LINKS / RECHTS: drehen"
+
+msgid "Next ring inwards"
+msgstr "Nächster Ring nach innen"
+
+msgid "Next ring outwards"
+msgstr "Nächster Ring nach außen"
+
+msgid "OK: next puzzle when solved"
+msgstr "OK: nächstes Rätsel, wenn gelöst"
+
+#, python-format
+msgid "Solved in %d moves!"
+msgstr "In %d Zügen gelöst!"
+
+msgid "Start the puzzle again"
+msgstr "Rätsel neu beginnen"
+
+msgid "Turn the ring anticlockwise"
+msgstr "Ring gegen den Uhrzeigersinn drehen"
+
+msgid "Turn the ring clockwise"
+msgstr "Ring im Uhrzeigersinn drehen"
+
+msgid "Turn the rings until every spoke from the middle outwards is one colour. A sign between two rings means they are linked: turning the ring the arrow comes from turns the other one too, green the same way, orange the other way."
+msgstr "Drehe die Ringe, bis jede Speiche von der Mitte nach außen einfarbig ist. Ein Zeichen zwischen zwei Ringen heißt, dass sie gekoppelt sind: Dreht man den Ring, von dem der Pfeil kommt, dreht sich der andere mit, grün in dieselbe Richtung, orange in die andere."
+
+msgid "Turning Rings"
+msgstr "Drehende Ringe"
+
+msgid "UP / DOWN: choose a ring"
+msgstr "AUF / AB: Ring wählen"
+
+msgid "YELLOW: start the puzzle again"
+msgstr "GELB: Rätsel neu beginnen"

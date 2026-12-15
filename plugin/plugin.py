@@ -18,7 +18,7 @@ from . import _
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 
-VERSION = "0.7.007"
+VERSION = "0.7.008"
 MENU_FILE = "/etc/enigma2/e2games_menu.json"
 
 
@@ -74,6 +74,7 @@ def gameList():
 	from .codebreak import openCodeBreaker
 	from .knight import E2Knight
 	from .wanderers import E2Wanderers
+	from .rings import E2Rings
 	from .snake import E2Snake
 	from .bubble import E2Bubble
 	from .g2048 import E2Game2048
@@ -112,11 +113,12 @@ def gameList():
 		(_("Code Breaker"), openCodeBreaker),
 		(_("Graveyard Knight"), lambda session: session.open(E2Knight)),
 		(_("Little Wanderers"), lambda session: session.open(E2Wanderers)),
+		(_("Turning Rings"), lambda session: session.open(E2Rings)),
 	]
 
 
 # menu icon for each game in gameList(), same order
-OWN_ICONS = ("pinball", "solitaire", "bubble", "sudoku", "blocks", "2048", "mine", "runner", "snake", "four", "maze", "invaders", "chess", "backgammon", "bowling", "billiards", "lastcard", "seabattle", "balloon", "minigolf", "mahjong", "dots", "slide", "hockey", "arrows", "domino", "sweeper", "codebreak", "knight", "wanderers")
+OWN_ICONS = ("pinball", "solitaire", "bubble", "sudoku", "blocks", "2048", "mine", "runner", "snake", "four", "maze", "invaders", "chess", "backgammon", "bowling", "billiards", "lastcard", "seabattle", "balloon", "minigolf", "mahjong", "dots", "slide", "hockey", "arrows", "domino", "sweeper", "codebreak", "knight", "wanderers", "rings")
 
 
 # folders of other game plugins that the menu offers when they are installed

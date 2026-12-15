@@ -2279,3 +2279,54 @@ msgstr "Ylös ja yli"
 
 msgid "You finished every level!"
 msgstr "Läpäisit kaikki tasot!"
+
+#, python-format
+msgid "%d rings, %d beads, %d colours"
+msgstr "%d rengasta, %d helmeä, %d väriä"
+
+#, python-format
+msgid "(scrambled with %d)"
+msgstr "(sekoitettu %d siirrolla)"
+
+msgid "A new puzzle"
+msgstr "Uusi tehtävä"
+
+msgid "BLUE: a new puzzle"
+msgstr "SININEN: uusi tehtävä"
+
+msgid "LEFT / RIGHT: turn it"
+msgstr "VASEN / OIKEA: käännä sitä"
+
+msgid "Next ring inwards"
+msgstr "Seuraava rengas sisäänpäin"
+
+msgid "Next ring outwards"
+msgstr "Seuraava rengas ulospäin"
+
+msgid "OK: next puzzle when solved"
+msgstr "OK: seuraava tehtävä, kun ratkaistu"
+
+#, python-format
+msgid "Solved in %d moves!"
+msgstr "Ratkaistu %d siirrolla!"
+
+msgid "Start the puzzle again"
+msgstr "Aloita tehtävä alusta"
+
+msgid "Turn the ring anticlockwise"
+msgstr "Käännä rengasta vastapäivään"
+
+msgid "Turn the ring clockwise"
+msgstr "Käännä rengasta myötäpäivään"
+
+msgid "Turn the rings until every spoke from the middle outwards is one colour. A sign between two rings means they are linked: turning the ring the arrow comes from turns the other one too, green the same way, orange the other way."
+msgstr "Käännä renkaita, kunnes jokainen säde keskeltä ulospäin on yhtä väriä. Merkki kahden renkaan välissä tarkoittaa, että ne ovat kytketyt: kun käännät rengasta, josta nuoli lähtee, toinenkin kääntyy, vihreä samaan suuntaan, oranssi vastakkaiseen."
+
+msgid "Turning Rings"
+msgstr "Pyörivät renkaat"
+
+msgid "UP / DOWN: choose a ring"
+msgstr "YLÖS / ALAS: valitse rengas"
+
+msgid "YELLOW: start the puzzle again"
+msgstr "KELTAINEN: aloita tehtävä alusta"

@@ -7,7 +7,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: wanderers.py:485
+#: wanderers.py:493
 #, python-format
 msgid "%d of %d home (%d needed)"
 msgstr ""
@@ -20,6 +20,11 @@ msgstr ""
 #: codebreak.py:322
 #, python-format
 msgid "%d places, %d colours"
+msgstr ""
+
+#: rings.py:317
+#, python-format
+msgid "%d rings, %d beads, %d colours"
 msgstr ""
 
 #: minigolf.py:452
@@ -119,6 +124,11 @@ msgstr ""
 msgid "(gammon, 2 points)"
 msgstr ""
 
+#: rings.py:318
+#, python-format
+msgid "(scrambled with %d)"
+msgstr ""
+
 #: slide.py:101
 msgid "(the tile moves the way of the arrow)"
 msgstr ""
@@ -180,6 +190,10 @@ msgstr ""
 msgid "A hit takes your armour, a second hit a life. Find new weapons and armour; the demon at the end of each level has the key."
 msgstr ""
 
+#: rings.py:134
+msgid "A new puzzle"
+msgstr ""
+
 #: sweeper.py:118
 msgid "A number tells how many mines lie around the square. Mark the mines with RED; OK on a number whose mines are all marked opens the squares around it. Open every safe square to win."
 msgstr ""
@@ -200,7 +214,7 @@ msgstr ""
 msgid "A tile is free when nothing lies"
 msgstr ""
 
-#: wanderers.py:66
+#: wanderers.py:68
 msgid "A wall in the way"
 msgstr ""
 
@@ -257,7 +271,7 @@ msgstr ""
 msgid "Aim: %.1f°"
 msgstr ""
 
-#: hockey.py:104 hockey.py:96 plugin.py:108
+#: hockey.py:104 hockey.py:96 plugin.py:109
 msgid "Air Hockey"
 msgstr ""
 
@@ -282,7 +296,7 @@ msgstr ""
 msgid "All tiles cleared!"
 msgstr ""
 
-#: wanderers.py:67
+#: wanderers.py:69
 msgid "All together"
 msgstr ""
 
@@ -298,7 +312,7 @@ msgstr ""
 msgid "Armour"
 msgstr ""
 
-#: arrows.py:137 arrows.py:131 plugin.py:109
+#: arrows.py:137 arrows.py:131 plugin.py:110
 msgid "Arrow Escape"
 msgstr ""
 
@@ -327,7 +341,7 @@ msgstr ""
 msgid "Arrows: move the cursor"
 msgstr ""
 
-#: wanderers.py:149
+#: wanderers.py:151
 msgid "Arrows: move the pointer, OK: give the job, 1-8 or CH+ / CH-: choose the job"
 msgstr ""
 
@@ -351,7 +365,11 @@ msgstr ""
 msgid "Arrows: turn"
 msgstr ""
 
-#: wanderers.py:83
+#: rings.py:62
+msgid "BLUE: a new puzzle"
+msgstr ""
+
+#: wanderers.py:85
 msgid "BLUE: blow them all up (press twice)"
 msgstr ""
 
@@ -367,11 +385,11 @@ msgstr ""
 msgid "BLUE: hint"
 msgstr ""
 
-#: plugin.py:213
+#: plugin.py:215
 msgid "BLUE: in main menu: no"
 msgstr ""
 
-#: plugin.py:213
+#: plugin.py:215
 msgid "BLUE: in main menu: yes"
 msgstr ""
 
@@ -423,7 +441,7 @@ msgstr ""
 msgid "Back to the previous step"
 msgstr ""
 
-#: backgammon.py:134 backgammon.py:121 plugin.py:98
+#: backgammon.py:134 backgammon.py:121 plugin.py:99
 msgid "Backgammon"
 msgstr ""
 
@@ -435,7 +453,7 @@ msgstr ""
 msgid "Ball saved!"
 msgstr ""
 
-#: balloon.py:132 balloon.py:125 balloon.py:419 plugin.py:103
+#: balloon.py:132 balloon.py:125 balloon.py:419 plugin.py:104
 msgid "Balloon Flight"
 msgstr ""
 
@@ -443,7 +461,7 @@ msgstr ""
 msgid "Balls"
 msgstr ""
 
-#: wanderers.py:72
+#: wanderers.py:74
 msgid "Basher"
 msgstr ""
 
@@ -455,7 +473,7 @@ msgstr ""
 msgid "Best"
 msgstr ""
 
-#: arrows.py:351
+#: arrows.py:351 rings.py:319
 #, python-format
 msgid "Best level: %d"
 msgstr ""
@@ -488,7 +506,7 @@ msgstr ""
 msgid "Best: %d tries"
 msgstr ""
 
-#: billiards.py:129 billiards.py:116 plugin.py:100
+#: billiards.py:129 billiards.py:116 plugin.py:101
 msgid "Billiards"
 msgstr ""
 
@@ -516,15 +534,15 @@ msgstr ""
 msgid "Blocked!"
 msgstr ""
 
-#: wanderers.py:71
+#: wanderers.py:73
 msgid "Blocker"
 msgstr ""
 
-#: blocks.py:135 blocks.py:130 plugin.py:89
+#: blocks.py:135 blocks.py:130 plugin.py:90
 msgid "Blocks"
 msgstr ""
 
-#: wanderers.py:166
+#: wanderers.py:168
 msgid "Blow them all up (press twice)"
 msgstr ""
 
@@ -536,11 +554,11 @@ msgstr ""
 msgid "Bogey"
 msgstr ""
 
-#: wanderers.py:67
+#: wanderers.py:69
 msgid "Bomb the ledge"
 msgstr ""
 
-#: wanderers.py:71
+#: wanderers.py:73
 msgid "Bomber"
 msgstr ""
 
@@ -574,7 +592,7 @@ msgstr ""
 msgid "Bowl"
 msgstr ""
 
-#: bowling.py:145 bowling.py:135 plugin.py:99
+#: bowling.py:145 bowling.py:135 plugin.py:100
 msgid "Bowling"
 msgstr ""
 
@@ -586,16 +604,16 @@ msgstr ""
 msgid "Bridge"
 msgstr ""
 
-#: wanderers.py:479 wanderers.py:497
+#: wanderers.py:487 wanderers.py:505
 #, python-format
 msgid "Bring %d of %d home"
 msgstr ""
 
-#: bubble.py:132 bubble.py:127 plugin.py:87
+#: bubble.py:132 bubble.py:127 plugin.py:88
 msgid "Bubble Shooter"
 msgstr ""
 
-#: wanderers.py:72
+#: wanderers.py:74
 msgid "Builder"
 msgstr ""
 
@@ -643,7 +661,7 @@ msgstr ""
 msgid "Checkmate"
 msgstr ""
 
-#: chess.py:106 chess.py:94 plugin.py:97
+#: chess.py:106 chess.py:94 plugin.py:98
 msgid "Chess"
 msgstr ""
 
@@ -663,15 +681,15 @@ msgstr ""
 msgid "Clear the cell"
 msgstr ""
 
-#: wanderers.py:71
+#: wanderers.py:73
 msgid "Climber"
 msgstr ""
 
-#: plugin.py:188
+#: plugin.py:190
 msgid "Close"
 msgstr ""
 
-#: codebreak.py:138 codebreak.py:123 plugin.py:112
+#: codebreak.py:138 codebreak.py:123 plugin.py:113
 msgid "Code Breaker"
 msgstr ""
 
@@ -743,7 +761,7 @@ msgstr ""
 msgid "Computer: %s - %s"
 msgstr ""
 
-#: dots.py:131 dots.py:125 plugin.py:106
+#: dots.py:131 dots.py:125 plugin.py:107
 msgid "Connect Dots"
 msgstr ""
 
@@ -808,7 +826,7 @@ msgstr ""
 msgid "Deck: %d cards"
 msgstr ""
 
-#: mine.py:103 mine.py:98 mine.py:393 plugin.py:91
+#: mine.py:103 mine.py:98 mine.py:393 plugin.py:92
 msgid "Diamond Mine"
 msgstr ""
 
@@ -820,15 +838,15 @@ msgstr ""
 msgid "Difficulty of the next game"
 msgstr ""
 
-#: wanderers.py:66
+#: wanderers.py:68
 msgid "Dig down"
 msgstr ""
 
-#: wanderers.py:72
+#: wanderers.py:74
 msgid "Digger"
 msgstr ""
 
-#: domino.py:110 domino.py:100 plugin.py:110
+#: domino.py:110 domino.py:100 plugin.py:111
 msgid "Domino"
 msgstr ""
 
@@ -836,7 +854,7 @@ msgstr ""
 msgid "Down"
 msgstr ""
 
-#: wanderers.py:66
+#: wanderers.py:68
 msgid "Down the hill"
 msgstr ""
 
@@ -916,11 +934,11 @@ msgstr ""
 msgid "Factory hall"
 msgstr ""
 
-#: bubble.py:395 wanderers.py:468
+#: bubble.py:395 wanderers.py:476
 msgid "Fast"
 msgstr ""
 
-#: wanderers.py:164
+#: wanderers.py:166
 msgid "Fast forward"
 msgstr ""
 
@@ -949,7 +967,7 @@ msgstr ""
 msgid "First to %d goals"
 msgstr ""
 
-#: wanderers.py:71
+#: wanderers.py:73
 msgid "Floater"
 msgstr ""
 
@@ -969,7 +987,7 @@ msgstr ""
 msgid "Foul: wrong ball hit first. Ball in hand."
 msgstr ""
 
-#: four.py:106 four.py:96 plugin.py:94
+#: four.py:106 four.py:96 plugin.py:95
 msgid "Four in a Row"
 msgstr ""
 
@@ -1006,7 +1024,7 @@ msgstr ""
 msgid "GREEN: computer level (new game)"
 msgstr ""
 
-#: wanderers.py:82
+#: wanderers.py:84
 msgid "GREEN: fast forward"
 msgstr ""
 
@@ -1062,11 +1080,11 @@ msgstr ""
 msgid "GREEN: walls on / off (starts a new game)"
 msgstr ""
 
-#: plugin.py:193
+#: plugin.py:195
 msgid "Game above"
 msgstr ""
 
-#: plugin.py:194
+#: plugin.py:196
 msgid "Game below"
 msgstr ""
 
@@ -1074,7 +1092,7 @@ msgstr ""
 msgid "Game speed"
 msgstr ""
 
-#: plugin.py:293 plugin.py:295
+#: plugin.py:295 plugin.py:297
 msgid "Games for your receiver"
 msgstr ""
 
@@ -1095,7 +1113,7 @@ msgstr ""
 msgid "Get four of your discs in a row - across, up and down or diagonally - before your opponent does. The players take turns to start."
 msgstr ""
 
-#: wanderers.py:153
+#: wanderers.py:155
 msgid "Give the job to the wanderer under the pointer / start"
 msgstr ""
 
@@ -1107,7 +1125,7 @@ msgstr ""
 msgid "Goal!"
 msgstr ""
 
-#: knight.py:121 knight.py:113 knight.py:412 plugin.py:113
+#: knight.py:121 knight.py:113 knight.py:412 plugin.py:114
 msgid "Graveyard Knight"
 msgstr ""
 
@@ -1223,7 +1241,7 @@ msgstr ""
 msgid "Knock down all four orange targets or light both green targets for a bonus and a higher multiplier. The saucer holds the ball for extra points."
 msgstr ""
 
-#: plugin.py:92 runner.py:134 runner.py:130 runner.py:450
+#: plugin.py:93 runner.py:134 runner.py:130 runner.py:450
 msgid "LCD Runner"
 msgstr ""
 
@@ -1282,6 +1300,10 @@ msgstr ""
 msgid "LEFT / RIGHT: start level"
 msgstr ""
 
+#: rings.py:114
+msgid "LEFT / RIGHT: turn it"
+msgstr ""
+
 #: knight.py:131 runner.py:144
 msgid "LEFT / RIGHT: walk"
 msgstr ""
@@ -1290,7 +1312,7 @@ msgstr ""
 msgid "LEFT: left flipper"
 msgstr ""
 
-#: lastcard.py:108 lastcard.py:99 plugin.py:101
+#: lastcard.py:108 lastcard.py:99 plugin.py:102
 msgid "Last Card"
 msgstr ""
 
@@ -1318,7 +1340,7 @@ msgstr ""
 msgid "Level"
 msgstr ""
 
-#: arrows.py:350
+#: arrows.py:350 rings.py:316
 #, python-format
 msgid "Level %d"
 msgstr ""
@@ -1358,7 +1380,7 @@ msgstr ""
 msgid "Lines may not cross, and every"
 msgstr ""
 
-#: plugin.py:114 wanderers.py:148 wanderers.py:138 wanderers.py:478
+#: plugin.py:115 wanderers.py:150 wanderers.py:140 wanderers.py:486
 msgid "Little Wanderers"
 msgstr ""
 
@@ -1370,7 +1392,7 @@ msgstr ""
 msgid "Lost:"
 msgstr ""
 
-#: mahjong.py:122 mahjong.py:115 plugin.py:105
+#: mahjong.py:122 mahjong.py:115 plugin.py:106
 msgid "Mahjong"
 msgstr ""
 
@@ -1386,15 +1408,15 @@ msgstr ""
 msgid "Medium"
 msgstr ""
 
-#: wanderers.py:66
+#: wanderers.py:68
 msgid "Mind the gap"
 msgstr ""
 
-#: plugin.py:111 sweeper.py:111 sweeper.py:104
+#: plugin.py:112 sweeper.py:111 sweeper.py:104
 msgid "Minefield"
 msgstr ""
 
-#: wanderers.py:72
+#: wanderers.py:74
 msgid "Miner"
 msgstr ""
 
@@ -1403,11 +1425,11 @@ msgstr ""
 msgid "Mines left: %d"
 msgstr ""
 
-#: minigolf.py:143 minigolf.py:135 plugin.py:104
+#: minigolf.py:143 minigolf.py:135 plugin.py:105
 msgid "Minigolf"
 msgstr ""
 
-#: maze.py:110 maze.py:101 plugin.py:95
+#: maze.py:110 maze.py:101 plugin.py:96
 msgid "Mouse Maze"
 msgstr ""
 
@@ -1459,7 +1481,7 @@ msgstr ""
 msgid "Move right (hold)"
 msgstr ""
 
-#: wanderers.py:157 wanderers.py:158 wanderers.py:159 wanderers.py:160
+#: wanderers.py:159 wanderers.py:160 wanderers.py:161 wanderers.py:162
 msgid "Move the pointer (hold down)"
 msgstr ""
 
@@ -1475,7 +1497,7 @@ msgstr ""
 msgid "Moves"
 msgstr ""
 
-#: slide.py:300
+#: rings.py:318 slide.py:300
 #, python-format
 msgid "Moves: %d"
 msgstr ""
@@ -1541,7 +1563,7 @@ msgstr ""
 msgid "Next colour"
 msgstr ""
 
-#: plugin.py:192
+#: plugin.py:194
 msgid "Next game"
 msgstr ""
 
@@ -1562,8 +1584,16 @@ msgstr ""
 msgid "Next place"
 msgstr ""
 
-#: dots.py:158
+#: dots.py:158 rings.py:122
 msgid "Next puzzle"
+msgstr ""
+
+#: rings.py:129
+msgid "Next ring inwards"
+msgstr ""
+
+#: rings.py:128
+msgid "Next ring outwards"
 msgstr ""
 
 #: bowling.py:163
@@ -1618,7 +1648,7 @@ msgstr ""
 msgid "Not enough pieces to mate"
 msgstr ""
 
-#: wanderers.py:484
+#: wanderers.py:492
 msgid "Not enough this time."
 msgstr ""
 
@@ -1710,6 +1740,10 @@ msgstr ""
 msgid "OK: next number in the cell"
 msgstr ""
 
+#: rings.py:115
+msgid "OK: next puzzle when solved"
+msgstr ""
+
 #: sweeper.py:115
 msgid "OK: open the square"
 msgstr ""
@@ -1726,7 +1760,7 @@ msgstr ""
 msgid "OK: pick up cards / place them"
 msgstr ""
 
-#: plugin.py:213
+#: plugin.py:215
 msgid "OK: play    EXIT: close"
 msgstr ""
 
@@ -1790,7 +1824,7 @@ msgstr ""
 msgid "Out of time!"
 msgstr ""
 
-#: wanderers.py:466
+#: wanderers.py:474
 #, python-format
 msgid "Out: %d   Home: %d / %d"
 msgstr ""
@@ -1829,7 +1863,7 @@ msgstr ""
 msgid "Pick up or place cards"
 msgstr ""
 
-#: minigolf.py:372 pinball.py:157 pinball.py:152 plugin.py:85
+#: minigolf.py:372 pinball.py:157 pinball.py:152 plugin.py:86
 msgid "Pinball"
 msgstr ""
 
@@ -1855,7 +1889,7 @@ msgstr ""
 msgid "Play the card you drew, or choose the deck to keep it"
 msgstr ""
 
-#: plugin.py:187
+#: plugin.py:189
 msgid "Play the selected game"
 msgstr ""
 
@@ -1916,7 +1950,7 @@ msgstr ""
 msgid "Power meter / shoot / put the ball down"
 msgstr ""
 
-#: wanderers.py:495
+#: wanderers.py:503
 msgid "Press BLUE again to blow them all up"
 msgstr ""
 
@@ -1936,7 +1970,7 @@ msgstr ""
 msgid "Press OK for a new match"
 msgstr ""
 
-#: arrows.py:356 wanderers.py:489
+#: arrows.py:356 rings.py:322 wanderers.py:497
 msgid "Press OK for the next level"
 msgstr ""
 
@@ -1960,7 +1994,7 @@ msgstr ""
 msgid "Press OK to keep playing"
 msgstr ""
 
-#: wanderers.py:487
+#: wanderers.py:495
 msgid "Press OK to play it again"
 msgstr ""
 
@@ -1980,7 +2014,7 @@ msgstr ""
 msgid "Press OK to start"
 msgstr ""
 
-#: wanderers.py:491
+#: wanderers.py:499
 msgid "Press OK to try again"
 msgstr ""
 
@@ -1988,7 +2022,7 @@ msgstr ""
 msgid "Press OK to try the level again"
 msgstr ""
 
-#: balloon.py:424 hockey.py:320 knight.py:417 wanderers.py:493
+#: balloon.py:424 hockey.py:320 knight.py:417 wanderers.py:501
 msgid "Press RED or OK to continue"
 msgstr ""
 
@@ -2012,7 +2046,7 @@ msgstr ""
 msgid "Previous colour"
 msgstr ""
 
-#: plugin.py:191
+#: plugin.py:193
 msgid "Previous game"
 msgstr ""
 
@@ -2076,7 +2110,7 @@ msgstr ""
 msgid "RED: numbers or picture"
 msgstr ""
 
-#: balloon.py:61 hockey.py:58 knight.py:60 wanderers.py:82
+#: balloon.py:61 hockey.py:58 knight.py:60 wanderers.py:84
 msgid "RED: pause"
 msgstr ""
 
@@ -2100,7 +2134,7 @@ msgstr ""
 msgid "RED: turn the ship"
 msgstr ""
 
-#: mahjong.py:63 solitaire.py:35 sudoku.py:59
+#: mahjong.py:63 rings.py:62 solitaire.py:35 sudoku.py:59
 msgid "RED: undo"
 msgstr ""
 
@@ -2213,7 +2247,7 @@ msgstr ""
 msgid "Scorecard"
 msgstr ""
 
-#: plugin.py:102 seabattle.py:110 seabattle.py:96
+#: plugin.py:103 seabattle.py:110 seabattle.py:96
 msgid "Sea Battle"
 msgstr ""
 
@@ -2243,7 +2277,7 @@ msgstr ""
 msgid "Shoot (hold to keep shooting)"
 msgstr ""
 
-#: plugin.py:197
+#: plugin.py:199
 msgid "Show E2games in the main menu too (on / off)"
 msgstr ""
 
@@ -2279,7 +2313,7 @@ msgstr ""
 msgid "Slide up"
 msgstr ""
 
-#: plugin.py:107 slide.py:97 slide.py:91
+#: plugin.py:108 slide.py:97 slide.py:91
 msgid "Sliding Puzzle"
 msgstr ""
 
@@ -2287,7 +2321,7 @@ msgstr ""
 msgid "Slow"
 msgstr ""
 
-#: plugin.py:93 snake.py:96 snake.py:89
+#: plugin.py:94 snake.py:96 snake.py:89
 msgid "Snake"
 msgstr ""
 
@@ -2295,13 +2329,18 @@ msgstr ""
 msgid "Solids 1-7"
 msgstr ""
 
-#: plugin.py:86 solitaire.py:94 solitaire.py:87
+#: plugin.py:87 solitaire.py:94 solitaire.py:87
 msgid "Solitaire"
 msgstr ""
 
 #: dots.py:307
 #, python-format
 msgid "Solved at this size: %d"
+msgstr ""
+
+#: rings.py:322
+#, python-format
+msgid "Solved in %d moves!"
 msgstr ""
 
 #: dots.py:314 slide.py:307 sudoku.py:339
@@ -2344,7 +2383,7 @@ msgstr ""
 msgid "Stalemate"
 msgstr ""
 
-#: invaders.py:123 invaders.py:112 plugin.py:96
+#: invaders.py:123 invaders.py:112 plugin.py:97
 msgid "Star Defense"
 msgstr ""
 
@@ -2372,7 +2411,7 @@ msgstr ""
 msgid "Start level up"
 msgstr ""
 
-#: balloon.py:421 knight.py:414 wanderers.py:481
+#: balloon.py:421 knight.py:414 wanderers.py:489
 #, python-format
 msgid "Start level: %d (LEFT / RIGHT)"
 msgstr ""
@@ -2381,19 +2420,23 @@ msgstr ""
 msgid "Start the cave / hold with an arrow to dig without moving"
 msgstr ""
 
-#: arrows.py:159 wanderers.py:165
+#: arrows.py:159 wanderers.py:167
 msgid "Start the level again"
 msgstr ""
 
-#: wanderers.py:67
+#: rings.py:133
+msgid "Start the puzzle again"
+msgstr ""
+
+#: wanderers.py:69
 msgid "Steel and bricks"
 msgstr ""
 
-#: wanderers.py:67
+#: wanderers.py:69
 msgid "Steel steps"
 msgstr ""
 
-#: wanderers.py:66
+#: wanderers.py:68
 msgid "Stop right there"
 msgstr ""
 
@@ -2409,7 +2452,7 @@ msgstr ""
 msgid "Stripes 9-15"
 msgstr ""
 
-#: plugin.py:88 sudoku.py:107 sudoku.py:101
+#: plugin.py:89 sudoku.py:107 sudoku.py:101
 msgid "Sudoku"
 msgstr ""
 
@@ -2493,7 +2536,7 @@ msgstr ""
 msgid "The haunted forest"
 msgstr ""
 
-#: wanderers.py:67
+#: wanderers.py:69
 msgid "The long way home"
 msgstr ""
 
@@ -2509,7 +2552,7 @@ msgstr ""
 msgid "The water round a sunk ship"
 msgstr ""
 
-#: wanderers.py:67
+#: wanderers.py:69
 msgid "Through and down"
 msgstr ""
 
@@ -2544,7 +2587,7 @@ msgstr ""
 msgid "Tip: hit the pins just to one side of the front pin, and curve the ball in with a little spin."
 msgstr ""
 
-#: wanderers.py:467
+#: wanderers.py:475
 #, python-format
 msgid "To come: %d"
 msgstr ""
@@ -2586,6 +2629,18 @@ msgstr ""
 msgid "Turn the other way"
 msgstr ""
 
+#: rings.py:126
+msgid "Turn the ring anticlockwise"
+msgstr ""
+
+#: rings.py:127
+msgid "Turn the ring clockwise"
+msgstr ""
+
+#: rings.py:118
+msgid "Turn the rings until every spoke from the middle outwards is one colour. A sign between two rings means they are linked: turning the ring the arrow comes from turns the other one too, green the same way, orange the other way."
+msgstr ""
+
 #: seabattle.py:138
 msgid "Turn the ship"
 msgstr ""
@@ -2599,6 +2654,10 @@ msgstr ""
 msgid "Turn: %s"
 msgstr ""
 
+#: plugin.py:116 rings.py:110 rings.py:103
+msgid "Turning Rings"
+msgstr ""
+
 #: mahjong.py:320
 msgid "Turtle"
 msgstr ""
@@ -2609,6 +2668,10 @@ msgstr ""
 
 #: billiards.py:135 minigolf.py:147
 msgid "UP / DOWN: aim finely"
+msgstr ""
+
+#: rings.py:113
+msgid "UP / DOWN: choose a ring"
 msgstr ""
 
 #: pinball.py:171
@@ -2627,7 +2690,7 @@ msgstr ""
 msgid "UP: turn clockwise"
 msgstr ""
 
-#: mahjong.py:149 solitaire.py:122 sudoku.py:146
+#: mahjong.py:149 rings.py:132 solitaire.py:122 sudoku.py:146
 msgid "Undo"
 msgstr ""
 
@@ -2639,7 +2702,7 @@ msgstr ""
 msgid "Up"
 msgstr ""
 
-#: wanderers.py:66
+#: wanderers.py:68
 msgid "Up and over"
 msgstr ""
 
@@ -2695,7 +2758,7 @@ msgstr ""
 msgid "Wave cleared!"
 msgstr ""
 
-#: maze.py:348 wanderers.py:484
+#: maze.py:348 wanderers.py:492
 msgid "Well done!"
 msgstr ""
 
@@ -2760,8 +2823,12 @@ msgstr ""
 msgid "YELLOW: next puzzle"
 msgstr ""
 
-#: arrows.py:65 wanderers.py:82
+#: arrows.py:65 wanderers.py:84
 msgid "YELLOW: start the level again"
+msgstr ""
+
+#: rings.py:62
+msgid "YELLOW: start the puzzle again"
 msgstr ""
 
 #: four.py:355
@@ -2784,7 +2851,7 @@ msgstr ""
 msgid "You brought back all three keys!"
 msgstr ""
 
-#: wanderers.py:487
+#: wanderers.py:495
 msgid "You finished every level!"
 msgstr ""
 

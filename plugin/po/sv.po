@@ -2279,3 +2279,54 @@ msgstr "Upp och över"
 
 msgid "You finished every level!"
 msgstr "Du klarade alla nivåer!"
+
+#, python-format
+msgid "%d rings, %d beads, %d colours"
+msgstr "%d ringar, %d pärlor, %d färger"
+
+#, python-format
+msgid "(scrambled with %d)"
+msgstr "(blandat med %d)"
+
+msgid "A new puzzle"
+msgstr "Ett nytt pussel"
+
+msgid "BLUE: a new puzzle"
+msgstr "BLÅ: ett nytt pussel"
+
+msgid "LEFT / RIGHT: turn it"
+msgstr "VÄNSTER / HÖGER: vrid den"
+
+msgid "Next ring inwards"
+msgstr "Nästa ring inåt"
+
+msgid "Next ring outwards"
+msgstr "Nästa ring utåt"
+
+msgid "OK: next puzzle when solved"
+msgstr "OK: nästa pussel när det är löst"
+
+#, python-format
+msgid "Solved in %d moves!"
+msgstr "Löst på %d drag!"
+
+msgid "Start the puzzle again"
+msgstr "Börja om pusslet"
+
+msgid "Turn the ring anticlockwise"
+msgstr "Vrid ringen moturs"
+
+msgid "Turn the ring clockwise"
+msgstr "Vrid ringen medurs"
+
+msgid "Turn the rings until every spoke from the middle outwards is one colour. A sign between two rings means they are linked: turning the ring the arrow comes from turns the other one too, green the same way, orange the other way."
+msgstr "Vrid ringarna tills varje eker från mitten och utåt har en färg. Ett tecken mellan två ringar betyder att de är kopplade: vrider du ringen som pilen kommer från vrids den andra också, grönt åt samma håll, orange åt andra hållet."
+
+msgid "Turning Rings"
+msgstr "Snurrande ringar"
+
+msgid "UP / DOWN: choose a ring"
+msgstr "UPP / NER: välj en ring"
+
+msgid "YELLOW: start the puzzle again"
+msgstr "GUL: börja om pusslet"

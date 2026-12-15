@@ -2280,3 +2280,54 @@ msgstr "Su e oltre"
 
 msgid "You finished every level!"
 msgstr "Hai finito tutti i livelli!"
+
+#, python-format
+msgid "%d rings, %d beads, %d colours"
+msgstr "%d anelli, %d perline, %d colori"
+
+#, python-format
+msgid "(scrambled with %d)"
+msgstr "(mescolato con %d mosse)"
+
+msgid "A new puzzle"
+msgstr "Un nuovo rompicapo"
+
+msgid "BLUE: a new puzzle"
+msgstr "BLU: un nuovo rompicapo"
+
+msgid "LEFT / RIGHT: turn it"
+msgstr "SINISTRA / DESTRA: giralo"
+
+msgid "Next ring inwards"
+msgstr "Anello successivo verso l'interno"
+
+msgid "Next ring outwards"
+msgstr "Anello successivo verso l'esterno"
+
+msgid "OK: next puzzle when solved"
+msgstr "OK: rompicapo successivo quando risolto"
+
+#, python-format
+msgid "Solved in %d moves!"
+msgstr "Risolto in %d mosse!"
+
+msgid "Start the puzzle again"
+msgstr "Ricomincia il rompicapo"
+
+msgid "Turn the ring anticlockwise"
+msgstr "Gira l'anello in senso antiorario"
+
+msgid "Turn the ring clockwise"
+msgstr "Gira l'anello in senso orario"
+
+msgid "Turn the rings until every spoke from the middle outwards is one colour. A sign between two rings means they are linked: turning the ring the arrow comes from turns the other one too, green the same way, orange the other way."
+msgstr "Gira gli anelli finché ogni raggio dal centro verso l'esterno è di un solo colore. Un segno tra due anelli significa che sono collegati: girando l'anello da cui parte la freccia gira anche l'altro, verde nello stesso verso, arancione nel verso opposto."
+
+msgid "Turning Rings"
+msgstr "Anelli rotanti"
+
+msgid "UP / DOWN: choose a ring"
+msgstr "SU / GIÙ: scegli un anello"
+
+msgid "YELLOW: start the puzzle again"
+msgstr "GIALLO: ricomincia il rompicapo"

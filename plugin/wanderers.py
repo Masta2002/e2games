@@ -34,7 +34,9 @@ BOMBS = 10
 PATCHES = 260                 # holes and bricks drawn over the level picture
 PANEL_W, PANEL_H = 520, 240
 POINTER = 32
-SPEED, SPEED_FAST = 260.0, 560.0   # pointer, pixels a second
+SPEED, SPEED_FAST = 150.0, 330.0   # pointer, pixels a second
+NUDGE = 6                     # one press of an arrow moves the pointer this far
+HOLD = 0.25                   # held this long, the pointer starts to glide
 FAST = 3                      # fast forward
 HOLE, BRICK = 0x000000, 0xc8a064
 SAVE_FILE = "/etc/enigma2/e2games_wanderers.json"
@@ -315,7 +317,12 @@ class E2Wanderers(Screen, HelpableScreen):
 					self.newLevelShown()
 					self.draw()
 				return 1
-			if key in KEY_NUMBERS:
+			arrows = {KEY_LEFT: (-1, 0), KEY_RIGHT: (1, 0), KEY_UP: (0, -1), KEY_DOWN: (0, 1)}
+			if key in arrows:
+				dx, dy = arrows[key]
+				self.px_ = max(0.0, min(FIELD_W - 1.0, self.px_ + dx * NUDGE))
+				self.py_ = max(0.0, min(FIELD_H - 1.0, self.py_ + dy * NUDGE))
+			elif key in KEY_NUMBERS:
 				game.skill = we.SKILLS[KEY_NUMBERS[key]]
 			elif key in KEY_NEXT:
 				game.choose_skill(1)
@@ -354,11 +361,12 @@ class E2Wanderers(Screen, HelpableScreen):
 				del self.held[key]            # lost "break"
 				self.heldSince.pop(key, None)
 		# the pointer moves while an arrow is held down (faster after a while)
-		dx = (1 if KEY_RIGHT in self.held else 0) - (1 if KEY_LEFT in self.held else 0)
-		dy = (1 if KEY_DOWN in self.held else 0) - (1 if KEY_UP in self.held else 0)
+		gliding = [k for k in (KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN) if k in self.held and now - self.heldSince.get(k, now) >= HOLD]
+		dx = (1 if KEY_RIGHT in gliding else 0) - (1 if KEY_LEFT in gliding else 0)
+		dy = (1 if KEY_DOWN in gliding else 0) - (1 if KEY_UP in gliding else 0)
 		if (dx or dy) and self.game.state == self.game.PLAY:
-			since = min(self.heldSince.get(k, now) for k in (KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN) if k in self.held)
-			speed = SPEED_FAST if now - since > 0.8 else SPEED
+			since = min(self.heldSince.get(k, now) for k in gliding)
+			speed = SPEED_FAST if now - since > 1.2 else SPEED
 			self.px_ = max(0.0, min(FIELD_W - 1.0, self.px_ + dx * speed * dt))
 			self.py_ = max(0.0, min(FIELD_H - 1.0, self.py_ + dy * speed * dt))
 		game = self.game

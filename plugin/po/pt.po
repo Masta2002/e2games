@@ -2279,3 +2279,54 @@ msgstr "Para cima e por cima"
 
 msgid "You finished every level!"
 msgstr "Terminaste todos os níveis!"
+
+#, python-format
+msgid "%d rings, %d beads, %d colours"
+msgstr "%d anéis, %d contas, %d cores"
+
+#, python-format
+msgid "(scrambled with %d)"
+msgstr "(baralhado com %d)"
+
+msgid "A new puzzle"
+msgstr "Um novo quebra-cabeças"
+
+msgid "BLUE: a new puzzle"
+msgstr "AZUL: um novo quebra-cabeças"
+
+msgid "LEFT / RIGHT: turn it"
+msgstr "ESQUERDA / DIREITA: rodá-lo"
+
+msgid "Next ring inwards"
+msgstr "Anel seguinte para dentro"
+
+msgid "Next ring outwards"
+msgstr "Anel seguinte para fora"
+
+msgid "OK: next puzzle when solved"
+msgstr "OK: seguinte quando resolvido"
+
+#, python-format
+msgid "Solved in %d moves!"
+msgstr "Resolvido em %d jogadas!"
+
+msgid "Start the puzzle again"
+msgstr "Recomeçar"
+
+msgid "Turn the ring anticlockwise"
+msgstr "Rodar o anel para a esquerda"
+
+msgid "Turn the ring clockwise"
+msgstr "Rodar o anel para a direita"
+
+msgid "Turn the rings until every spoke from the middle outwards is one colour. A sign between two rings means they are linked: turning the ring the arrow comes from turns the other one too, green the same way, orange the other way."
+msgstr "Roda os anéis até cada raio do centro para fora ter uma só cor. Um sinal entre dois anéis indica que estão ligados: ao rodar o anel de onde sai a seta, o outro também roda, verde no mesmo sentido, laranja no sentido contrário."
+
+msgid "Turning Rings"
+msgstr "Anéis giratórios"
+
+msgid "UP / DOWN: choose a ring"
+msgstr "CIMA / BAIXO: escolher anel"
+
+msgid "YELLOW: start the puzzle again"
+msgstr "AMARELO: recomeçar"
