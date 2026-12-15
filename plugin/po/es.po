@@ -2164,3 +2164,118 @@ msgstr "Caminar a la derecha (mantener)"
 
 msgid "You brought back all three keys!"
 msgstr "¡Has recuperado las tres llaves!"
+
+#, python-format
+msgid "%d of %d home (%d needed)"
+msgstr "%d de %d en casa (%d necesarios)"
+
+msgid "A wall in the way"
+msgstr "Un muro en el camino"
+
+msgid "All together"
+msgstr "Todos juntos"
+
+msgid "Arrows: move the pointer, OK: give the job, 1-8 or CH+ / CH-: choose the job"
+msgstr "Flechas: mover el puntero, OK: dar el trabajo, 1-8 o CH+ / CH-: elegir el trabajo"
+
+msgid "BLUE: blow them all up (press twice)"
+msgstr "AZUL: hacer explotar a todos (pulsa dos veces)"
+
+msgid "Basher"
+msgstr "Excavador"
+
+msgid "Blocker"
+msgstr "Bloqueador"
+
+msgid "Blow them all up (press twice)"
+msgstr "Hacer explotar a todos (pulsa dos veces)"
+
+msgid "Bomb the ledge"
+msgstr "Vuela la cornisa"
+
+msgid "Bomber"
+msgstr "Bombardero"
+
+#, python-format
+msgid "Bring %d of %d home"
+msgstr "Lleva a casa %d de %d"
+
+msgid "Builder"
+msgstr "Constructor"
+
+msgid "Climber"
+msgstr "Escalador"
+
+msgid "Dig down"
+msgstr "Cava hacia abajo"
+
+msgid "Digger"
+msgstr "Cavador"
+
+msgid "Down the hill"
+msgstr "Colina abajo"
+
+msgid "Fast forward"
+msgstr "Avance rápido"
+
+msgid "Floater"
+msgstr "Flotador"
+
+msgid "GREEN: fast forward"
+msgstr "VERDE: avance rápido"
+
+msgid "Give the job to the wanderer under the pointer / start"
+msgstr "Dar el trabajo al caminante bajo el puntero / empezar"
+
+msgid "Little Wanderers"
+msgstr "Pequeños caminantes"
+
+msgid "Mind the gap"
+msgstr "Cuidado con el hueco"
+
+msgid "Miner"
+msgstr "Minero"
+
+msgid "Move the pointer (hold down)"
+msgstr "Mover el puntero (mantener)"
+
+msgid "Not enough this time."
+msgstr "No han sido suficientes esta vez."
+
+#, python-format
+msgid "Out: %d   Home: %d / %d"
+msgstr "Fuera: %d   En casa: %d / %d"
+
+msgid "Press BLUE again to blow them all up"
+msgstr "Pulsa AZUL otra vez para hacerlos explotar"
+
+msgid "Press OK to play it again"
+msgstr "Pulsa OK para volver a jugar"
+
+msgid "Press OK to try again"
+msgstr "Pulsa OK para intentarlo de nuevo"
+
+msgid "Steel and bricks"
+msgstr "Acero y ladrillos"
+
+msgid "Steel steps"
+msgstr "Escalones de acero"
+
+msgid "Stop right there"
+msgstr "Alto ahí"
+
+msgid "The long way home"
+msgstr "El largo camino a casa"
+
+msgid "Through and down"
+msgstr "A través y abajo"
+
+#, python-format
+msgid "To come: %d"
+msgstr "Por salir: %d"
+
+msgid "Up and over"
+msgstr "Arriba y al otro lado"
+
+msgid "You finished every level!"
+msgstr "¡Has terminado todos los niveles!"

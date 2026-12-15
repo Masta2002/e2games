@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.007
+
+New game:
+
+- **Little Wanderers**: the wanderers walk on and on, and you bring them home by giving some of
+  them jobs: climber, floater, bomber, blocker, builder, basher, miner and digger. Move the pointer
+  with the arrows, choose the job with 1-8 (or CH+ / CH-) and give it with OK. Twelve levels with
+  water, steel and long falls; fast forward, and the start level can be chosen among the levels
+  reached. Its own characters and graphics.
+
 ## 0.7.006
 
 New games:

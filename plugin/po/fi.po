@@ -2164,3 +2164,118 @@ msgstr "Kävele oikealle (pidä pohjassa)"
 
 msgid "You brought back all three keys!"
 msgstr "Toit takaisin kaikki kolme avainta!"
+
+#, python-format
+msgid "%d of %d home (%d needed)"
+msgstr "%d / %d kotona (tarvittiin %d)"
+
+msgid "A wall in the way"
+msgstr "Seinä tiellä"
+
+msgid "All together"
+msgstr "Kaikki yhdessä"
+
+msgid "Arrows: move the pointer, OK: give the job, 1-8 or CH+ / CH-: choose the job"
+msgstr "Nuolet: siirrä osoitinta, OK: anna työ, 1-8 tai CH+ / CH-: valitse työ"
+
+msgid "BLUE: blow them all up (press twice)"
+msgstr "SININEN: räjäytä kaikki (paina kahdesti)"
+
+msgid "Basher"
+msgstr "Murtaja"
+
+msgid "Blocker"
+msgstr "Pysäyttäjä"
+
+msgid "Blow them all up (press twice)"
+msgstr "Räjäytä kaikki (paina kahdesti)"
+
+msgid "Bomb the ledge"
+msgstr "Räjäytä reunus"
+
+msgid "Bomber"
+msgstr "Pommittaja"
+
+#, python-format
+msgid "Bring %d of %d home"
+msgstr "Vie kotiin %d / %d"
+
+msgid "Builder"
+msgstr "Rakentaja"
+
+msgid "Climber"
+msgstr "Kiipeilijä"
+
+msgid "Dig down"
+msgstr "Kaiva alas"
+
+msgid "Digger"
+msgstr "Kaivaja"
+
+msgid "Down the hill"
+msgstr "Mäkeä alas"
+
+msgid "Fast forward"
+msgstr "Pikakelaus"
+
+msgid "Floater"
+msgstr "Leijuja"
+
+msgid "GREEN: fast forward"
+msgstr "VIHREÄ: pikakelaus"
+
+msgid "Give the job to the wanderer under the pointer / start"
+msgstr "Anna työ osoittimen alla olevalle / aloita"
+
+msgid "Little Wanderers"
+msgstr "Pikkuvaeltajat"
+
+msgid "Mind the gap"
+msgstr "Varo rakoa"
+
+msgid "Miner"
+msgstr "Louhija"
+
+msgid "Move the pointer (hold down)"
+msgstr "Siirrä osoitinta (pidä pohjassa)"
+
+msgid "Not enough this time."
+msgstr "Ei tarpeeksi tällä kertaa."
+
+#, python-format
+msgid "Out: %d   Home: %d / %d"
+msgstr "Ulkona: %d   Kotona: %d / %d"
+
+msgid "Press BLUE again to blow them all up"
+msgstr "Paina SINISTÄ uudelleen räjäyttääksesi kaikki"
+
+msgid "Press OK to play it again"
+msgstr "Paina OK pelataksesi uudelleen"
+
+msgid "Press OK to try again"
+msgstr "Paina OK yrittääksesi uudelleen"
+
+msgid "Steel and bricks"
+msgstr "Terästä ja tiiliä"
+
+msgid "Steel steps"
+msgstr "Teräsportaat"
+
+msgid "Stop right there"
+msgstr "Seis siihen"
+
+msgid "The long way home"
+msgstr "Pitkä kotimatka"
+
+msgid "Through and down"
+msgstr "Läpi ja alas"
+
+#, python-format
+msgid "To come: %d"
+msgstr "Tulossa: %d"
+
+msgid "Up and over"
+msgstr "Ylös ja yli"
+
+msgid "You finished every level!"
+msgstr "Läpäisit kaikki tasot!"

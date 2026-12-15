@@ -6,6 +6,7 @@
 # module.  Random number generators start fresh, and anything that can be
 # called is left out.  A file that does not fit (an older version, a broken
 # file) is simply not used.
+import base64
 import json
 import os
 import random
@@ -51,6 +52,9 @@ def encode(value, modules, depth=0):
 		return {"__dict": [[encode(k, modules, depth + 1), encode(v, modules, depth + 1)] for k, v in value.items()]}
 	if isinstance(value, random.Random):
 		return {"__rng": True}
+	if isinstance(value, (bytearray, bytes)):
+		data = base64.b64encode(zlib.compress(bytes(value))).decode("ascii")
+		return {"__bytearray" if isinstance(value, bytearray) else "__bytes": data}
 	cls = type(value)
 	if cls.__module__ in modules:
 		return {"__obj": cls.__name__, "__mod": cls.__module__, "a": attributes(value, modules, depth)}
@@ -89,6 +93,9 @@ def decode(value, modules):
 		return float(value["__float"])
 	if "__rng" in value:
 		return random.Random()
+	if "__bytearray" in value or "__bytes" in value:
+		raw = zlib.decompress(base64.b64decode(value.get("__bytearray") or value.get("__bytes")))
+		return bytearray(raw) if "__bytearray" in value else raw
 	if "__obj" in value:
 		module = modules.get(value["__mod"])
 		if module is None:

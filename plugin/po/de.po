@@ -2165,3 +2165,118 @@ msgstr "Nach rechts gehen (gedrückt halten)"
 
 msgid "You brought back all three keys!"
 msgstr "Du hast alle drei Schlüssel zurückgebracht!"
+
+#, python-format
+msgid "%d of %d home (%d needed)"
+msgstr "%d von %d zu Hause (%d nötig)"
+
+msgid "A wall in the way"
+msgstr "Eine Wand im Weg"
+
+msgid "All together"
+msgstr "Alle zusammen"
+
+msgid "Arrows: move the pointer, OK: give the job, 1-8 or CH+ / CH-: choose the job"
+msgstr "Pfeile: Zeiger bewegen, OK: Aufgabe geben, 1-8 oder CH+ / CH-: Aufgabe wählen"
+
+msgid "BLUE: blow them all up (press twice)"
+msgstr "BLAU: alle sprengen (zweimal drücken)"
+
+msgid "Basher"
+msgstr "Brecher"
+
+msgid "Blocker"
+msgstr "Blocker"
+
+msgid "Blow them all up (press twice)"
+msgstr "Alle sprengen (zweimal drücken)"
+
+msgid "Bomb the ledge"
+msgstr "Sprenge den Sims"
+
+msgid "Bomber"
+msgstr "Bomber"
+
+#, python-format
+msgid "Bring %d of %d home"
+msgstr "Bringe %d von %d nach Hause"
+
+msgid "Builder"
+msgstr "Baumeister"
+
+msgid "Climber"
+msgstr "Kletterer"
+
+msgid "Dig down"
+msgstr "Grab nach unten"
+
+msgid "Digger"
+msgstr "Gräber"
+
+msgid "Down the hill"
+msgstr "Den Hügel hinab"
+
+msgid "Fast forward"
+msgstr "Schneller Vorlauf"
+
+msgid "Floater"
+msgstr "Schweber"
+
+msgid "GREEN: fast forward"
+msgstr "GRÜN: schneller Vorlauf"
+
+msgid "Give the job to the wanderer under the pointer / start"
+msgstr "Aufgabe dem Wanderer unter dem Zeiger geben / starten"
+
+msgid "Little Wanderers"
+msgstr "Kleine Wanderer"
+
+msgid "Mind the gap"
+msgstr "Achtung, Lücke"
+
+msgid "Miner"
+msgstr "Bergmann"
+
+msgid "Move the pointer (hold down)"
+msgstr "Zeiger bewegen (gedrückt halten)"
+
+msgid "Not enough this time."
+msgstr "Diesmal nicht genug."
+
+#, python-format
+msgid "Out: %d   Home: %d / %d"
+msgstr "Draußen: %d   Daheim: %d / %d"
+
+msgid "Press BLUE again to blow them all up"
+msgstr "BLAU noch einmal drücken, um alle zu sprengen"
+
+msgid "Press OK to play it again"
+msgstr "OK, um es noch einmal zu spielen"
+
+msgid "Press OK to try again"
+msgstr "OK, um es noch einmal zu versuchen"
+
+msgid "Steel and bricks"
+msgstr "Stahl und Ziegel"
+
+msgid "Steel steps"
+msgstr "Stahlstufen"
+
+msgid "Stop right there"
+msgstr "Halt, stehen bleiben"
+
+msgid "The long way home"
+msgstr "Der lange Weg nach Hause"
+
+msgid "Through and down"
+msgstr "Durch und hinunter"
+
+#, python-format
+msgid "To come: %d"
+msgstr "Kommen noch: %d"
+
+msgid "Up and over"
+msgstr "Hinauf und hinüber"
+
+msgid "You finished every level!"
+msgstr "Du hast alle Level geschafft!"

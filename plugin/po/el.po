@@ -2165,3 +2165,118 @@ msgstr "Περπάτα δεξιά (κράτα πατημένο)"
 
 msgid "You brought back all three keys!"
 msgstr "Έφερες πίσω και τα τρία κλειδιά!"
+
+#, python-format
+msgid "%d of %d home (%d needed)"
+msgstr "%d από %d στο σπίτι (χρειάζονταν %d)"
+
+msgid "A wall in the way"
+msgstr "Ένας τοίχος στο δρόμο"
+
+msgid "All together"
+msgstr "Όλοι μαζί"
+
+msgid "Arrows: move the pointer, OK: give the job, 1-8 or CH+ / CH-: choose the job"
+msgstr "Βέλη: μετακίνηση δείκτη, OK: δώσε τη δουλειά, 1-8 ή CH+ / CH-: διάλεξε δουλειά"
+
+msgid "BLUE: blow them all up (press twice)"
+msgstr "ΜΠΛΕ: ανατίναξε όλους (πάτα δύο φορές)"
+
+msgid "Basher"
+msgstr "Σκαφτιάς τοίχων"
+
+msgid "Blocker"
+msgstr "Φράκτης"
+
+msgid "Blow them all up (press twice)"
+msgstr "Ανατίναξε όλους (πάτα δύο φορές)"
+
+msgid "Bomb the ledge"
+msgstr "Ανατίναξε την προεξοχή"
+
+msgid "Bomber"
+msgstr "Βομβιστής"
+
+#, python-format
+msgid "Bring %d of %d home"
+msgstr "Φέρε %d από %d στο σπίτι"
+
+msgid "Builder"
+msgstr "Χτίστης"
+
+msgid "Climber"
+msgstr "Αναρριχητής"
+
+msgid "Dig down"
+msgstr "Σκάψε κάτω"
+
+msgid "Digger"
+msgstr "Σκαφτιάς"
+
+msgid "Down the hill"
+msgstr "Κάτω από το λόφο"
+
+msgid "Fast forward"
+msgstr "Γρήγορα"
+
+msgid "Floater"
+msgstr "Αιωρούμενος"
+
+msgid "GREEN: fast forward"
+msgstr "ΠΡΑΣΙΝΟ: γρήγορα"
+
+msgid "Give the job to the wanderer under the pointer / start"
+msgstr "Δώσε τη δουλειά στον ταξιδιώτη κάτω από το δείκτη / ξεκίνα"
+
+msgid "Little Wanderers"
+msgstr "Μικροί ταξιδιώτες"
+
+msgid "Mind the gap"
+msgstr "Προσοχή στο κενό"
+
+msgid "Miner"
+msgstr "Μεταλλωρύχος"
+
+msgid "Move the pointer (hold down)"
+msgstr "Μετακίνησε το δείκτη (κράτα πατημένο)"
+
+msgid "Not enough this time."
+msgstr "Όχι αρκετοί αυτή τη φορά."
+
+#, python-format
+msgid "Out: %d   Home: %d / %d"
+msgstr "Έξω: %d   Σπίτι: %d / %d"
+
+msgid "Press BLUE again to blow them all up"
+msgstr "Πάτα ξανά ΜΠΛΕ για να τους ανατινάξεις"
+
+msgid "Press OK to play it again"
+msgstr "Πάτα OK για να το ξαναπαίξεις"
+
+msgid "Press OK to try again"
+msgstr "Πάτα OK για να ξαναδοκιμάσεις"
+
+msgid "Steel and bricks"
+msgstr "Ατσάλι και τούβλα"
+
+msgid "Steel steps"
+msgstr "Ατσάλινα σκαλιά"
+
+msgid "Stop right there"
+msgstr "Σταμάτα εκεί"
+
+msgid "The long way home"
+msgstr "Ο μακρύς δρόμος για το σπίτι"
+
+msgid "Through and down"
+msgstr "Μέσα και κάτω"
+
+#, python-format
+msgid "To come: %d"
+msgstr "Έρχονται: %d"
+
+msgid "Up and over"
+msgstr "Πάνω και πέρα"
+
+msgid "You finished every level!"
+msgstr "Τελείωσες όλα τα επίπεδα!"

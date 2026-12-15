@@ -2164,3 +2164,118 @@ msgstr "Gå åt höger (håll in)"
 
 msgid "You brought back all three keys!"
 msgstr "Du tog tillbaka alla tre nycklarna!"
+
+#, python-format
+msgid "%d of %d home (%d needed)"
+msgstr "%d av %d hemma (%d behövdes)"
+
+msgid "A wall in the way"
+msgstr "En vägg i vägen"
+
+msgid "All together"
+msgstr "Alla tillsammans"
+
+msgid "Arrows: move the pointer, OK: give the job, 1-8 or CH+ / CH-: choose the job"
+msgstr "Pilar: flytta pekaren, OK: ge jobbet, 1-8 eller CH+ / CH-: välj jobb"
+
+msgid "BLUE: blow them all up (press twice)"
+msgstr "BLÅ: spräng alla (tryck två gånger)"
+
+msgid "Basher"
+msgstr "Bankare"
+
+msgid "Blocker"
+msgstr "Stoppare"
+
+msgid "Blow them all up (press twice)"
+msgstr "Spräng alla (tryck två gånger)"
+
+msgid "Bomb the ledge"
+msgstr "Spräng avsatsen"
+
+msgid "Bomber"
+msgstr "Bombare"
+
+#, python-format
+msgid "Bring %d of %d home"
+msgstr "Ta hem %d av %d"
+
+msgid "Builder"
+msgstr "Byggare"
+
+msgid "Climber"
+msgstr "Klättrare"
+
+msgid "Dig down"
+msgstr "Gräv neråt"
+
+msgid "Digger"
+msgstr "Grävare"
+
+msgid "Down the hill"
+msgstr "Nerför backen"
+
+msgid "Fast forward"
+msgstr "Snabbspolning"
+
+msgid "Floater"
+msgstr "Svävare"
+
+msgid "GREEN: fast forward"
+msgstr "GRÖN: snabbspolning"
+
+msgid "Give the job to the wanderer under the pointer / start"
+msgstr "Ge jobbet till vandraren under pekaren / starta"
+
+msgid "Little Wanderers"
+msgstr "Små vandrare"
+
+msgid "Mind the gap"
+msgstr "Se upp för gapet"
+
+msgid "Miner"
+msgstr "Gruvarbetare"
+
+msgid "Move the pointer (hold down)"
+msgstr "Flytta pekaren (håll in)"
+
+msgid "Not enough this time."
+msgstr "Inte tillräckligt den här gången."
+
+#, python-format
+msgid "Out: %d   Home: %d / %d"
+msgstr "Ute: %d   Hemma: %d / %d"
+
+msgid "Press BLUE again to blow them all up"
+msgstr "Tryck BLÅ igen för att spränga alla"
+
+msgid "Press OK to play it again"
+msgstr "Tryck OK för att spela igen"
+
+msgid "Press OK to try again"
+msgstr "Tryck OK för att försöka igen"
+
+msgid "Steel and bricks"
+msgstr "Stål och tegel"
+
+msgid "Steel steps"
+msgstr "Stålsteg"
+
+msgid "Stop right there"
+msgstr "Stanna där"
+
+msgid "The long way home"
+msgstr "Den långa vägen hem"
+
+msgid "Through and down"
+msgstr "Igenom och ner"
+
+#, python-format
+msgid "To come: %d"
+msgstr "Kommer: %d"
+
+msgid "Up and over"
+msgstr "Upp och över"
+
+msgid "You finished every level!"
+msgstr "Du klarade alla nivåer!"
