@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.009
+
+- Turning Rings: fixed a crash on the receiver when a ring was chosen or turned (a name the game
+  used was one Enigma2 keeps for its own screens).
+
 ## 0.7.008
 
 New game:

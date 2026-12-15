@@ -141,7 +141,7 @@ class E2Rings(Screen, HelpableScreen):
 		else:
 			self.game = re_.Game(int(self.settings.get("level", 1)))
 		self.game.best = max(self.game.best, int(self.settings.get("best", 0)))
-		self.shown = list(self.game.offsets)   # what is on screen (moves towards the offsets)
+		self.ringsShown = list(self.game.offsets)   # what is on screen (moves towards the offsets)
 		self.anim = None
 		self.pixmaps = {}
 		self.drawn = {}
@@ -217,14 +217,14 @@ class E2Rings(Screen, HelpableScreen):
 		"""Show the rings as they are, without turning them."""
 		self.timer.stop()
 		self.anim = None
-		self.shown = list(self.game.offsets)
+		self.ringsShown = list(self.game.offsets)
 		self.draw()
 
 	# ---- turning ---------------------------------------------------------
 	def startAnim(self):
 		target = list(self.game.offsets)
 		n = self.game.segments
-		start = list(self.shown)
+		start = list(self.ringsShown)
 		# the short way round
 		delta = []
 		for s, t in zip(start, target):
@@ -240,7 +240,7 @@ class E2Rings(Screen, HelpableScreen):
 		if self.anim is not None:
 			self.timer.stop()
 			self.anim = None
-			self.shown = list(self.game.offsets)
+			self.ringsShown = list(self.game.offsets)
 
 	def tick(self):
 		if self.anim is None:
@@ -249,7 +249,7 @@ class E2Rings(Screen, HelpableScreen):
 		start, delta, t0 = self.anim
 		f = min(1.0, (monotonic() - t0) / TURN_TIME)
 		f = 1 - (1 - f) * (1 - f)                  # slow down at the end
-		self.shown = [s + d * f for s, d in zip(start, delta)]
+		self.ringsShown = [s + d * f for s, d in zip(start, delta)]
 		if f >= 1.0:
 			self.finishAnim()
 		self.draw()
@@ -295,7 +295,7 @@ class E2Rings(Screen, HelpableScreen):
 			for i in range(MAX_SEGMENTS):
 				name = "b%d_%d" % (r, i)
 				if r < game.rings and i < n:
-					a = math.radians(-90 + (i + self.shown[r]) * 360.0 / n)
+					a = math.radians(-90 + (i + self.ringsShown[r]) * 360.0 / n)
 					x = CX + math.cos(a) * rs[r] - BEAD / 2.0
 					y = CY + math.sin(a) * rs[r] - BEAD / 2.0
 					lit = "_on" if r == game.ring and game.state == game.PLAY else ""
