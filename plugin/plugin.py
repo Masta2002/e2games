@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - a small collection of games for Enigma2 receivers.
+import json
 import os
 import time
 
@@ -17,7 +18,25 @@ from . import _
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 
-VERSION = "0.7.000"
+VERSION = "0.7.006"
+MENU_FILE = "/etc/enigma2/e2games_menu.json"
+
+
+def inMainMenu():
+	"""Is E2games shown in the receiver's main menu too?"""
+	try:
+		with open(MENU_FILE) as f:
+			return bool(json.load(f).get("mainmenu", False))
+	except Exception:
+		return False
+
+
+def setInMainMenu(on):
+	try:
+		with open(MENU_FILE, "w") as f:
+			json.dump({"mainmenu": bool(on)}, f)
+	except Exception:
+		pass
 
 
 def openPinball(session, table=None):
@@ -49,6 +68,11 @@ def gameList():
 	from .dots import openDots
 	from .slide import E2Slide
 	from .hockey import E2Hockey
+	from .arrows import openArrows
+	from .domino import E2Domino
+	from .sweeper import openSweeper
+	from .codebreak import openCodeBreaker
+	from .knight import E2Knight
 	from .snake import E2Snake
 	from .bubble import E2Bubble
 	from .g2048 import E2Game2048
@@ -81,11 +105,16 @@ def gameList():
 		(_("Connect Dots"), openDots),
 		(_("Sliding Puzzle"), lambda session: session.open(E2Slide)),
 		(_("Air Hockey"), lambda session: session.open(E2Hockey)),
+		(_("Arrow Escape"), openArrows),
+		(_("Domino"), lambda session: session.open(E2Domino)),
+		(_("Minefield"), openSweeper),
+		(_("Code Breaker"), openCodeBreaker),
+		(_("Graveyard Knight"), lambda session: session.open(E2Knight)),
 	]
 
 
 # menu icon for each game in gameList(), same order
-OWN_ICONS = ("pinball", "solitaire", "bubble", "sudoku", "blocks", "2048", "mine", "runner", "snake", "four", "maze", "invaders", "chess", "backgammon", "bowling", "billiards", "lastcard", "seabattle", "balloon", "minigolf", "mahjong", "dots", "slide", "hockey")
+OWN_ICONS = ("pinball", "solitaire", "bubble", "sudoku", "blocks", "2048", "mine", "runner", "snake", "four", "maze", "invaders", "chess", "backgammon", "bowling", "billiards", "lastcard", "seabattle", "balloon", "minigolf", "mahjong", "dots", "slide", "hockey", "arrows", "domino", "sweeper", "codebreak", "knight")
 
 
 # folders of other game plugins that the menu offers when they are installed
@@ -150,7 +179,7 @@ class E2gamesMenu(Screen, HelpableScreen):
 		for i in range(COLS * ROWS):
 			self["icon%d" % i] = Pixmap()
 			self["name%d" % i] = Label("")
-		self["hint"] = Label(_("OK: play    EXIT: close") + "    v" + VERSION)
+		self["hint"] = Label("")
 		self["page"] = Label("")
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {
 			"ok": (self.keyOk, _("Play the selected game")),
@@ -162,6 +191,10 @@ class E2gamesMenu(Screen, HelpableScreen):
 			"up": (self.keyUp, _("Game above")),
 			"down": (self.keyDown, _("Game below")),
 		}, -1)
+		self["colorActions"] = HelpableActionMap(self, "ColorActions", {
+			"blue": (self.keyMainMenu, _("Show E2games in the main menu too (on / off)")),
+		}, -1)
+		self.showHint()
 		self.clockTimer = eTimer()
 		self.clockTimer.callback.append(self.updateClock)
 		self.icons = {}
@@ -173,6 +206,15 @@ class E2gamesMenu(Screen, HelpableScreen):
 		self.updateClock()
 		self.clockTimer.start(10000)
 		self.refresh()
+
+	def showHint(self):
+		self["hint"].setText(_("OK: play    EXIT: close") + "    " + (_("BLUE: in main menu: yes") if inMainMenu() else _("BLUE: in main menu: no")) + "    v" + VERSION)
+
+	def keyMainMenu(self):
+		# the main menu asks mainMenuEntry() each time it opens, so this
+		# works at once, without restarting the GUI
+		setInMainMenu(not inMainMenu())
+		self.showHint()
 
 	def updateClock(self):
 		self["clock"].setText(time.strftime("%H:%M"))
@@ -237,7 +279,16 @@ def main(session, **kwargs):
 	session.open(E2gamesMenu)
 
 
+def mainMenuEntry(menuid, **kwargs):
+	"""An entry in the receiver's main menu, when chosen in the E2games menu."""
+	if menuid == "mainmenu" and inMainMenu():
+		return [("E2games", main, "e2games", 45)]
+	return []
+
+
 def Plugins(**kwargs):
 	where = [PluginDescriptor.WHERE_PLUGINMENU, PluginDescriptor.WHERE_EXTENSIONSMENU]
 	return [PluginDescriptor(name="E2games", description=_("Games for your receiver"),
-		where=where, icon="plugin.png", fnc=main)]
+			where=where, icon="plugin.png", fnc=main),
+		PluginDescriptor(name="E2games", description=_("Games for your receiver"),
+			where=PluginDescriptor.WHERE_MENU, fnc=mainMenuEntry)]

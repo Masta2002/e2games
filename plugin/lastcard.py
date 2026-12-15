@@ -16,6 +16,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyLabels, keySkin
 from . import lastcard_engine as le
+from . import gamesave
 
 CW, CH = 90, 135
 SW, SH = 46, 69
@@ -128,7 +129,11 @@ class E2LastCard(Screen, HelpableScreen):
 		}, -1)
 
 		data = loadSettings()
-		self.game = le.Game(players=int(data.get("players", 4)), level=int(data.get("level", 1)) % len(le.LEVELS))
+		saved, extra = gamesave.restore("lastcard", le, le.Game)
+		if saved is not None and saved.state != saved.MATCH_OVER:
+			self.game = saved            # the match you left last time
+		else:
+			self.game = le.Game(players=int(data.get("players", 4)), level=int(data.get("level", 1)) % len(le.LEVELS))
 		self.cursor = 0
 		self.pickIndex = 0
 		self.pixmaps = {}
@@ -155,6 +160,11 @@ class E2LastCard(Screen, HelpableScreen):
 	def gameStop(self):
 		self.timer.stop()
 		saveSettings({"players": self.game.players, "level": self.game.level})
+		game = self.game
+		if game.state != game.MATCH_OVER:
+			gamesave.store("lastcard", game, le)
+		else:
+			gamesave.forget("lastcard")
 
 	def humanTurn(self):
 		game = self.game

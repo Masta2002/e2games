@@ -14,6 +14,8 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from .solitaire_engine import Klondike
+from . import solitaire_engine
+from . import gamesave
 
 # Layout on a 1280x720 screen (scaled by 1.5 for FHD skins)
 CW, CH = 100, 140             # card size
@@ -123,7 +125,8 @@ class E2Solitaire(Screen, HelpableScreen):
 			"blue": (self.keyDraw, _("Turn a card from the stock")),
 		}, -1)
 
-		self.deal = Klondike()
+		saved, extra = gamesave.restore("solitaire", solitaire_engine, Klondike)
+		self.deal = saved if saved is not None and not saved.won() else Klondike()
 		self.cardPixmaps = {}
 		self.drawnState = {}       # cache of what each widget currently shows
 		self.cursorTop = False     # True: cursor in the top row, False: in the tableau
@@ -131,7 +134,7 @@ class E2Solitaire(Screen, HelpableScreen):
 		self.cursorIndex = 0       # card index inside the tableau column
 		self.picked = None         # (pile, index) of the picked cards
 		self.noteText = ""
-		self.seconds = 0
+		self.seconds = int(extra.get("seconds", 0)) if saved is not None and isinstance(extra, dict) else 0
 		self.finishing = False
 		self.clockTimer = eTimer()
 		self.clockTimer.callback.append(self.clockTick)
@@ -157,6 +160,11 @@ class E2Solitaire(Screen, HelpableScreen):
 	def gameStop(self):
 		self.clockTimer.stop()
 		self.finishTimer.stop()
+		# keep the deal for next time (unless it is won or not started)
+		if self.deal.moves and not self.deal.won() and not self.finishing:
+			gamesave.store("solitaire", self.deal, solitaire_engine, {"seconds": self.seconds})
+		else:
+			gamesave.forget("solitaire")
 
 	def clockTick(self):
 		if self.execing and not self.deal.won():

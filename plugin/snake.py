@@ -21,6 +21,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import snake_engine as se
+from . import gamesave
 
 CELL = 36
 BORDER = 10                   # see tools/make_snake.py
@@ -130,6 +131,12 @@ class E2Snake(Screen, HelpableScreen):
 		data = loadSettings()
 		self.game = se.Snake(walls=bool(data.get("walls", True)), speed=int(data.get("speed", 1)) % len(se.SPEEDS),
 			highscores=data.get("high", {}))
+		saved, extra = gamesave.restore("snake", se, se.Snake)
+		if saved is not None and saved.state == saved.PAUSE:
+			# the game you left last time, waiting paused
+			for k, v in self.game.highscores.items():
+				saved.highscores[k] = max(v, saved.highscores.get(k, 0))
+			self.game = saved
 		self.saved = None
 		self.pixmaps = {}
 		self.drawn = {}
@@ -160,6 +167,13 @@ class E2Snake(Screen, HelpableScreen):
 	def gameStop(self):
 		self.gameTimer.stop()
 		self.store()
+		game = self.game
+		if game.state in (game.PLAY, game.PAUSE):
+			if game.state == game.PLAY:
+				game.toggle_pause()
+			gamesave.store("snake", game, se)
+		else:
+			gamesave.forget("snake")
 
 	def store(self):
 		game = self.game

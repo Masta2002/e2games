@@ -21,6 +21,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import balloon_engine as be
+from . import gamesave
 
 PF_X, PF_Y = 30, 40           # the playfield on a 1280x720 screen
 SIDE_X, SIDE_W = 960, 300
@@ -169,6 +170,13 @@ class E2Balloon(Screen, HelpableScreen):
 		data = loadSettings()
 		self.game = be.Game(highscore=int(data.get("high", 0)), reached=int(data.get("reached", 0)), speed=int(data.get("speed", be.DEFAULT_SPEED)))
 		self.paused = False
+		saved, extra = gamesave.restore("balloon", be, be.Game)
+		if saved is not None and saved.state in (saved.PLAY, saved.CLEARED):
+			saved.highscore = max(saved.highscore, self.game.highscore)
+			saved.reached = max(saved.reached, self.game.reached)
+			saved.speed = self.game.speed
+			self.game = saved            # the flight you left last time, waiting paused
+			self.paused = True
 		self.held = {}             # key -> time of its last event while held down
 		self.keysBound = False
 		self.pixmaps = {}
@@ -211,6 +219,15 @@ class E2Balloon(Screen, HelpableScreen):
 			eActionMap.getInstance().unbindAction("", self.rawKey)
 			self.keysBound = False
 		self.store()
+		game = self.game
+		if game.state == game.DYING:
+			game.timer = 0.0
+			game.update(0.01)                # the next balloon comes (or the game ends)
+		if game.state in (game.PLAY, game.CLEARED):
+			game.set_controls(False, False)
+			gamesave.store("balloon", game, be)
+		else:
+			gamesave.forget("balloon")
 
 	def store(self):
 		g = self.game

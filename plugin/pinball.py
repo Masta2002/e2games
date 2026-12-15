@@ -20,6 +20,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import pinball_engine as pe
+from . import gamesave
 
 FRAMES = 9                    # flipper animation frames (see tools/make_assets.py)
 FLIP_BOX = (80, 78)
@@ -195,6 +196,10 @@ class E2Pinball(Screen, HelpableScreen):
 		writeNumber(TABLE_FILE, self.tableIndex)
 		self.game = pe.Pinball(readNumber(scoreFile(self.tableIndex)), self.tableIndex)
 		self.savedHigh = self.game.highscore
+		saved, extra = gamesave.restore("pinball%d" % self.tableIndex, pe, pe.Pinball)
+		if saved is not None and saved.state == saved.READY and saved.table == self.tableIndex:
+			saved.highscore = max(saved.highscore, self.savedHigh)
+			self.game = saved            # the game you left last time
 		self.keysHeld = {}             # key group -> time of the last key event
 		self.drawn = {}            # cache of what is currently drawn
 		self.flipFrames = None
@@ -232,6 +237,17 @@ class E2Pinball(Screen, HelpableScreen):
 			eActionMap.getInstance().unbindAction("", self.rawKey)
 			self.keysBound = False
 		self.storeHighscore()
+		game = self.game
+		name = "pinball%d" % self.tableIndex
+		started = game.state == game.PLAY or (game.state == game.READY and (game.score or game.balls < pe.BALLS_PER_GAME))
+		if started:
+			# a ball in play goes back on the plunger
+			game._reset_ball()
+			game.charging = False
+			game.state = game.READY
+			gamesave.store(name, game, pe)
+		else:
+			gamesave.forget(name)
 
 	def storeHighscore(self):
 		if self.game.highscore > self.savedHigh:

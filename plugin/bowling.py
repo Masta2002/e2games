@@ -22,6 +22,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import bowling_engine as be
+from . import gamesave
 
 SCALE = 240                   # pixels per metre (see tools/make_bowling.py)
 LANE_CX = 400                 # middle of the lane on a 1280x720 screen
@@ -172,6 +173,10 @@ class E2Bowling(Screen, HelpableScreen):
 		}, -1)
 
 		self.game = be.Game(highscore=readNumber(SCORE_FILE))
+		saved, extra = gamesave.restore("bowling", be, be.Game)
+		if saved is not None and saved.state == saved.AIM:
+			saved.highscore = max(saved.highscore, self.game.highscore)
+			self.game = saved            # the game you left last time
 		self.savedHigh = self.game.highscore
 		self.phase = 0
 		self.standX = 0.0           # where the bowler stands (m from the middle)
@@ -209,7 +214,17 @@ class E2Bowling(Screen, HelpableScreen):
 
 	def gameStop(self):
 		self.gameTimer.stop()
+		game = self.game
+		# a ball still rolling finishes its roll first
+		for i in range(3000):
+			if game.state != game.ROLL:
+				break
+			game.update(0.01)
 		self.storeHighscore()
+		if game.state == game.AIM and game.rolls:
+			gamesave.store("bowling", game, be)
+		else:
+			gamesave.forget("bowling")
 
 	def storeHighscore(self):
 		if self.game.highscore > self.savedHigh:

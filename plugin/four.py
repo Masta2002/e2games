@@ -16,6 +16,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import four_engine as fe
+from . import gamesave
 
 CELL = 80
 PAD = 16                      # see tools/make_four.py
@@ -135,7 +136,11 @@ class E2Four(Screen, HelpableScreen):
 		data = loadSettings()
 		level = int(data.get("level", 1)) % len(fe.LEVELS)
 		self.allStats = data.get("stats", {})
-		self.game = fe.Game(level=level, two_players=bool(data.get("two", False)))
+		saved, extra = gamesave.restore("four", fe, fe.Game)
+		if saved is not None and saved.state == saved.PLAY:
+			self.game = saved            # the game you left last time
+		else:
+			self.game = fe.Game(level=level, two_players=bool(data.get("two", False)))
 		self.useStats()
 		self.saved = None
 		self.pixmaps = {}
@@ -179,7 +184,13 @@ class E2Four(Screen, HelpableScreen):
 	def gameStop(self):
 		self.animTimer.stop()
 		self.thinkTimer.stop()
+		# a disc still falling is not on the board yet: it is played again
 		self.store()
+		game = self.game
+		if game.state == game.PLAY and game.board.moves:
+			gamesave.store("four", game, fe)
+		else:
+			gamesave.forget("four")
 
 	def store(self):
 		game = self.game

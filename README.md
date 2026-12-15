@@ -1,15 +1,19 @@
 # E2games
 
-Games for Enigma2 receivers (developed for OpenViX). Games: **Pinball** (three tables), **Solitaire** (Klondike), **Bubble Shooter**, **Sudoku**, **Blocks** (falling blocks), **2048**, **Diamond Mine** (a digging game in the style of the classic rocks-and-diamonds games, with its own rules code, graphics and caves) and **LCD Runner** (a platform game in the style of the old handheld LCD games, with its own characters, graphics and courses), **Snake**, **Four in a Row** (against the computer on three levels, or two players), **Mouse Maze** (a maze chase game: a mouse, four cats and cheese, with its own mazes and characters) **Star Defense** (a shoot-'em-up against marching space creatures, with its own creatures and graphics), **Chess**, **Backgammon** (both against the computer or two players) **Bowling** (ten-pin, seen from above, with pin physics) **Billiards** (eight-ball pool against the computer or two players), **Last Card** (a shedding card game against one to three computer players, with its own cards) **Sea Battle** (place your fleet and sink the computer's, with its own graphics) **Balloon Flight** (a hot air balloon side-scroller over the countryside, through caves and factory halls, with its own graphics) **Minigolf** (18 holes for one to four players, with sand, water, slopes, bumpers, a windmill and a moving gate), **Mahjong** (mahjong solitaire on four layouts, with its own tiles; every deal can be cleared) **Connect Dots** (join the dots of each colour with lines that fill the grid; endless puzzles from 5 x 5 to 10 x 10), **Sliding Puzzle** (3 x 3 to 5 x 5, with numbers or one of two original pictures) and **Air Hockey** (against the computer on three levels).
+Games for Enigma2 receivers (developed for OpenViX). Games: **Pinball** (three tables), **Solitaire** (Klondike), **Bubble Shooter**, **Sudoku**, **Blocks** (falling blocks), **2048**, **Diamond Mine** (a digging game in the style of the classic rocks-and-diamonds games, with its own rules code, graphics and caves) and **LCD Runner** (a platform game in the style of the old handheld LCD games, with its own characters, graphics and courses), **Snake**, **Four in a Row** (against the computer on three levels, or two players), **Mouse Maze** (a maze chase game: a mouse, four cats and cheese, with its own mazes and characters) **Star Defense** (a shoot-'em-up against marching space creatures, with its own creatures and graphics), **Chess**, **Backgammon** (both against the computer or two players) **Bowling** (ten-pin, seen from above, with pin physics) **Billiards** (eight-ball pool against the computer or two players), **Last Card** (a shedding card game against one to three computer players, with its own cards) **Sea Battle** (place your fleet and sink the computer's, with its own graphics) **Balloon Flight** (a hot air balloon side-scroller over the countryside, through caves and factory halls, with its own graphics) **Minigolf** (18 holes for one to four players, with sand, water, slopes, bumpers, a windmill and a moving gate), **Mahjong** (mahjong solitaire on four layouts, with its own tiles; every deal can be cleared) **Connect Dots** (join the dots of each colour with lines that fill the grid; endless puzzles from 5 x 5 to 10 x 10), **Sliding Puzzle** (3 x 3 to 5 x 5, with numbers or one of two original pictures) **Air Hockey** (against the computer on three levels), **Arrow Escape** (send the arrows off the board one by one without hitting another; endless levels from 5 x 5 to 12 x 12), **Domino** (the draw game against one to three computer players), **Minefield** (open the safe squares and mark the mines, on three board sizes), **Code Breaker** (find the hidden row of colours from black and white answer pins, on three levels) and **Graveyard Knight** (a knight in armour fights zombies, bats, ghosts and demons through a graveyard, a haunted forest and a castle, with its own characters and graphics).
 
-- Native Enigma2 plugin (no pygame/SDL needed): `plugin.py` (menu), one screen module per game (`pinball.py`, `solitaire.py`, `bubble.py`, `sudoku.py`, `blocks.py`, `g2048.py`, `mine.py`, `runner.py`, `snake.py`, `four.py`, `maze.py`, `invaders.py`, `chess.py`, `backgammon.py`, `bowling.py`, `billiards.py`, `lastcard.py`, `seabattle.py`, `balloon.py`, `minigolf.py`, `mahjong.py`, `dots.py`, `slide.py`, `hockey.py`) and a pure-Python engine for each (`pinball_engine.py`, `solitaire_engine.py`, `bubble_engine.py`, `sudoku_engine.py`, `blocks_engine.py`, `g2048_engine.py`, `mine_engine.py`, `runner_engine.py`, `snake_engine.py`, `four_engine.py`, `maze_engine.py`, `invaders_engine.py`, `chess_engine.py`, `backgammon_engine.py`, `bowling_engine.py`, `billiards_engine.py`, `lastcard_engine.py`, `seabattle_engine.py`, `balloon_engine.py`, `minigolf_engine.py`, `mahjong_engine.py`, `dots_engine.py`, `slide_engine.py`, `hockey_engine.py`).
-- Languages: English (source) and Finnish (`plugin/po/fi.po`), chosen automatically from the system language.
+- Native Enigma2 plugin (no pygame/SDL needed): `plugin.py` (menu), one screen module per game (`pinball.py`, `solitaire.py`, `bubble.py`, `sudoku.py`, `blocks.py`, `g2048.py`, `mine.py`, `runner.py`, `snake.py`, `four.py`, `maze.py`, `invaders.py`, `chess.py`, `backgammon.py`, `bowling.py`, `billiards.py`, `lastcard.py`, `seabattle.py`, `balloon.py`, `minigolf.py`, `mahjong.py`, `dots.py`, `slide.py`, `hockey.py`, `arrows.py`, `domino.py`, `sweeper.py`, `codebreak.py`, `knight.py`) and a pure-Python engine for each (`pinball_engine.py`, `solitaire_engine.py`, `bubble_engine.py`, `sudoku_engine.py`, `blocks_engine.py`, `g2048_engine.py`, `mine_engine.py`, `runner_engine.py`, `snake_engine.py`, `four_engine.py`, `maze_engine.py`, `invaders_engine.py`, `chess_engine.py`, `backgammon_engine.py`, `bowling_engine.py`, `billiards_engine.py`, `lastcard_engine.py`, `seabattle_engine.py`, `balloon_engine.py`, `minigolf_engine.py`, `mahjong_engine.py`, `dots_engine.py`, `slide_engine.py`, `hockey_engine.py`, `arrows_engine.py`, `domino_engine.py`, `sweeper_engine.py`, `codebreak_engine.py`, `knight_engine.py`).
+- Languages: English (source), Finnish, German, Italian, Greek, Swedish, Spanish and Portuguese
+  (`plugin/po/*.po`), chosen automatically from the system language. German and Italian by Lululla
+  Team, Greek by giorbak.
+- Every game keeps a game in progress: leave with EXIT and it is there again next time
+  (`/etc/enigma2/e2games_<game>.save`; fast games come back paused).
 - HD (1280x720), FHD (1920x1080) and WQHD (2560x1440) skins are supported; screens are centred on the desktop.
   Only the WQHD pictures are installed (`images/wqhd`): on smaller skins `plugin/imageload.py` makes
   each picture smaller with Enigma2's own picture loader when it is first needed. A picture that should
   look different at a smaller size can still be given its own file in `images/hd` or `images/fhd`;
   such a file is always used first.
-- Start menu is a grid of game icons (arrows to choose, OK to play). Other game plugins that are installed separately (Chess, Uno, Pacman, Tetris and similar) are shown in the menu too, so they can be started from the same place; they are not part of this package.
+- Start menu is a grid of game icons (arrows to choose, OK to play). Other game plugins that are installed separately (Chess, Uno, Pacman, Tetris and similar) are shown in the menu too, so they can be started from the same place; they are not part of this package. BLUE in the menu puts E2games in the receiver's main menu too (and takes it away again).
 
 ## Install
 
@@ -59,6 +63,42 @@ Air Hockey: hold the arrows down to move your red paddle (also on a slant, with 
 puck into the computer's goal on the right. First to seven goals wins. OK starts and goes on, RED =
 pause, GREEN = computer level (easy / normal / hard, new game), YELLOW = new game, EXIT = back to
 the menu.
+
+Arrow Escape: the arrows move the cursor, OK sends the chosen arrow off the board. An arrow can go
+when nothing lies in front of its head all the way to the edge; choosing a blocked arrow costs one
+of your three hearts. Clear the board to go to the next level (the boards grow from 5 x 5 to
+12 x 12). GREEN = hint, YELLOW = start the level again, BLUE = new game from level 1, EXIT = back
+to the menu. Your best level is kept.
+
+Domino: a double-six set; you and one to three computer players get 7 tiles (5 each with three or
+four players). LEFT / RIGHT choose a tile (the ones that fit stand higher, and the table shows
+where it would go), UP / DOWN take the other end of the line when the tile fits both, OK plays it.
+When nothing fits, OK draws from the boneyard, and when the boneyard is empty, OK passes. The first
+to play all tiles wins the pips left in the other hands; a blocked round goes to the lightest
+hand. First to 100 points wins the match. RED = computer level (easy / normal, new match), GREEN =
+number of computer players (new match), YELLOW = new match, EXIT = back to the menu.
+
+Minefield: the arrows move, OK opens a square, RED marks a mine (or takes the mark away). A number
+tells how many mines lie around the square; OK on a number whose mines are all marked opens the
+squares around it. The first square you open is never a mine. GREEN = level (easy 9 x 9 with 10
+mines, normal 16 x 16 with 40, hard 24 x 14 with 66), YELLOW = new game, EXIT = back to the menu.
+Every level keeps its game in progress and its best time.
+
+Code Breaker: LEFT / RIGHT choose a place in the row, UP / DOWN or the number keys choose its colour
+(a number key also moves to the next place), OK tries the row. A black pin is a right colour in the
+right place, a white pin a right colour in another place. Easy: 4 places, 6 colours, no colour
+twice, 10 tries; normal: colours can repeat; hard: 5 places, 8 colours, 12 tries. RED = level,
+GREEN = hint (shows one place of the code), YELLOW = new game, EXIT = back to the menu.
+
+Graveyard Knight: LEFT / RIGHT walk (hold down), UP jumps the way you walk (straight up when you
+stand) or climbs a ladder, 1 / 2 / 3 jump left / straight up / right, DOWN crouches or climbs down,
+OK throws (hold it down to keep throwing). A hit takes the knight's armour and a second hit a life;
+a pit costs a life at once. Every 1000 points an enemy leaves new armour, zombies often do when you
+have none, and every 5000 points give an extra life. Defeated enemies sometimes leave a dagger, an
+axe, a lance or a bag of gold. The demon at the end of each level has the key to the next one; from
+the fourth room of a level you start again there. On the title, LEFT / RIGHT choose the start
+level among the levels reached. RED = pause, YELLOW = new game, EXIT = back to the menu (the game
+waits, paused, for next time).
 Tables: Classic (stand-up targets), Target Bank (drop targets and a saucer), Star Lanes (rollover lanes,
 posts and a saucer). Each table keeps its own high score.
 
@@ -184,6 +224,10 @@ EXIT = back to the menu.
     python3 tools/make_dots.py  # regenerate Connect Dots graphics (needs Pillow)
     python3 tools/make_slide.py  # regenerate sliding puzzle tiles (needs Pillow)
     python3 tools/make_hockey.py  # regenerate air hockey graphics (needs Pillow)
+    python3 tools/make_domino.py  # regenerate domino tiles (needs Pillow)
+    python3 tools/make_sweeper.py  # regenerate Minefield squares (needs Pillow)
+    python3 tools/make_codebreak.py  # regenerate Code Breaker pegs (needs Pillow)
+    python3 tools/make_knight.py  # regenerate Graveyard Knight characters and rooms (needs Pillow)
     python3 tools/make_icons.py    # regenerate start menu icons (needs Pillow)
     python3 tools/test_engine.py   # pinball physics self-test
     python3 tools/test_solitaire.py  # solitaire rules self-test
@@ -208,7 +252,21 @@ EXIT = back to the menu.
     python3 tools/test_mahjong.py  # mahjong layouts, rules, and every deal can be cleared
     python3 tools/test_dots.py  # Connect Dots puzzles and drawing lines
     python3 tools/test_slide_hockey.py  # sliding puzzle rules and air hockey physics and computer
+    python3 tools/test_arrows.py  # Arrow Escape puzzles can always be cleared
+    python3 tools/test_domino.py  # domino rules, computer matches and the line on the table
+    python3 tools/test_sweeper.py  # Minefield rules; a simple solver plays many games
+    python3 tools/test_codebreak.py  # Code Breaker scoring, levels and hints
+    python3 tools/test_knight.py  # Graveyard Knight rules; a bot crosses every room
+    python3 tools/test_gamesave.py  # games in progress are saved and read back
+    python3 tools/make_pot.py  # collect the texts into plugin/po/E2games.pot
+    python3 tools/check_po.py  # every language has every text (build.sh runs it)
     sh tools/build.sh              # compiles .mo and builds dist/*.ipk
+
+## Translations
+
+`plugin/po/E2games.pot` has every text of the plugin (`python3 tools/make_pot.py` collects them).
+To add a language, copy it to `plugin/po/<language code>.po` and fill in the `msgstr` lines;
+`python3 tools/check_po.py` tells what is still missing. `tools/build.sh` compiles every `.po`.
 
 ## Bitbake recipe
 

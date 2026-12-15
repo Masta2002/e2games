@@ -22,6 +22,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import minigolf_engine as mg
+from . import gamesave
 
 PF_X, PF_Y = 30, 40           # the course picture on a 1280x720 screen
 SIDE_X, SIDE_W = 960, 300
@@ -170,7 +171,15 @@ class E2Minigolf(Screen, HelpableScreen):
 
 		data = loadSettings()
 		self.best = int(data.get("best", 0))
-		self.game = mg.Game(int(data.get("players", 1)))
+		saved, extra = gamesave.restore("minigolf", mg, mg.Game)
+		if saved is not None and saved.state != saved.OVER:
+			self.game = saved            # the round you left last time
+			if saved.state == saved.MOVING:
+				# left while the ball rolled: it stops where it was
+				saved.ball.vx = saved.ball.vy = 0.0
+				saved.state = saved.AIM
+		else:
+			self.game = mg.Game(int(data.get("players", 1)))
 		self.newBest = False
 		self.angle = 0.0
 		self.powerMode = False
@@ -210,6 +219,12 @@ class E2Minigolf(Screen, HelpableScreen):
 
 	def store(self):
 		saveSettings({"players": self.game.players, "best": self.best})
+		game = self.game
+		started = game.hole > 0 or game.turn > 0 or game.strokes > 0
+		if game.state != game.OVER and started:
+			gamesave.store("minigolf", game, mg)
+		else:
+			gamesave.forget("minigolf")
 
 	def startShot(self):
 		"""Aim at the cup for a new shot."""

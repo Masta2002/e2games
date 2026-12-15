@@ -109,7 +109,27 @@ def prepareSkin(skin):
 		late.append((name, path))
 		return "<%s%s>" % (tag, attrs)
 
-	return _pixmapAttr.sub(change, skin), late
+	skin = _pixmapAttr.sub(change, skin)
+	# help texts: made a little smaller when a language needs more room
+	for m in _helpLabel.finditer(skin):
+		late.append(("fit", m.group(1), int(m.group(2)), int(m.group(3)), int(m.group(4))))
+	return skin, late
+
+
+_helpLabel = re.compile(r'<widget name="(help)" position="[^"]*" size="(\d+),(\d+)" font="Regular;(\d+)"')
+
+
+def fittingSize(text, width, height, size):
+	"""A font size (at most `size`) at which the text roughly fits the label:
+	labels wrap long lines, so count the lines it needs."""
+	smallest = int(size * 0.72)
+	while size > smallest:
+		per_line = max(8, int(width / (size * 0.5)))
+		lines = sum(max(1, -(-len(part) // per_line)) for part in text.split("\n"))
+		if lines * size * 1.15 <= height * 1.12:
+			break
+		size -= 1
+	return size
 
 
 class _SkinImages(object):
@@ -120,18 +140,33 @@ class _SkinImages(object):
 		self.late = late
 
 	def apply(self):
-		for name, path in self.late:
+		for item in self.late:
+			if item[0] == "fit":
+				self.fit(*item[1:])
+				continue
+			name, path = item
 			pixmap = loadImage(path)
 			if pixmap is not None and self.screen[name].instance:
 				self.screen[name].instance.setPixmap(pixmap)
+
+	def fit(self, name, width, height, size):
+		try:
+			widget = self.screen[name]
+			text = widget.getText() if hasattr(widget, "getText") else ""
+			new = fittingSize(text or "", width, height, size)
+			if new < size and widget.instance:
+				from enigma import gFont
+				widget.instance.setFont(gFont("Regular", new))
+		except Exception as err:
+			print("[E2games] help text size: %s" % err)
 
 
 def attachSkinImages(screen, late):
 	"""Call after Screen.__init__: makes the widgets and sets their pictures when shown."""
 	from Components.Pixmap import Pixmap
-	for name, path in late:
-		if name not in screen:
-			screen[name] = Pixmap()
+	for item in late:
+		if item[0] != "fit" and item[0] not in screen:
+			screen[item[0]] = Pixmap()
 	if late:
 		# Enigma2 runs anything in onLayoutFinish that is not a bound method with
 		# exec(), as code text: so this must be a method, not a plain function

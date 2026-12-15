@@ -22,6 +22,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import billiards_engine as be
+from . import gamesave
 
 RAIL = 40
 TABLE_X, TABLE_Y = 20, 170    # table image (with rails) on a 1280x720 screen
@@ -158,7 +159,11 @@ class E2Billiards(Screen, HelpableScreen):
 		}, -1)
 
 		data = loadSettings()
-		self.game = be.Game(level=int(data.get("level", 1)) % len(be.LEVELS), two_players=bool(data.get("two", False)))
+		saved, extra = gamesave.restore("billiards", be, be.Game)
+		if saved is not None and saved.state in (saved.PLACE, saved.AIM):
+			self.game = saved            # the game you left last time
+		else:
+			self.game = be.Game(level=int(data.get("level", 1)) % len(be.LEVELS), two_players=bool(data.get("two", False)))
 		wins = data.get("wins", [0, 0])
 		if isinstance(wins, list) and len(wins) == 2:
 			self.game.wins = [int(wins[0]), int(wins[1])]
@@ -197,7 +202,17 @@ class E2Billiards(Screen, HelpableScreen):
 
 	def gameStop(self):
 		self.gameTimer.stop()
+		game = self.game
+		# balls still rolling stop first, and the shot counts
+		for i in range(6000):
+			if game.state != game.MOVING:
+				break
+			game.update(0.01)
 		self.store()
+		if game.state in (game.PLACE, game.AIM) and game.after_break:
+			gamesave.store("billiards", game, be)
+		else:
+			gamesave.forget("billiards")
 
 	def store(self):
 		game = self.game

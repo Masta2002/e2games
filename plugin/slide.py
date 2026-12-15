@@ -21,6 +21,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import slide_engine as se
+from . import gamesave
 
 GAP = 6
 TILE = {3: 190, 4: 142, 5: 112}          # tools/make_slide.py
@@ -73,7 +74,7 @@ class E2Slide(Screen, HelpableScreen):
 		for name in self.tileNames:
 			parts.append('<widget name="%s" position="0,0" size="%d,%d" zPosition="3" alphatest="blend" />' % (name, v(TILE[big]), v(TILE[big])))
 		parts.append('<widget name="preview" position="%d,%d" size="%d,%d" zPosition="3" alphatest="blend" />' % (v(SIDE_X + 320), v(80), v(200), v(200)))
-		label("title", SIDE_X, 30, 300, 46, 34, "#ffffff")
+		label("title", SIDE_X, 30, SIDE_W, 46, 34, "#ffffff")
 		label("board", SIDE_X, 80, 300, 32, 22, "#96d7ff")
 		label("info", SIDE_X, 120, 300, 160, 20, "#e0e4f0", valign="top")
 		label("message", SIDE_X, 290, SIDE_W, 70, 26, "#ffd23c", valign="top")
@@ -125,7 +126,11 @@ class E2Slide(Screen, HelpableScreen):
 		self.best = dict(data.get("best", {}))
 		size = int(data.get("size", 4))
 		self.mode = int(data.get("mode", 0)) % len(MODES)
-		self.game = se.Game(size if size in se.SIZES else 4)
+		saved, extra = gamesave.restore("slide", se, se.Game)
+		if saved is not None and saved.state == saved.PLAY and saved.n in se.SIZES:
+			self.game = saved            # the puzzle you left last time
+		else:
+			self.game = se.Game(size if size in se.SIZES else 4)
 		self.newBest = False
 		self.anim = None            # (tile, from x, y, to x, y, start time)
 		self.pixmaps = {}
@@ -159,6 +164,11 @@ class E2Slide(Screen, HelpableScreen):
 
 	def store(self):
 		saveSettings({"size": self.game.n, "mode": self.mode, "best": self.best})
+		game = self.game
+		if game.state == game.PLAY and game.moves:
+			gamesave.store("slide", game, se)
+		else:
+			gamesave.forget("slide")
 
 	def second(self):
 		game = self.game

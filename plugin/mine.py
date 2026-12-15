@@ -20,6 +20,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import mine_engine as me
+from . import gamesave
 
 T = 48                        # tile size on a 1280x720 screen
 VIEW_COLS, VIEW_ROWS = 13, 13   # square view, odd so the player sits in the middle
@@ -137,6 +138,11 @@ class E2Mine(Screen, HelpableScreen):
 		self.bestScore = readNumber(SCORE_FILE)
 		self.choice = self.mine.unlocked - 1
 		self.paused = False
+		saved, extra = gamesave.restore("mine", me, me.Mine)
+		if saved is not None and saved.state == saved.PLAY:
+			saved.unlocked = max(saved.unlocked, self.mine.unlocked)
+			self.mine = saved            # the cave you left last time, waiting paused
+			self.paused = True
 		self.pixmaps = {}
 		self.drawn = {}
 		self.viewR = 0
@@ -180,6 +186,16 @@ class E2Mine(Screen, HelpableScreen):
 			eActionMap.getInstance().unbindAction("", self.rawKey)
 			self.keysBound = False
 		self.storeProgress()
+		mine = self.mine
+		# a falling boulder or an explosion plays out first
+		for i in range(500):
+			if mine.state != mine.DYING:
+				break
+			mine.update(0.02)
+		if mine.state == mine.PLAY:
+			gamesave.store("mine", mine, me)
+		else:
+			gamesave.forget("mine")
 
 	def storeProgress(self):
 		if self.mine.unlocked > readNumber(PROGRESS_FILE, 1):

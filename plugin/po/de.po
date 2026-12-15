@@ -1,0 +1,2167 @@
+# E2games - de translation
+# Translated by Lululla Team
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: E2games\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#, python-format
+msgid "%d pins"
+msgstr "%d Pins"
+
+#, python-format
+msgid "%d places, %d colours"
+msgstr "%d Plätze, %d Farben"
+
+#, python-format
+msgid "%d strokes - the hole is over"
+msgstr "%d Schläge – das Loch ist vorbei"
+
+#, python-format
+msgid "%d x %d, puzzle %d"
+msgstr "%d x %d, Rätsel %d"
+
+#, python-format
+msgid "%s drew a tile"
+msgstr "%s zieht einen Stein"
+
+#, python-format
+msgid "%s is playing..."
+msgstr "%s spielt..."
+
+#, python-format
+msgid "%s passed"
+msgstr "%s passt"
+
+#, python-format
+msgid "%s to move"
+msgstr "%s zum Verschieben"
+
+#, python-format
+msgid "%s wins the match"
+msgstr "%s gewinnt das Match"
+
+#, python-format
+msgid "%s wins!"
+msgstr "%s gewinnt!"
+
+#, python-format
+msgid "%s won the round"
+msgstr "%s hat die Runde gewonnen"
+
+#, python-format
+msgid "%s: aim and press OK"
+msgstr "%s: Zielen und OK drücken"
+
+#, python-format
+msgid "%s: ball in hand"
+msgstr "%s: Ball in der Hand"
+
+#, python-format
+msgid "%s: choose a checker"
+msgstr "%s: Wähle einen Stein"
+
+#, python-format
+msgid "%s: choose where to move"
+msgstr "%s: Wählen Sie, wohin verschoben werden soll"
+
+#, python-format
+msgid "%s: no possible moves"
+msgstr "%s: keine möglichen Bewegungen"
+
+#, python-format
+msgid "%s: press OK to shoot"
+msgstr "%s: Drücken Sie OK, um zu schießen"
+
+#, python-format
+msgid "%s: roll the dice (OK)"
+msgstr "%s: Wirf die Würfel (OK)"
+
+#, python-format
+msgid "%s: stroke %d"
+msgstr "%s: Strich %d"
+
+msgid "(GREEN)"
+msgstr "(GRÜN)"
+
+msgid "(backgammon, 3 points)"
+msgstr "(Backgammon, 3 Punkte)"
+
+msgid "(gammon, 2 points)"
+msgstr "(Gammon, 2 Punkte)"
+
+msgid "(the tile moves the way of the arrow)"
+msgstr "(Das Plättchen bewegt sich in Pfeilrichtung)"
+
+#, python-format
+msgid "+%d points"
+msgstr "+%d Punkte"
+
+msgid "0: clear the cell"
+msgstr "0: Zelle löschen"
+
+msgid "1 pin"
+msgstr "1 Stift"
+
+msgid "1-9: enter a number"
+msgstr "1-9: Geben Sie eine Zahl ein"
+
+msgid "1/4 Where you stand: LEFT / RIGHT, then OK"
+msgstr "1/4 Wo Sie stehen: LINKS / RECHTS, dann OK"
+
+msgid "100 coins: an extra balloon."
+msgstr "100 Münzen: ein zusätzlicher Ballon."
+
+msgid "18 holes. Water costs a stroke;"
+msgstr "18 Löcher. Wasser kostet einen Schlaganfall;"
+
+msgid "2/4 Direction: LEFT / RIGHT, then OK"
+msgstr "2/4 Richtung: LINKS / RECHTS, dann OK"
+
+msgid "3/4 Spin: LEFT / RIGHT, then OK"
+msgstr "3/4 Drehung: LINKS / RECHTS, dann OK"
+
+msgid "4/4 Power: press OK to throw"
+msgstr "4/4 Power: Zum Werfen OK drücken"
+
+msgid "50 moves without a capture or pawn move"
+msgstr "50 Züge ohne Schlagen oder Bauernzug"
+
+msgid "A hit gives another shot."
+msgstr "Ein Treffer gibt einen weiteren Schuss."
+
+msgid "A number tells how many mines lie around the square. Mark the mines with RED; OK on a number whose mines are all marked opens the squares around it. Open every safe square to win."
+msgstr "Eine Zahl sagt, wie viele Minen um das Feld liegen. Markiere Minen mit ROT; OK auf einer Zahl, deren Minen alle markiert sind, öffnet die Felder ringsum. Öffne alle sicheren Felder, um zu gewinnen."
+
+msgid "A throw has four steps, each ended with OK: 1. LEFT / RIGHT: where you stand  2. LEFT / RIGHT: direction  3. LEFT / RIGHT: spin (the ball curves near the pins)  4. power: press OK when the meter is where you want it."
+msgstr "Ein Wurf besteht aus vier Schritten, die jeweils mit „OK“ enden: 1. LINKS/RECHTS: wo Sie stehen 2. LINKS/RECHTS: Richtung 3. LINKS/RECHTS: Drehen (der Ball krümmt sich in der Nähe der Stifte) 4. Leistung: Drücken Sie OK, wenn sich die Anzeige an der gewünschten Stelle befindet."
+
+msgid "A tie - no points"
+msgstr "Unentschieden - keine Punkte"
+
+msgid "A tie!"
+msgstr "Ein Unentschieden!"
+
+msgid "A tile is free when nothing lies"
+msgstr "Ein Plättchen ist frei, wenn nichts liegt"
+
+msgid "Against the computer"
+msgstr "Gegen den Computer"
+
+msgid "Against the computer / two players (starts a new game)"
+msgstr "Gegen den Computer / zwei Spieler (beginnt ein neues Spiel)"
+
+msgid "Aim finely / move the ball"
+msgstr "Fein zielen / Ball bewegen"
+
+msgid "Aim finely left"
+msgstr "Zielen Sie fein nach links"
+
+msgid "Aim finely right"
+msgstr "Zielen Sie genau richtig"
+
+msgid "Aim left"
+msgstr "Ziel nach links"
+
+msgid "Aim left (hold to turn)"
+msgstr "Nach links zielen (halten, um sich zu drehen)"
+
+msgid "Aim left / move the ball"
+msgstr "Nach links zielen / den Ball bewegen"
+
+msgid "Aim right"
+msgstr "Richtig zielen"
+
+msgid "Aim right (hold to turn)"
+msgstr "Nach rechts zielen (halten, um sich zu drehen)"
+
+msgid "Aim right / move the ball"
+msgstr "Nach rechts zielen / den Ball bewegen"
+
+msgid "Aim speed"
+msgstr "Zielgeschwindigkeit"
+
+#, python-format
+msgid "Aim: %.1f°"
+msgstr "Ziel: %.1f°"
+
+msgid "Air Hockey"
+msgstr "Airhockey"
+
+msgid "Albatross!"
+msgstr "Albatros!"
+
+msgid "All caves cleared!"
+msgstr "Alle Höhlen geräumt!"
+
+msgid "All joined - now fill every square"
+msgstr "Alles verbunden – jetzt füllen Sie jedes Quadrat aus"
+
+#, python-format
+msgid "All mines found in %s!"
+msgstr "Alle Minen gefunden in %s!"
+
+msgid "All tiles cleared!"
+msgstr "Alle Kacheln gelöscht!"
+
+msgid "An arrow can leave when nothing lies in front of its head, all the way to the edge. A blocked arrow costs a heart. Clear the board!"
+msgstr "Ein Pfeil kann hinaus, wenn vor seiner Spitze bis zum Rand nichts liegt. Ein blockierter Pfeil kostet ein Herz. Leere das Brett!"
+
+msgid "An unfinished game is saved and continues next time."
+msgstr "Ein nicht beendetes Spiel wird gespeichert und beim nächsten Mal fortgesetzt."
+
+msgid "Arrow Escape"
+msgstr "Pfeilflucht"
+
+msgid "Arrows (hold down): move your"
+msgstr "Pfeile (gedrückt halten): Bewegen Sie Ihre"
+
+#, python-format
+msgid "Arrows left: %d"
+msgstr "Pfeile übrig: %d"
+
+msgid "Arrows: move"
+msgstr "Pfeile: bewegen"
+
+msgid "Arrows: move (hold to keep walking)"
+msgstr "Pfeile: bewegen (halten, um weiterzugehen)"
+
+msgid "Arrows: move between free tiles"
+msgstr "Pfeile: Bewegen Sie sich zwischen freien Kacheln"
+
+msgid "Arrows: move the cursor"
+msgstr "Pfeile: Bewegen Sie den Cursor"
+
+msgid "Arrows: move the ship / the aim"
+msgstr "Pfeile: Bewegen Sie das Schiff / das Ziel"
+
+msgid "Arrows: run (the mouse turns at the next corner)"
+msgstr "Pfeile: laufen (die Maus dreht sich an der nächsten Ecke)"
+
+msgid "Arrows: slide a tile into the empty square"
+msgstr "Pfeile: Schieben Sie ein Plättchen in das leere Feld"
+
+msgid "Arrows: slide the tiles"
+msgstr "Pfeile: Verschieben Sie die Kacheln"
+
+msgid "Arrows: turn"
+msgstr "Pfeile: drehen"
+
+msgid "BLUE: computer level (new game)"
+msgstr "BLAU: Computerebene (neues Spiel)"
+
+msgid "BLUE: difficulty of the next game"
+msgstr "BLAU: Schwierigkeitsgrad des nächsten Spiels"
+
+msgid "BLUE: hint"
+msgstr "BLAU: Hinweis"
+
+msgid "BLUE: in main menu: no"
+msgstr "BLAU: im Hauptmenü: nein"
+
+msgid "BLUE: in main menu: yes"
+msgstr "BLAU: im Hauptmenü: ja"
+
+msgid "BLUE: new game from level 1"
+msgstr "BLAU: neues Spiel ab Level 1"
+
+msgid "BLUE: next layout (new game)"
+msgstr "BLAU: nächstes Layout (neues Spiel)"
+
+msgid "BLUE: opponent (computer level / two players)"
+msgstr "BLAU: Gegner (Computerebene / zwei Spieler)"
+
+msgid "BLUE: pause"
+msgstr "BLAU: Pause"
+
+msgid "BLUE: play with white / black (new game)"
+msgstr "BLAU: mit Weiß/Schwarz spielen (neues Spiel)"
+
+msgid "BLUE: right flipper"
+msgstr "BLAU: rechter Flipper"
+
+msgid "BLUE: scorecard"
+msgstr "BLAU: Scorekarte"
+
+msgid "BLUE: swap with the next bubble"
+msgstr "BLAU: Mit der nächsten Blase tauschen"
+
+msgid "BLUE: turn a card from the stock"
+msgstr "BLAU: Eine Karte aus dem Vorrat umdrehen"
+
+msgid "Back to aiming"
+msgstr "Zurück zum Zielen"
+
+msgid "Back to menu"
+msgstr "Zurück zum Menü"
+
+msgid "Back to the previous step"
+msgstr "Zurück zum vorherigen Schritt"
+
+msgid "Backgammon"
+msgstr "Backgammon"
+
+msgid "Ball in hand: arrows move the white ball, OK puts it down"
+msgstr "Ball in der Hand: Pfeile bewegen den weißen Ball, OK legt ihn hin"
+
+msgid "Ball saved!"
+msgstr "Ball gerettet!"
+
+msgid "Balloon Flight"
+msgstr "Ballonflug"
+
+msgid "Balls"
+msgstr "Bälle"
+
+msgid "Beat the clock!"
+msgstr "Schlage die Uhr!"
+
+msgid "Best"
+msgstr "Am besten"
+
+#, python-format
+msgid "Best level: %d"
+msgstr "Bestes Level: %d"
+
+msgid "Best score"
+msgstr "Bestes Ergebnis"
+
+msgid "Best time"
+msgstr "Beste Zeit"
+
+#, python-format
+msgid "Best time: %s"
+msgstr "Beste Zeit: %s"
+
+#, python-format
+msgid "Best total: %d"
+msgstr "Beste Summe: %d"
+
+#, python-format
+msgid "Best: %d moves, %s"
+msgstr "Am besten: %d Bewegungen, %s"
+
+#, python-format
+msgid "Best: %d tries"
+msgstr "Bestes: %d Versuche"
+
+msgid "Billiards"
+msgstr "Billard"
+
+msgid "Birdie!"
+msgstr "Birdie!"
+
+msgid "Bishop"
+msgstr "Bischof"
+
+msgid "Black"
+msgstr "Schwarz"
+
+msgid "Black wins"
+msgstr "Schwarz gewinnt"
+
+msgid "Black wins!"
+msgstr "Schwarz gewinnt!"
+
+msgid "Blocked!"
+msgstr "Blockiert!"
+
+msgid "Blocks"
+msgstr "Blöcke"
+
+msgid "Board size"
+msgstr "Boardgröße"
+
+msgid "Bogey"
+msgstr "Bogey"
+
+#, python-format
+msgid "Boneyard: %d"
+msgstr "Talon: %d"
+
+msgid "Bonus!"
+msgstr "Bonus!"
+
+#, python-format
+msgid "Bonus: %d"
+msgstr "Bonus: %d"
+
+msgid "Boom! You hit a mine."
+msgstr "Bumm! Du hast eine Mine getroffen."
+
+msgid "Both flippers"
+msgstr "Beide Flossen"
+
+msgid "Both players use the same remote"
+msgstr "Beide Spieler verwenden dieselbe Fernbedienung"
+
+msgid "Bowl"
+msgstr "Schüssel"
+
+msgid "Bowling"
+msgstr "Bowling"
+
+msgid "Break!"
+msgstr "Brechen!"
+
+msgid "Bridge"
+msgstr "Brücke"
+
+msgid "Bubble Shooter"
+msgstr "Blasenschütze"
+
+msgid "Bumpers"
+msgstr "Stoßstangen"
+
+msgid "Burner (hold down)"
+msgstr "Brenner (gedrückt halten)"
+
+msgid "Burner (hold down) / start"
+msgstr "Brenner (gedrückt halten) / starten"
+
+msgid "Cancel selection / back to menu"
+msgstr "Auswahl abbrechen / zurück zum Menü"
+
+msgid "Card to the foundation"
+msgstr "Karte zur Stiftung"
+
+msgid "Cave"
+msgstr "Höhle"
+
+msgid "Cave cleared!"
+msgstr "Höhle geräumt!"
+
+msgid "Change aim speed"
+msgstr "Zielgeschwindigkeit ändern"
+
+msgid "Change table (between games)"
+msgstr "Tisch wechseln (zwischen den Spielen)"
+
+msgid "Check!"
+msgstr "Überprüfen!"
+
+msgid "Checkmate"
+msgstr "Schachmatt"
+
+msgid "Chess"
+msgstr "Schach"
+
+msgid "Choose a cave / new game"
+msgstr "Wählen Sie eine Höhle / ein neues Spiel"
+
+msgid "Choose a colour: LEFT / RIGHT, OK"
+msgstr "Wählen Sie eine Farbe: LINKS / RECHTS, OK"
+
+msgid "Classic"
+msgstr "Klassiker"
+
+msgid "Clear the cell"
+msgstr "Leere die Zelle"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Code Breaker"
+msgstr "Codeknacker"
+
+#, python-format
+msgid "Coins: %d / %d"
+msgstr "Münzen: %d / %d"
+
+msgid "Collect enough gems to open the exit, then get out before the time runs out. Falling rocks and gems are dangerous. Fireflies and butterflies explode when they touch you; butterflies turn into gems."
+msgstr "Sammle genügend Edelsteine, um den Ausgang zu öffnen, und verschwinde dann, bevor die Zeit abläuft. Herabfallende Steine ​​und Edelsteine ​​sind gefährlich. Glühwürmchen und Schmetterlinge explodieren, wenn sie dich berühren; Schmetterlinge verwandeln sich in Edelsteine."
+
+msgid "Collect the coins and keep"
+msgstr "Sammle die Münzen und behalte sie"
+
+msgid "Colour by number"
+msgstr "Farbe per Zahl"
+
+msgid "Column to the left"
+msgstr "Spalte links"
+
+msgid "Column to the right"
+msgstr "Spalte rechts"
+
+msgid "Computer"
+msgstr "Computer"
+
+#, python-format
+msgid "Computer %d"
+msgstr "Computer %d"
+
+msgid "Computer (yellow)"
+msgstr "Computer (gelb)"
+
+msgid "Computer level (new game)"
+msgstr "Computerniveau (neues Spiel)"
+
+msgid "Computer level (new match)"
+msgstr "Computerniveau (neues Spiel)"
+
+msgid "Computer level (starts a new game)"
+msgstr "Computerebene (startet ein neues Spiel)"
+
+msgid "Computer moves..."
+msgstr "Computer bewegt sich..."
+
+msgid "Computer rolls..."
+msgstr "Computer rollt..."
+
+#, python-format
+msgid "Computer: %s"
+msgstr "Computer: %s"
+
+#, python-format
+msgid "Computer: %s - %s"
+msgstr "Computer: %s - %s"
+
+msgid "Connect Dots"
+msgstr "Punkte verbinden"
+
+msgid "Continue / new game"
+msgstr "Weiter / neues Spiel"
+
+msgid "Controls"
+msgstr "Kontrollen"
+
+msgid "Corner"
+msgstr "Ecke"
+
+msgid "Countryside"
+msgstr "Landschaft"
+
+msgid "Cursor down"
+msgstr "Cursor nach unten"
+
+msgid "Cursor left"
+msgstr "Cursor nach links"
+
+msgid "Cursor right"
+msgstr "Cursor nach rechts"
+
+msgid "Cursor up"
+msgstr "Cursor nach oben"
+
+msgid "Cursor up / select more cards"
+msgstr "Cursor nach oben / weitere Karten auswählen"
+
+msgid "DOWN: drop faster (hold)"
+msgstr "RUNTER: schneller fallen lassen (halten)"
+
+msgid "DOWN: sink faster"
+msgstr "AB: schneller sinken"
+
+msgid "DOWN: swap with the next bubble"
+msgstr "UNTEN: Mit der nächsten Blase tauschen"
+
+#, python-format
+msgid "Deck: %d cards"
+msgstr "Deck: %d Karten"
+
+msgid "Diamond Mine"
+msgstr "Diamantenmine"
+
+msgid "Difficulty"
+msgstr "Schwierigkeit"
+
+msgid "Difficulty of the next game"
+msgstr "Schwierigkeit des nächsten Spiels"
+
+msgid "Domino"
+msgstr "Domino"
+
+msgid "Down"
+msgstr "Runter"
+
+msgid "Draw"
+msgstr "Ziehen"
+
+msgid "Draw!"
+msgstr "Ziehen!"
+
+msgid "Draw:"
+msgstr "Ziehen:"
+
+msgid "Drop at once"
+msgstr "Sofort fallen lassen"
+
+msgid "Drop faster (hold)"
+msgstr "Schneller fallen lassen (halten)"
+
+msgid "Drop the disc"
+msgstr "Lassen Sie die CD fallen"
+
+msgid "EXIT: back to menu"
+msgstr "EXIT: zurück zum Menü"
+
+msgid "EXIT: back to menu    HELP: remote control help"
+msgstr "EXIT: zurück zum Menü HELP: Hilfe zur Fernbedienung"
+
+msgid "EXIT: cancel selection / back to menu"
+msgstr "EXIT: Auswahl abbrechen / zurück zum Menü"
+
+msgid "EXIT: save and back to menu"
+msgstr "EXIT: Speichern und zurück zum Menü"
+
+msgid "Each shot that pops nothing brings a new row closer. Do not let the bubbles cross the red line."
+msgstr "Jeder Schuss, bei dem nichts platzt, bringt eine neue Reihe näher. Lassen Sie nicht zu, dass die Blasen die rote Linie überschreiten."
+
+msgid "Eagle!"
+msgstr "Adler!"
+
+msgid "Easy"
+msgstr "Einfach"
+
+msgid "Eat all the cheese crumbs and keep away from the cats. After a big piece of cheese the cats are scared for a while and you can catch them. A cake slice now and then gives extra points."
+msgstr "Essen Sie alle Käsekrümel und halten Sie sich von den Katzen fern. Nach einem großen Stück Käse haben die Katzen für eine Weile Angst und man kann sie fangen. Ab und zu ein Stück Kuchen gibt Extrapunkte."
+
+msgid "Eat the apples to grow. Don't hit the walls or your own tail. Catch the star quickly for bonus points."
+msgstr "Iss die Äpfel, damit sie wachsen. Schlagen Sie nicht gegen die Wände oder Ihren eigenen Schwanz. Fangen Sie schnell den Stern, um Bonuspunkte zu erhalten."
+
+msgid "Eight-ball: pot all your own balls (solids 1-7 or stripes 9-15), then the black 8."
+msgstr "Achterball: Alle eigenen Bälle einwerfen (Vollton 1-7 oder Streifen 9-15), dann die schwarze 8."
+
+msgid "Enter a number"
+msgstr "Geben Sie eine Zahl ein"
+
+msgid "Evening countryside"
+msgstr "Abendliche Landschaft"
+
+msgid "Factory hall"
+msgstr "Fabrikhalle"
+
+msgid "Fast"
+msgstr "Schnell"
+
+msgid "Fill every row, column and 3x3 box with the numbers 1-9. Numbers that clash are shown in red."
+msgstr "Füllen Sie jede Zeile, jede Spalte und jedes 3x3-Feld mit den Zahlen 1-9. Zahlen, die kollidieren, werden in Rot angezeigt."
+
+msgid "Fill whole rows to clear them. The more rows at once, the more points. Every ten rows the blocks fall faster."
+msgstr "Füllen Sie ganze Zeilen, um sie zu löschen. Je mehr Reihen gleichzeitig, desto mehr Punkte. Alle zehn Reihen fallen die Blöcke schneller."
+
+msgid "Finale"
+msgstr "Finale"
+
+msgid "Find the hidden colours. After each try, a black pin means a right colour in the right place, a white pin a right colour in another place."
+msgstr "Finde die versteckten Farben. Nach jedem Versuch bedeutet ein schwarzer Stift eine richtige Farbe am richtigen Platz, ein weißer eine richtige Farbe an einem anderen Platz."
+
+msgid "Finishing..."
+msgstr "Fertig..."
+
+#, python-format
+msgid "First to %d goals"
+msgstr "Erster bis %d Tore"
+
+msgid "Fortress"
+msgstr "Festung"
+
+msgid "Foul: no ball was hit. Ball in hand."
+msgstr "Foul: Es wurde kein Ball geschlagen. Ball in der Hand."
+
+msgid "Foul: the white ball went in. Ball in hand."
+msgstr "Foul: Der weiße Ball ist reingegangen. Ball in der Hand."
+
+msgid "Foul: wrong ball hit first. Ball in hand."
+msgstr "Foul: Falscher Ball zuerst getroffen. Ball in der Hand."
+
+msgid "Four in a Row"
+msgstr "Vier in einer Reihe"
+
+#, python-format
+msgid "Frame %d, ball %d"
+msgstr "Rahmen %d, Ball %d"
+
+msgid "Funnel"
+msgstr "Trichter"
+
+msgid "GAME OVER"
+msgstr "SPIEL VORBEI"
+
+msgid "GREEN: against the computer / two players (starts a new game)"
+msgstr "GRÜN: gegen den Computer / zwei Spieler (beginnt ein neues Spiel)"
+
+msgid "GREEN: board size"
+msgstr "GRÜN: Brettgröße"
+
+msgid "GREEN: card to the foundation"
+msgstr "GRÜN: Karte an die Stiftung"
+
+msgid "GREEN: change aim speed"
+msgstr "GRÜN: Zielgeschwindigkeit ändern"
+
+msgid "GREEN: computer level (new game)"
+msgstr "GRÜN: Computerebene (neues Spiel)"
+
+msgid "GREEN: game speed"
+msgstr "GRÜN: Spielgeschwindigkeit"
+
+msgid "GREEN: grid size"
+msgstr "GRÜN: Rastergröße"
+
+msgid "GREEN: hint"
+msgstr "GRÜN: Hinweis"
+
+msgid "GREEN: hold the piece for later"
+msgstr "GRÜN: Bewahren Sie das Stück für später auf"
+
+msgid "GREEN: level (new game)"
+msgstr "GRÜN: Stufe (neues Spiel)"
+
+msgid "GREEN: number of computer players (new match)"
+msgstr "GRÜN: Anzahl der Computerspieler (neues Spiel)"
+
+msgid "GREEN: number of players (new game)"
+msgstr "GRÜN: Anzahl der Spieler (neues Spiel)"
+
+msgid "GREEN: opponent (computer level / two players)"
+msgstr "GRÜN: Gegner (Computerebene / zwei Spieler)"
+
+msgid "GREEN: opponent (computer level / two players), new game"
+msgstr "GRÜN: Gegner (Computerebene / zwei Spieler), neues Spiel"
+
+msgid "GREEN: place the whole fleet at random"
+msgstr "GRÜN: Platziere die gesamte Flotte zufällig"
+
+msgid "GREEN: speed"
+msgstr "GRÜN: Geschwindigkeit"
+
+msgid "GREEN: spin (none / follow / draw)"
+msgstr "GRÜN: drehen (keine / folgen / zeichnen)"
+
+msgid "GREEN: walls on / off (starts a new game)"
+msgstr "GRÜN: Wände an/aus (startet ein neues Spiel)"
+
+msgid "Game above"
+msgstr "Spiel oben"
+
+msgid "Game below"
+msgstr "Spiel unten"
+
+msgid "Game speed"
+msgstr "Spielgeschwindigkeit"
+
+msgid "Games for your receiver"
+msgstr "Spiele für Ihren Receiver"
+
+msgid "Games won:"
+msgstr "Gewonnene Spiele:"
+
+#, python-format
+msgid "Games won: you %d, computer %d"
+msgstr "Gewonnene Spiele: Sie %d, Computer %d"
+
+msgid "Gate"
+msgstr "Tor"
+
+msgid "Get four of your discs in a row - across, up and down or diagonally - before your opponent does. The players take turns to start."
+msgstr "Platzieren Sie vier Ihrer Scheiben in einer Reihe – quer, oben und unten oder diagonal – bevor Ihr Gegner es tut. Die Spieler beginnen abwechselnd."
+
+msgid "Give up the cave (costs a life)"
+msgstr "Gib die Höhle auf (kostet ein Leben)"
+
+msgid "Goal!"
+msgstr "Ziel!"
+
+msgid "Grid size"
+msgstr "Rastergröße"
+
+msgid "Gutter ball"
+msgstr "Dachrinnenkugel"
+
+msgid "HELP: remote control help"
+msgstr "HILFE: Hilfe zur Fernbedienung"
+
+msgid "Hairpin"
+msgstr "Haarnadel"
+
+msgid "Hard"
+msgstr "Hart"
+
+msgid "High score"
+msgstr "Rekord"
+
+#, python-format
+msgid "High score: %d"
+msgstr "Highscore: %d"
+
+msgid "Hint"
+msgstr "Hinweis"
+
+msgid "Hints"
+msgstr "Hinweise"
+
+#, python-format
+msgid "Hints used: %d"
+msgstr "Verwendete Hinweise: %d"
+
+msgid "Hit the puck into the computer's"
+msgstr "Schlagen Sie den Puck in den Computer"
+
+msgid "Hold"
+msgstr "Halten"
+
+msgid "Hold OK and release to launch"
+msgstr "Halten Sie OK gedrückt und lassen Sie die Taste los, um zu starten"
+
+msgid "Hold the piece for later"
+msgstr "Heben Sie sich das Stück für später auf"
+
+msgid "Hole"
+msgstr "Loch"
+
+#, python-format
+msgid "Hole %d / %d"
+msgstr "Loch %d / %d"
+
+msgid "Hole in one!"
+msgstr "Hole in eins!"
+
+#, python-format
+msgid "In with %d strokes"
+msgstr "In mit %d Strichen"
+
+msgid "Invalid move"
+msgstr "Ungültiger Zug"
+
+msgid "It cannot go here"
+msgstr "Hier kann es nicht weitergehen"
+
+msgid "Join the two dots of each colour."
+msgstr "Verbinde die beiden Punkte jeder Farbe."
+
+msgid "Join three or more bubbles of the same colour to pop them. Bubbles left hanging fall down for extra points."
+msgstr "Verbinde drei oder mehr gleichfarbige Blasen, um sie platzen zu lassen. Hängende Blasen fallen herunter und bringen Extrapunkte."
+
+msgid "Jump forward / start"
+msgstr "Vorwärts springen / starten"
+
+msgid "Jump up and hit the block above"
+msgstr "Springe hoch und triff den Block oben"
+
+msgid "Knight"
+msgstr "Ritter"
+
+msgid "Knock down all four orange targets or light both green targets for a bonus and a higher multiplier. The saucer holds the ball for extra points."
+msgstr "Schlagen Sie alle vier orangefarbenen Ziele nieder oder zünden Sie beide grünen Ziele an, um einen Bonus und einen höheren Multiplikator zu erhalten. Die Untertasse hält den Ball für Extrapunkte."
+
+msgid "LCD Runner"
+msgstr "LCD-Läufer"
+
+msgid "LEFT / RIGHT, OK"
+msgstr "LINKS/RECHTS, OK"
+
+msgid "LEFT / RIGHT: aim"
+msgstr "LINKS / RECHTS: Zielen"
+
+msgid "LEFT / RIGHT: aim (hold to turn)"
+msgstr "LINKS / RECHTS: Zielen (halten, um zu drehen)"
+
+#, python-format
+msgid "LEFT / RIGHT: choose a card or the deck, OK: play / draw. Match the colour or the symbol. First to %d points wins."
+msgstr "LINKS/RECHTS: Karte oder Stapel auswählen, OK: spielen/ziehen. Passen Sie die Farbe oder das Symbol an. Wer als Erster %d Punkte erreicht, gewinnt."
+
+msgid "LEFT / RIGHT: choose a cave"
+msgstr "LINKS / RECHTS: Wählen Sie eine Höhle"
+
+msgid "LEFT / RIGHT: choose a checker, OK: pick it up"
+msgstr "LINKS/RECHTS: einen Stein auswählen, OK: ihn aufheben"
+
+msgid "LEFT / RIGHT: choose a column"
+msgstr "LINKS / RECHTS: Wählen Sie eine Spalte"
+
+#, python-format
+msgid "LEFT / RIGHT: choose a place, UP / DOWN or 1-%d: colour"
+msgstr "LINKS / RECHTS: Platz wählen, AUF / AB oder 1-%d: Farbe"
+
+#, python-format
+msgid "LEFT / RIGHT: choose a tile, UP / DOWN: the other end, OK: play / draw. Match an end of the line. First to %d points wins."
+msgstr "LINKS / RECHTS: Stein wählen, AUF / AB: anderes Ende, OK: legen / ziehen. Passe an ein Ende der Reihe an. Wer zuerst %d Punkte hat, gewinnt."
+
+msgid "LEFT / RIGHT: choose where it goes, OK: move"
+msgstr "LINKS / RECHTS: Wählen Sie, wohin es gehen soll, OK: Bewegen"
+
+msgid "LEFT / RIGHT: move"
+msgstr "LINKS / RECHTS: bewegen"
+
+msgid "LEFT / RIGHT: move (hold)"
+msgstr "LINKS / RECHTS: bewegen (halten)"
+
+msgid "LEFT / RIGHT: start level"
+msgstr "LINKS / RECHTS: Startebene"
+
+msgid "LEFT / RIGHT: walk"
+msgstr "LINKS / RECHTS: gehen"
+
+msgid "LEFT: left flipper"
+msgstr "LINKS: linker Flipper"
+
+msgid "Last Card"
+msgstr "Letzte Karte"
+
+msgid "Last card!"
+msgstr "Letzte Karte!"
+
+msgid "Launch the ball (hold and release)"
+msgstr "Den Ball starten (halten und loslassen)"
+
+msgid "Left"
+msgstr "Links"
+
+msgid "Left flipper"
+msgstr "Linker Flipper"
+
+msgid "Let hot air out (hold down)"
+msgstr "Heiße Luft ausströmen lassen (gedrückt halten)"
+
+msgid "Level"
+msgstr "Ebene"
+
+#, python-format
+msgid "Level %d"
+msgstr "Level %d"
+
+#, python-format
+msgid "Level %d cleared!"
+msgstr "Level %d geschafft!"
+
+msgid "Level (new game)"
+msgstr "Stufe (neues Spiel)"
+
+msgid "Level complete!"
+msgstr "Level abgeschlossen!"
+
+#, python-format
+msgid "Level: %s"
+msgstr "Level: %s"
+
+msgid "Light all three green targets for a bonus and a higher multiplier."
+msgstr "Zünde alle drei grünen Ziele an, um einen Bonus und einen höheren Multiplikator zu erhalten."
+
+msgid "Lines"
+msgstr "Linien"
+
+#, python-format
+msgid "Lines joined: %d / %d"
+msgstr "Zeilen verbunden: %d / %d"
+
+msgid "Lines may not cross, and every"
+msgstr "Linien dürfen sich nicht kreuzen, und zwar alle"
+
+msgid "Lives"
+msgstr "Leben"
+
+msgid "Lost:"
+msgstr "Verloren:"
+
+msgid "Mahjong"
+msgstr "Mahjong"
+
+msgid "Mark a mine / take the mark away"
+msgstr "Mine markieren / Markierung entfernen"
+
+msgid "Maze"
+msgstr "Labyrinth"
+
+msgid "Medium"
+msgstr "Medium"
+
+msgid "Minefield"
+msgstr "Minenfeld"
+
+#, python-format
+msgid "Mines left: %d"
+msgstr "Minen übrig: %d"
+
+msgid "Minigolf"
+msgstr "Minigolf"
+
+msgid "Mouse Maze"
+msgstr "Mauslabyrinth"
+
+msgid "Move / turn left"
+msgstr "Bewegen/drehen Sie sich nach links"
+
+msgid "Move / turn right"
+msgstr "Nach rechts bewegen / abbiegen"
+
+msgid "Move down"
+msgstr "Bewegen Sie sich nach unten"
+
+msgid "Move down (hold down)"
+msgstr "Nach unten bewegen (gedrückt halten)"
+
+msgid "Move left"
+msgstr "Bewegen Sie sich nach links"
+
+msgid "Move left (choose cave)"
+msgstr "Nach links gehen (Höhle wählen)"
+
+msgid "Move left (hold down)"
+msgstr "Nach links bewegen (gedrückt halten)"
+
+msgid "Move left (hold)"
+msgstr "Nach links bewegen (halten)"
+
+msgid "Move right"
+msgstr "Bewegen Sie sich nach rechts"
+
+msgid "Move right (choose cave)"
+msgstr "Nach rechts gehen (Höhle wählen)"
+
+msgid "Move right (hold down)"
+msgstr "Nach rechts bewegen (gedrückt halten)"
+
+msgid "Move right (hold)"
+msgstr "Nach rechts bewegen (halten)"
+
+msgid "Move up"
+msgstr "Bewegen Sie sich nach oben"
+
+msgid "Move up (hold down)"
+msgstr "Nach oben bewegen (gedrückt halten)"
+
+msgid "Moves"
+msgstr "Bewegt sich"
+
+#, python-format
+msgid "Moves: %d"
+msgstr "Bewegungen: %d"
+
+msgid "Multiplier"
+msgstr "Multiplikator"
+
+msgid "New best time!"
+msgstr "Neue Bestzeit!"
+
+msgid "New best!"
+msgstr "Neues Bestes!"
+
+msgid "New game"
+msgstr "Neues Spiel"
+
+msgid "New game from level 1"
+msgstr "Neues Spiel ab Level 1"
+
+msgid "New game when solved"
+msgstr "Neues Spiel, wenn es gelöst ist"
+
+msgid "New game when the game is over"
+msgstr "Neues Spiel, wenn das Spiel vorbei ist"
+
+msgid "New high score!"
+msgstr "Neuer Highscore!"
+
+msgid "New match"
+msgstr "Neues Spiel"
+
+#, python-format
+msgid "New piece: %s"
+msgstr "Neues Stück: %s"
+
+msgid "New row in"
+msgstr "Neue Zeile drin"
+
+msgid "Next"
+msgstr "Nächste"
+
+msgid "Next card"
+msgstr "Nächste Karte"
+
+msgid "Next checker or place"
+msgstr "Nächster Stein oder Platz"
+
+msgid "Next colour"
+msgstr "Nächste Farbe"
+
+msgid "Next game"
+msgstr "Nächstes Spiel"
+
+#, python-format
+msgid "Next game: %s"
+msgstr "Nächstes Spiel: %s"
+
+msgid "Next layout (new game)"
+msgstr "Nächstes Layout (neues Spiel)"
+
+msgid "Next number in the cell"
+msgstr "Nächste Zahl in der Zelle"
+
+msgid "Next place"
+msgstr "Nächster Platz"
+
+msgid "Next puzzle"
+msgstr "Nächstes Rätsel"
+
+msgid "Next step / throw"
+msgstr "Nächster Schritt/Wurf"
+
+msgid "Next tile"
+msgstr "Nächster Stein"
+
+msgid "No ball potted - turn changes"
+msgstr "Kein Ball eingetopft – Zugwechsel"
+
+msgid "No card fits - choose the deck to draw"
+msgstr "Keine Karte passt – wählen Sie den Stapel, den Sie ziehen möchten"
+
+msgid "No hearts left"
+msgstr "Keine Herzen mehr"
+
+msgid "No more moves"
+msgstr "Keine Bewegungen mehr"
+
+msgid "No pairs left to take."
+msgstr "Keine Paare mehr zum Mitnehmen übrig."
+
+msgid "No tile fits - OK: draw from the boneyard"
+msgstr "Kein Stein passt - OK: vom Talon ziehen"
+
+msgid "No tile fits and the boneyard is empty - OK: pass"
+msgstr "Kein Stein passt, Talon leer - OK: passen"
+
+msgid "No tries left - the code is shown above."
+msgstr "Keine Versuche mehr - der Code steht oben."
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Not enough pieces to mate"
+msgstr "Nicht genügend Teile zum Paaren"
+
+msgid "Number of computer players (new match)"
+msgstr "Anzahl der Computerspieler (neues Spiel)"
+
+msgid "Number of players (new game)"
+msgstr "Anzahl der Spieler (neues Spiel)"
+
+msgid "Numbers or picture"
+msgstr "Zahlen oder Bild"
+
+msgid "OK + arrow: dig or collect without moving"
+msgstr "OK + Pfeil: Graben oder sammeln, ohne sich zu bewegen"
+
+msgid "OK / DOWN: hold and release to launch the ball"
+msgstr "OK/AB: gedrückt halten und loslassen, um den Ball zu starten"
+
+msgid "OK / UP: shoot"
+msgstr "OK / UP: schießen"
+
+msgid "OK / UP: shoot (hold to keep shooting)"
+msgstr "OK / UP: schießen (halten, um weiter zu schießen)"
+
+msgid "OK held down: burner, rise"
+msgstr "OK gedrückt halten: Brenner, hoch"
+
+msgid "OK on a dot: start a line,"
+msgstr "OK auf einen Punkt: eine Zeile beginnen,"
+
+msgid "OK on a line: go on from there"
+msgstr "OK in einer Zeile: Von dort aus weitermachen"
+
+msgid "OK on the stock: turn a new card"
+msgstr "OK für den Vorrat: Drehen Sie eine neue Karte um"
+
+msgid "OK twice on a card: send it to the foundation"
+msgstr "OK, zweimal auf einer Karte: Schicken Sie sie an die Stiftung"
+
+msgid "OK up: the balloon sinks"
+msgstr "OK, oben: Der Ballon sinkt"
+
+msgid "OK: back to the game"
+msgstr "OK: zurück zum Spiel"
+
+msgid "OK: drop at once"
+msgstr "OK: sofort fallen lassen"
+
+msgid "OK: drop the disc"
+msgstr "OK: Lass die CD fallen"
+
+msgid "OK: jump forward"
+msgstr "OK: nach vorne springen"
+
+msgid "OK: new game"
+msgstr "OK: neues Spiel"
+
+msgid "OK: new game when solved"
+msgstr "OK: Neues Spiel, wenn es gelöst ist"
+
+msgid "OK: new game when the game is over"
+msgstr "OK: neues Spiel, wenn das Spiel vorbei ist"
+
+msgid "OK: next hole"
+msgstr "OK: nächstes Loch"
+
+msgid "OK: next number in the cell"
+msgstr "OK: nächste Zahl in der Zelle"
+
+msgid "OK: open the square"
+msgstr "OK: Feld öffnen"
+
+msgid "OK: pick a tile, then its pair"
+msgstr "OK: Wählen Sie eine Kachel und dann deren Paar aus"
+
+msgid "OK: pick up a piece, OK again on a marked square: move it"
+msgstr "OK: eine Figur aufnehmen, OK noch einmal auf einem markierten Feld: verschieben"
+
+msgid "OK: pick up cards / place them"
+msgstr "OK: Karten aufnehmen / ablegen"
+
+msgid "OK: play    EXIT: close"
+msgstr "OK: spielen    EXIT: schließen"
+
+msgid "OK: power meter, OK again: putt"
+msgstr "OK: Leistungsmesser, wieder OK: Putt"
+
+msgid "OK: put the ship down / fire"
+msgstr "OK: Schiff absetzen / feuern"
+
+msgid "OK: roll the dice"
+msgstr "OK: Würfeln"
+
+msgid "OK: send the arrow out"
+msgstr "OK: Pfeil hinausschicken"
+
+msgid "OK: start"
+msgstr "OK: Start"
+
+msgid "OK: start / go on"
+msgstr "OK: starten / weitermachen"
+
+msgid "OK: start / new game"
+msgstr "OK: Start / neues Spiel"
+
+msgid "OK: then the power meter, OK again to shoot"
+msgstr "OK: dann der Leistungsmesser, wieder OK zum Fotografieren"
+
+msgid "OK: try the row"
+msgstr "OK: Reihe prüfen"
+
+msgid "Open table"
+msgstr "Offener Tisch"
+
+msgid "Open the square / new game"
+msgstr "Feld öffnen / neues Spiel"
+
+msgid "Opponent (computer level / two players)"
+msgstr "Gegner (Computerebene / zwei Spieler)"
+
+msgid "Opponent (computer level / two players), new game"
+msgstr "Gegner (Computerebene / zwei Spieler), neues Spiel"
+
+msgid "Out of time!"
+msgstr "Keine Zeit mehr!"
+
+#, python-format
+msgid "Pairs to take now: %d"
+msgstr "Jetzt zu nehmende Paare: %d"
+
+msgid "Par"
+msgstr "Par"
+
+#, python-format
+msgid "Par %d"
+msgstr "Bis %d"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Paused"
+msgstr "Angehalten"
+
+msgid "Pick a tile / continue"
+msgstr "Wählen Sie eine Kachel aus / fahren Sie fort"
+
+msgid "Pick up / move a piece"
+msgstr "Ein Stück aufnehmen/bewegen"
+
+msgid "Pick up or place cards"
+msgstr "Karten aufnehmen oder platzieren"
+
+msgid "Pinball"
+msgstr "Flipper"
+
+#, python-format
+msgid "Pips: white %d, black %d"
+msgstr "Punkte: weiß %d, schwarz %d"
+
+msgid "Place the whole fleet at random"
+msgstr "Platziere die gesamte Flotte zufällig"
+
+#, python-format
+msgid "Place your ship of %d"
+msgstr "Platziere dein Schiff von %d"
+
+msgid "Play the card / draw / next round"
+msgstr "Karte ausspielen / ziehen / nächste Runde"
+
+msgid "Play the card you drew, or choose the deck to keep it"
+msgstr "Spielen Sie die Karte, die Sie gezogen haben, oder wählen Sie den Stapel aus, um sie zu behalten"
+
+msgid "Play the selected game"
+msgstr "Spielen Sie das ausgewählte Spiel"
+
+msgid "Play the tile / draw / next round"
+msgstr "Stein legen / ziehen / nächste Runde"
+
+msgid "Play with white / black (new game)"
+msgstr "Spielen mit Weiß/Schwarz (neues Spiel)"
+
+#, python-format
+msgid "Player %d"
+msgstr "Spieler %d"
+
+#, python-format
+msgid "Player %d wins!"
+msgstr "Spieler %d gewinnt!"
+
+msgid "Pocket"
+msgstr "Tasche"
+
+#, python-format
+msgid "Points (to %d)"
+msgstr "Punkte (bis %d)"
+
+#, python-format
+msgid "Points: white %d, black %d"
+msgstr "Punkte: weiß %d, schwarz %d"
+
+#, python-format
+msgid "Points: you %d, computer %d"
+msgstr "Punkte: Sie %d, Computer %d"
+
+msgid "Pond"
+msgstr "Teich"
+
+msgid "Potted - shoot again"
+msgstr "Eingetopft - nochmal schießen"
+
+msgid "Power"
+msgstr "Kraft"
+
+msgid "Power meter / putt / continue"
+msgstr "Leistungsmesser / Putt / Weiter"
+
+msgid "Power meter / shoot / put the ball down"
+msgstr "Leistungsmesser / Schießen / Ball hinlegen"
+
+msgid "Press BLUE to continue"
+msgstr "Drücken Sie BLAU, um fortzufahren"
+
+msgid "Press OK"
+msgstr "Drücken Sie OK"
+
+msgid "Press OK for a new game"
+msgstr "Drücken Sie OK für ein neues Spiel"
+
+msgid "Press OK for a new match"
+msgstr "Drücken Sie OK für eine neue Übereinstimmung"
+
+msgid "Press OK for the next level"
+msgstr "OK für das nächste Level"
+
+msgid "Press OK for the next puzzle"
+msgstr "Drücken Sie OK für das nächste Rätsel"
+
+msgid "Press OK for the next round"
+msgstr "Drücken Sie OK für die nächste Runde"
+
+msgid "Press OK to choose a cave"
+msgstr "Drücken Sie OK, um eine Höhle auszuwählen"
+
+msgid "Press OK to continue"
+msgstr "Drücken Sie OK, um fortzufahren"
+
+msgid "Press OK to keep playing"
+msgstr "Drücken Sie OK, um mit der Wiedergabe fortzufahren"
+
+msgid "Press OK to putt"
+msgstr "Drücken Sie OK, um zu putten"
+
+msgid "Press OK to roll for who starts"
+msgstr "Drücken Sie OK, um zu bestimmen, wer startet"
+
+msgid "Press OK to shuffle the tiles"
+msgstr "Drücken Sie OK, um die Kacheln zu mischen"
+
+msgid "Press OK to start"
+msgstr "Drücken Sie OK, um zu starten"
+
+msgid "Press OK to try the level again"
+msgstr "OK, um das Level erneut zu versuchen"
+
+msgid "Press RED or OK to continue"
+msgstr "Drücken Sie ROT oder OK, um fortzufahren"
+
+msgid "Press YELLOW for a new game"
+msgstr "Drücken Sie GELB für ein neues Spiel"
+
+msgid "Press an arrow or OK to start"
+msgstr "Drücken Sie zum Starten einen Pfeil oder OK"
+
+msgid "Previous card"
+msgstr "Vorherige Karte"
+
+msgid "Previous checker or place"
+msgstr "Vorheriger Prüfer oder Platz"
+
+msgid "Previous colour"
+msgstr "Vorherige Farbe"
+
+msgid "Previous game"
+msgstr "Vorheriges Spiel"
+
+msgid "Previous place"
+msgstr "Vorheriger Platz"
+
+msgid "Previous tile"
+msgstr "Vorheriger Stein"
+
+msgid "Put the ship down / fire"
+msgstr "Schiff absetzen/feuern"
+
+msgid "Put the tiles in order: 1 at the top left,"
+msgstr "Ordne die Kacheln in der richtigen Reihenfolge an: 1 oben links,"
+
+msgid "Pyramid"
+msgstr "Pyramide"
+
+msgid "Queen"
+msgstr "Königin"
+
+msgid "RED: back to aiming"
+msgstr "ROT: Zurück zum Zielen"
+
+msgid "RED: back to the previous step"
+msgstr "ROT: zurück zum vorherigen Schritt"
+
+msgid "RED: computer level (new match)"
+msgstr "ROT: Computerebene (neues Spiel)"
+
+msgid "RED: computer level (starts a new game)"
+msgstr "ROT: Computerebene (startet ein neues Spiel)"
+
+msgid "RED: give up the cave (costs a life)"
+msgstr "ROT: Die Höhle aufgeben (kostet ein Leben)"
+
+msgid "RED: left flipper"
+msgstr "ROT: linker Flipper"
+
+msgid "RED: level (new game)"
+msgstr "ROT: Stufe (neues Spiel)"
+
+msgid "RED: mark a mine"
+msgstr "ROT: Mine markieren"
+
+msgid "RED: numbers or picture"
+msgstr "ROT: Zahlen oder Bild"
+
+msgid "RED: pause"
+msgstr "ROT: Pause"
+
+msgid "RED: speed (starts a new game)"
+msgstr "ROT: Geschwindigkeit (startet ein neues Spiel)"
+
+msgid "RED: take a line away"
+msgstr "ROT: Nehmen Sie eine Zeile weg"
+
+msgid "RED: take back a move"
+msgstr "ROT: Einen Zug zurücknehmen"
+
+msgid "RED: turn the other way"
+msgstr "ROT: in die andere Richtung drehen"
+
+msgid "RED: turn the ship"
+msgstr "ROT: Wende das Schiff"
+
+msgid "RED: undo"
+msgstr "ROT: rückgängig machen"
+
+msgid "RED: undo the last move"
+msgstr "ROT: Den letzten Zug rückgängig machen"
+
+msgid "RED: undo, OK: new game"
+msgstr "ROT: rückgängig machen, OK: neues Spiel"
+
+msgid "RIGHT: right flipper"
+msgstr "RECHTS: rechter Flipper"
+
+msgid "Ready!"
+msgstr "Bereit!"
+
+msgid "Red"
+msgstr "Rot"
+
+msgid "Red wins!"
+msgstr "Rot gewinnt!"
+
+msgid "Results on this level"
+msgstr "Ergebnisse"
+
+msgid "Right"
+msgstr "Rechts"
+
+msgid "Right flipper"
+msgstr "Rechter Flipper"
+
+msgid "Roll / pick up / move"
+msgstr "Rollen / aufheben / bewegen"
+
+msgid "Roll through all three top lanes for a bonus and a higher multiplier. The saucer holds the ball for extra points."
+msgstr "Rollen Sie durch alle drei oberen Reihen, um einen Bonus und einen höheren Multiplikator zu erhalten. Die Untertasse hält den Ball für Extrapunkte."
+
+msgid "Rook"
+msgstr "Turm"
+
+msgid "Round"
+msgstr "Runden"
+
+msgid "Run down"
+msgstr "Heruntergekommen"
+
+msgid "Run left"
+msgstr "Lauf nach links"
+
+msgid "Run right"
+msgstr "Lauf nach rechts"
+
+msgid "Run to the flag at the end of each world. Jump over gaps and flying shells, wait for the flames to go out and ride the lifts. Hit blocks from below for a star or an extra life."
+msgstr "Laufen Sie am Ende jeder Welt zur Flagge. Springen Sie über Lücken und fliegende Granaten, warten Sie, bis die Flammen erlöschen, und fahren Sie mit den Aufzügen. Schlage von unten auf Blöcke, um einen Stern oder ein Extraleben zu erhalten."
+
+msgid "Run up"
+msgstr "Lauf hoch"
+
+msgid "SPARE!"
+msgstr "ERSATZTEIL!"
+
+msgid "STRIKE!"
+msgstr "SCHLAGEN!"
+
+msgid "Same position three times"
+msgstr "Dreimal die gleiche Position"
+
+msgid "Sand ring"
+msgstr "Sandring"
+
+msgid "Sand trap"
+msgstr "Sandfang"
+
+msgid "Save and back to menu"
+msgstr "Speichern und zurück zum Menü"
+
+msgid "Score"
+msgstr "Punktzahl"
+
+#, python-format
+msgid "Score: %d"
+msgstr "Ergebnis: %d"
+
+msgid "Scorecard"
+msgstr "Scorecard"
+
+msgid "Sea Battle"
+msgstr "Seeschlacht"
+
+msgid "Send the arrow out / go on"
+msgstr "Pfeil hinausschicken / weiter"
+
+#, python-format
+msgid "Ships afloat: %d"
+msgstr "Schiffe flott: %d"
+
+msgid "Ships may not touch each other,"
+msgstr "Schiffe dürfen einander nicht berühren,"
+
+#, python-format
+msgid "Ships to place: %s"
+msgstr "Wird geliefert an: %s"
+
+msgid "Shoot"
+msgstr "Schießen"
+
+msgid "Shoot (hold to keep shooting)"
+msgstr "Schießen (halten, um weiter zu schießen)"
+
+msgid "Show E2games in the main menu too (on / off)"
+msgstr "E2games auch im Hauptmenü zeigen (ein / aus)"
+
+msgid "Slide a tile down"
+msgstr "Schieben Sie eine Kachel nach unten"
+
+msgid "Slide a tile left"
+msgstr "Schiebe eine Kachel nach links"
+
+msgid "Slide a tile right"
+msgstr "Schieben Sie eine Kachel nach rechts"
+
+msgid "Slide a tile up"
+msgstr "Schieben Sie eine Kachel nach oben"
+
+msgid "Slide down"
+msgstr "Nach unten rutschen"
+
+msgid "Slide left"
+msgstr "Nach links schieben"
+
+msgid "Slide right"
+msgstr "Nach rechts schieben"
+
+msgid "Slide up"
+msgstr "Nach oben schieben"
+
+msgid "Sliding Puzzle"
+msgstr "Schiebepuzzle"
+
+msgid "Slow"
+msgstr "Langsam"
+
+msgid "Snake"
+msgstr "Schlange"
+
+msgid "Solids 1-7"
+msgstr "Feststoffe 1-7"
+
+msgid "Solitaire"
+msgstr "Solitär"
+
+#, python-format
+msgid "Solved at this size: %d"
+msgstr "Bei dieser Größe gelöst: %d"
+
+msgid "Solved!"
+msgstr "Gelöst!"
+
+msgid "Speed"
+msgstr "Geschwindigkeit"
+
+msgid "Speed (starts a new game)"
+msgstr "Geschwindigkeit (startet ein neues Spiel)"
+
+#, python-format
+msgid "Speed: %d %%"
+msgstr "Geschwindigkeit: %d %%"
+
+#, python-format
+msgid "Speed: %s"
+msgstr "Geschwindigkeit: %s"
+
+msgid "Spin (none / follow / draw)"
+msgstr "Drehen (keine / folgen / zeichnen)"
+
+#, python-format
+msgid "Spin: %s"
+msgstr "Drehen: %s"
+
+#, python-format
+msgid "Squares filled: %d %%"
+msgstr "Ausgefüllte Quadrate: %d %%"
+
+msgid "Stalemate"
+msgstr "Patt"
+
+msgid "Star Defense"
+msgstr "Sternenverteidigung"
+
+msgid "Star Lanes"
+msgstr "Sternenspuren"
+
+msgid "Start / go on"
+msgstr "Starten / weitermachen"
+
+msgid "Start / new game"
+msgstr "Start / neues Spiel"
+
+msgid "Start / stop drawing"
+msgstr "Zeichnen starten/stoppen"
+
+msgid "Start level down"
+msgstr "Beginnen Sie mit einer niedrigeren Ebene"
+
+msgid "Start level up"
+msgstr "Beginnen Sie mit dem Level nach oben"
+
+#, python-format
+msgid "Start level: %d (LEFT / RIGHT)"
+msgstr "Startebene: %d (LINKS / RECHTS)"
+
+msgid "Start the cave / hold with an arrow to dig without moving"
+msgstr "Starten Sie die Höhle / halten Sie sie mit einem Pfeil gedrückt, um zu graben, ohne sich zu bewegen"
+
+msgid "Start the level again"
+msgstr "Level neu starten"
+
+msgid "Stop the creatures before they land. Hide behind the shields; they wear away from both sides. Hit the saucer for bonus points. An extra life every 1500 points."
+msgstr "Stoppen Sie die Kreaturen, bevor sie landen. Verstecke dich hinter den Schilden; Sie nutzen sich von beiden Seiten ab. Schlagen Sie auf die Untertasse, um Bonuspunkte zu erhalten. Alle 1500 Punkte ein Extraleben."
+
+msgid "Straight"
+msgstr "Gerade"
+
+msgid "Stripes 9-15"
+msgstr "Streifen 9-15"
+
+msgid "Sudoku"
+msgstr "Sudoku"
+
+msgid "Swap with the next bubble"
+msgstr "Tausche mit der nächsten Blase"
+
+msgid "Table"
+msgstr "Tisch"
+
+msgid "Take a line away"
+msgstr "Nehmen Sie eine Zeile weg"
+
+msgid "Take away pairs of free tiles."
+msgstr "Nehmen Sie Paare freier Spielsteine ​​weg."
+
+msgid "Take back a move"
+msgstr "Nehmen Sie einen Zug zurück"
+
+msgid "Target Bank"
+msgstr "Zielbank"
+
+msgid "The black went in"
+msgstr "Der Schwarze ging hinein"
+
+msgid "The black went in too early"
+msgstr "Der Schwarze ging zu früh rein"
+
+msgid "The black went in with a foul"
+msgstr "Der Schwarze ging mit einem Foul rein"
+
+msgid "The computer is aiming..."
+msgstr "Der Computer zielt..."
+
+msgid "The computer is thinking..."
+msgstr "Der Computer denkt..."
+
+msgid "The computer scored"
+msgstr "Der Computer hat gepunktet"
+
+msgid "The computer wins"
+msgstr "Der Computer gewinnt"
+
+msgid "The computer's sea"
+msgstr "Das Meer des Computers"
+
+msgid "The game is blocked"
+msgstr "Das Spiel ist blockiert"
+
+msgid "The game is saved when you leave and continues next time."
+msgstr "Das Spiel wird beim Verlassen gespeichert und beim nächsten Mal fortgesetzt."
+
+msgid "The other end of the line"
+msgstr "Das andere Ende der Reihe"
+
+msgid "The tiles that are left can not be cleared."
+msgstr "Die verbleibenden Kacheln können nicht abgeräumt werden."
+
+msgid "The water round a sunk ship"
+msgstr "Das Wasser um ein versunkenes Schiff"
+
+#, python-format
+msgid "Tiles in place: %d / %d"
+msgstr "Kacheln vorhanden: %d / %d"
+
+#, python-format
+msgid "Tiles left: %d"
+msgstr "Verbleibende Kacheln: %d"
+
+msgid "Tiles with the same number join into one when they touch. Make a tile with 2048!"
+msgstr "Kacheln mit der gleichen Nummer verbinden sich zu einem, wenn sie sich berühren. Machen Sie eine Kachel mit 2048!"
+
+msgid "Time"
+msgstr "Zeit"
+
+#, python-format
+msgid "Time: %s"
+msgstr "Zeit: %s"
+
+msgid "Tip: hit the pins just to one side of the front pin, and curve the ball in with a little spin."
+msgstr "Tipp: Schlagen Sie die Pins nur auf einer Seite des vorderen Pins und drehen Sie den Ball mit etwas Spin nach innen."
+
+msgid "Total"
+msgstr "Gesamt"
+
+#, python-format
+msgid "Total %d (par %d)"
+msgstr "Gesamt %d (von %d)"
+
+msgid "Try the row / new game"
+msgstr "Reihe prüfen / neues Spiel"
+
+msgid "Turn a card from the stock"
+msgstr "Drehen Sie eine Karte aus dem Vorrat um"
+
+msgid "Turn clockwise"
+msgstr "Im Uhrzeigersinn drehen"
+
+msgid "Turn down"
+msgstr "Ablehnen"
+
+msgid "Turn left"
+msgstr "Biegen Sie links ab"
+
+msgid "Turn right"
+msgstr "Biegen Sie rechts ab"
+
+msgid "Turn the other way"
+msgstr "In die andere Richtung drehen"
+
+msgid "Turn the ship"
+msgstr "Drehen Sie das Schiff"
+
+msgid "Turn up"
+msgstr "Auftauchen"
+
+#, python-format
+msgid "Turn: %s"
+msgstr "Wende dich: %s"
+
+msgid "Turtle"
+msgstr "Schildkröte"
+
+msgid "Two players"
+msgstr "Zwei Spieler"
+
+msgid "UP / DOWN: aim finely"
+msgstr "AUF/AB: Fein zielen"
+
+msgid "UP: both flippers"
+msgstr "OBEN: beide Flossen"
+
+msgid "UP: jump up and hit the block above"
+msgstr "UP: Springe hoch und triff den Block darüber"
+
+msgid "UP: turn clockwise"
+msgstr "UP: im Uhrzeigersinn drehen"
+
+msgid "Undo"
+msgstr "Rückgängig machen"
+
+msgid "Undo the last move"
+msgstr "Machen Sie den letzten Zug rückgängig"
+
+msgid "Up"
+msgstr "Hoch"
+
+msgid "Uphill"
+msgstr "Bergauf"
+
+msgid "Very fast"
+msgstr "Sehr schnell"
+
+msgid "Walk left"
+msgstr "Gehen Sie nach links"
+
+msgid "Walk right"
+msgstr "Gehen Sie nach rechts"
+
+msgid "Wall"
+msgstr "Wand"
+
+msgid "Walls on / off (starts a new game)"
+msgstr "Wände an/aus (startet ein neues Spiel)"
+
+msgid "Walls: off (go through the edge)"
+msgstr "Wände: aus (durch die Kante gehen)"
+
+msgid "Walls: on"
+msgstr "Wände: an"
+
+msgid "Water! One penalty stroke."
+msgstr "Wasser! Ein Strafschlag."
+
+msgid "Wave"
+msgstr "Welle"
+
+msgid "Wave cleared!"
+msgstr "Welle gelöscht!"
+
+msgid "Well done!"
+msgstr "Gut gemacht!"
+
+msgid "When a pawn reaches the last row, choose the new piece with LEFT / RIGHT and OK. The game is saved and continues next time."
+msgstr "Wenn ein Bauer die letzte Reihe erreicht, wählen Sie die neue Figur mit LINKS/RECHTS und OK. Das Spiel wird gespeichert und beim nächsten Mal fortgesetzt."
+
+msgid "White"
+msgstr "Weiß"
+
+msgid "White wins"
+msgstr "Weiß gewinnt"
+
+msgid "White wins!"
+msgstr "Weiß gewinnt!"
+
+msgid "Windmill"
+msgstr "Windmühle"
+
+#, python-format
+msgid "Won %d of %d"
+msgstr "Gewonnen %d von %d"
+
+msgid "Won:"
+msgstr "Won:"
+
+msgid "World"
+msgstr "Welt"
+
+msgid "World cleared!"
+msgstr "Welt geklärt!"
+
+msgid "YELLOW: change table"
+msgstr "GELB: Wickeltisch"
+
+msgid "YELLOW: change table (between games)"
+msgstr "GELB: Tisch wechseln (zwischen den Spielen)"
+
+msgid "YELLOW: choose a cave"
+msgstr "GELB: Wähle eine Höhle"
+
+msgid "YELLOW: new game"
+msgstr "GELB: neues Spiel"
+
+msgid "YELLOW: new match"
+msgstr "GELB: neues Spiel"
+
+msgid "YELLOW: next puzzle"
+msgstr "GELB: nächstes Rätsel"
+
+msgid "YELLOW: start the level again"
+msgstr "GELB: Level neu starten"
+
+msgid "Yellow"
+msgstr "Gelb"
+
+msgid "Yellow wins!"
+msgstr "Gelb gewinnt!"
+
+msgid "You"
+msgstr "Du"
+
+msgid "You (red)"
+msgstr "Du (rot)"
+
+msgid "You flew through every level!"
+msgstr "Du bist durch jedes Level geflogen!"
+
+#, python-format
+msgid "You found the code in %d tries!"
+msgstr "Code in %d Versuchen geknackt!"
+
+msgid "You made 2048!"
+msgstr "Du hast 2048 geschafft!"
+
+msgid "You play white and move towards the bottom right corner; take all your checkers home and off the board first. A single checker can be hit and must start again from the bar."
+msgstr "Du spielst Weiß und bewegst dich in Richtung der unteren rechten Ecke; Nehmen Sie zuerst alle Ihre Steine ​​mit nach Hause und vom Brett. Ein einzelner Stein kann geschlagen werden und muss erneut von der Bar aus beginnen."
+
+msgid "You scored"
+msgstr "Du hast gepunktet"
+
+msgid "You win the match!"
+msgstr "Du gewinnst das Match!"
+
+msgid "You win!"
+msgstr "Du gewinnst!"
+
+msgid "You won the round!"
+msgstr "Du hast die Runde gewonnen!"
+
+msgid "You won!"
+msgstr "Du hast gewonnen!"
+
+#, python-format
+msgid "You: %s - %s"
+msgstr "Sie: %s - %s"
+
+msgid "Your move"
+msgstr "Ihr Umzug"
+
+msgid "Your sea"
+msgstr "Dein Meer"
+
+msgid "Your turn - UP / DOWN: the other end, OK: play"
+msgstr "Du bist dran - AUF / AB: anderes Ende, OK: legen"
+
+msgid "Your turn - choose a tile, OK: play"
+msgstr "Du bist dran - Stein wählen, OK: legen"
+
+#, python-format
+msgid "Your turn - colour: %s"
+msgstr "Du bist dran – Farbe: %s"
+
+msgid "Your turn: aim and press OK"
+msgstr "Jetzt sind Sie dran: Zielen und OK drücken"
+
+msgid "Zigzag"
+msgstr "Zickzack"
+
+msgid "a hole ends at 7 strokes."
+msgstr "Ein Loch endet nach 7 Schlägen."
+
+msgid "and any two seasons."
+msgstr "und zwei beliebige Jahreszeiten."
+
+msgid "arrows draw it, OK stops drawing"
+msgstr "Pfeile zeichnen es, OK stoppt das Zeichnen"
+
+msgid "balloon picture"
+msgstr "Ballonbild"
+
+msgid "blue"
+msgstr "Blau"
+
+msgid "clear of everything in the way."
+msgstr "frei von allem, was im Weg steht."
+
+msgid "colours can repeat"
+msgstr "Farben können sich wiederholen"
+
+msgid "draw"
+msgstr "ziehen"
+
+msgid "easy"
+msgstr "einfach"
+
+msgid "fast"
+msgstr "schnell"
+
+msgid "follow"
+msgstr "folgen"
+
+msgid "goal on the right. The first to"
+msgstr "Tor rechts. Der erste"
+
+msgid "green"
+msgstr "Grün"
+
+msgid "hard"
+msgstr "hart"
+
+msgid "hit and sunk!"
+msgstr "getroffen und gesunken!"
+
+msgid "hit!"
+msgstr "Schlag!"
+
+msgid "is marked for you."
+msgstr "ist für Sie markiert."
+
+msgid "is open. Any two flowers match,"
+msgstr "ist offen. Zwei beliebige Blumen passen zusammen,"
+
+msgid "lake picture"
+msgstr "Seebild"
+
+msgid "left"
+msgstr "links"
+
+msgid "miss"
+msgstr "vermissen"
+
+msgid "no colour twice"
+msgstr "keine Farbe doppelt"
+
+msgid "none"
+msgstr "keiner"
+
+msgid "normal"
+msgstr "Normal"
+
+msgid "not even at the corners."
+msgstr "nicht einmal an den Ecken."
+
+msgid "numbers"
+msgstr "Zahlen"
+
+msgid "on it and its left or right side"
+msgstr "darauf und auf seiner linken oder rechten Seite"
+
+msgid "red"
+msgstr "Rot"
+
+msgid "red paddle, also on a slant"
+msgstr "rotes Paddel, ebenfalls schräg"
+
+msgid "right"
+msgstr "Rechts"
+
+msgid "seven goals wins."
+msgstr "Siege mit sieben Toren."
+
+msgid "slow"
+msgstr "langsam"
+
+msgid "square must be filled."
+msgstr "Das Quadrat muss ausgefüllt sein."
+
+msgid "the empty square at the bottom right."
+msgstr "das leere Quadrat unten rechts."
+
+msgid "wins"
+msgstr "gewinnt"
+
+msgid "yellow"
+msgstr "Gelb"
+
+#, python-format
+msgid "you %d, computer %d"
+msgstr "Sie %d, Computer %d"
+
+msgid "1 / 2 / 3: jump left / up / right"
+msgstr "1 / 2 / 3: Sprung links / hoch / rechts"
+
+msgid "A hit takes your armour, a second hit a life. Find new weapons and armour; the demon at the end of each level has the key."
+msgstr "Ein Treffer kostet die Rüstung, ein zweiter ein Leben. Finde neue Waffen und Rüstungen; der Dämon am Ende jedes Levels hat den Schlüssel."
+
+msgid "Armour"
+msgstr "Rüstung"
+
+msgid "Crouch / climb down"
+msgstr "Ducken / hinunterklettern"
+
+msgid "DOWN: crouch / climb down"
+msgstr "AB: ducken / hinunterklettern"
+
+msgid "Graveyard Knight"
+msgstr "Friedhofsritter"
+
+msgid "Jump / climb up"
+msgstr "Springen / hochklettern"
+
+msgid "No armour"
+msgstr "Keine Rüstung"
+
+msgid "OK: throw (hold down to keep throwing)"
+msgstr "OK: werfen (gedrückt halten: weiter werfen)"
+
+msgid "The castle"
+msgstr "Die Burg"
+
+msgid "The demon guards the key!"
+msgstr "Der Dämon bewacht den Schlüssel!"
+
+msgid "The graveyard"
+msgstr "Der Friedhof"
+
+msgid "The haunted forest"
+msgstr "Der Spukwald"
+
+msgid "Throw / start"
+msgstr "Werfen / starten"
+
+msgid "UP: jump (on a ladder: climb)"
+msgstr "AUF: springen (an der Leiter: klettern)"
+
+msgid "Walk left (hold down)"
+msgstr "Nach links gehen (gedrückt halten)"
+
+msgid "Walk right (hold down)"
+msgstr "Nach rechts gehen (gedrückt halten)"
+
+msgid "You brought back all three keys!"
+msgstr "Du hast alle drei Schlüssel zurückgebracht!"

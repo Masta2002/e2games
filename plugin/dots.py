@@ -16,6 +16,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import dots_engine as de
+from . import gamesave
 
 BOARD = 640                   # tools/make_dots.py
 BOARD_X, BOARD_Y = 140, 40
@@ -158,7 +159,12 @@ class E2Dots(Screen, HelpableScreen):
 			"blue": (self.keyHint, _("Hint")),
 		}, -1)
 
-		self.game = de.Game(size, int(self.progress.get(str(size), 0)))
+		# the puzzle you left at this size, if there is one
+		saved, extra = gamesave.restore("dots%d" % size, de, de.Game)
+		if saved is not None and saved.n == size and saved.state == saved.PLAY:
+			self.game = saved
+		else:
+			self.game = de.Game(size, int(self.progress.get(str(size), 0)))
 		self.counted = False
 		self.pixmaps = {}
 		self.drawn = {}
@@ -180,6 +186,13 @@ class E2Dots(Screen, HelpableScreen):
 
 	def store(self):
 		saveSettings({"size": self.size, "progress": self.progress, "solved": self.solvedCount})
+		game = self.game
+		name = "dots%d" % self.size
+		if game.state == game.PLAY and (any(game.paths) or game.hints):
+			game.pen = None
+			gamesave.store(name, game, de)
+		else:
+			gamesave.forget(name)
 
 	# ---- keys -----------------------------------------------------------
 	def keyOk(self):

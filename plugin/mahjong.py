@@ -16,6 +16,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import mahjong_engine as mj
+from . import gamesave
 
 TW, TH, DEPTH = 50, 64, 6     # tile face and thickness (tools/make_mahjong.py)
 LIFT = 6                      # each layer lies this much up and to the left
@@ -63,8 +64,11 @@ class E2Mahjong(Screen, HelpableScreen):
 			"yellow": _("YELLOW: new game"), "blue": _("BLUE: next layout (new game)")}
 		data = loadSettings()
 		self.best = dict(data.get("best", {}))
+		saved = extra = None
 		if layout is None:
-			layout = int(data.get("layout", 0))
+			# the game you left last time, if there is one
+			saved, extra = gamesave.restore("mahjong", mj, mj.Game)
+			layout = saved.layout if saved is not None else int(data.get("layout", 0))
 		layout %= len(mj.LAYOUTS)
 		scale, res = screenScale()
 		self.tileScale = scale
@@ -148,8 +152,14 @@ class E2Mahjong(Screen, HelpableScreen):
 			"blue": (self.keyLayout, _("Next layout (new game)")),
 		}, -1)
 
-		self.game = mj.Game(layout)
-		self.cursor = self.game.first_free()
+		if saved is not None and saved.layout == layout:
+			self.game = saved
+			self.cursor = extra.get("cursor") if isinstance(extra, dict) else None
+			if self.cursor is None or not (0 <= self.cursor < len(saved.present)) or not saved.is_free(self.cursor):
+				self.cursor = saved.first_free()
+		else:
+			self.game = mj.Game(layout)
+			self.cursor = self.game.first_free()
 		self.hint = None
 		self.hintTime = 0
 		self.newBest = False
@@ -185,6 +195,11 @@ class E2Mahjong(Screen, HelpableScreen):
 
 	def store(self):
 		saveSettings({"layout": self.game.layout, "best": self.best})
+		game = self.game
+		if game.state in (game.PLAY, game.STUCK) and game.tiles_left() < len(game.present):
+			gamesave.store("mahjong", game, mj, {"cursor": self.cursor})
+		else:
+			gamesave.forget("mahjong")
 
 	def second(self):
 		game = self.game

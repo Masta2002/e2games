@@ -470,6 +470,89 @@ def hockey_icon():
 	return img
 
 
+def arrows_icon():
+	img, d = base((238, 242, 247), (200, 210, 224))
+	line = (52, 70, 94)
+	for pts, head in (([(30, 120), (30, 60), (80, 60)], "r"), ([(60, 30), (120, 30), (120, 110)], "d"), ([(110, 130), (60, 130)], "l")):
+		d.line([(P(x), P(y)) for x, y in pts], fill=line if head != "d" else (255, 140, 26), width=P(7), joint="curve")
+		x, y = pts[-1]
+		tri = {"r": [(x + 14, y), (x - 2, y - 11), (x - 2, y + 11)], "d": [(x, y + 14), (x - 11, y - 2), (x + 11, y - 2)],
+			"l": [(x - 14, y), (x + 2, y - 11), (x + 2, y + 11)]}[head]
+		d.polygon([(P(a), P(b)) for a, b in tri], fill=line if head != "d" else (255, 140, 26))
+	return img
+
+
+def domino_icon():
+	img, d = base((30, 110, 84), (14, 70, 52))
+	spots = {1: [(1, 1)], 3: [(0, 0), (1, 1), (2, 2)], 5: [(0, 0), (2, 0), (1, 1), (0, 2), (2, 2)], 6: [(0, 0), (0, 1), (0, 2), (2, 0), (2, 1), (2, 2)]}
+
+	def tile(x, y, a, b):
+		d.rounded_rectangle([P(x), P(y), P(x + 44), P(y + 88)], radius=P(8), fill=(252, 248, 236), outline=(60, 50, 40), width=P(2))
+		d.line([(P(x + 7), P(y + 44)), (P(x + 37), P(y + 44))], fill=(120, 110, 95), width=P(2))
+		for k, value in enumerate((a, b)):
+			for gx, gy in spots[value]:
+				cx, cy = x + 10 + gx * 12, y + 10 + k * 44 + gy * 12
+				d.ellipse([P(cx - 4), P(cy - 4), P(cx + 4), P(cy + 4)], fill=(35, 35, 35))
+	tile(30, 36, 6, 3)
+	tile(84, 56, 5, 1)
+	return img
+
+
+def sweeper_icon():
+	img, d = base((60, 72, 96), (30, 38, 54))
+	for gy in range(3):
+		for gx in range(3):
+			x, y = 20 + gx * 38, 20 + gy * 38
+			opened = (gx, gy) in ((0, 0), (1, 0), (0, 1), (0, 2), (2, 2))
+			d.rounded_rectangle([P(x), P(y), P(x + 34), P(y + 34)], radius=P(5), fill=(222, 228, 236) if opened else (80, 122, 174))
+	font = ImageFont.truetype(BOLD, P(26))
+	d.text((P(37 + 38), P(37)), "1", font=font, fill=(30, 90, 220), anchor="mm")
+	d.text((P(37), P(37 + 38)), "2", font=font, fill=(30, 140, 60), anchor="mm")
+	cx, cy, r = 37 + 76, 37 + 76, 9
+	for k in range(8):
+		a = k * math.pi / 4
+		d.line([(P(cx + math.cos(a) * 4), P(cy + math.sin(a) * 4)), (P(cx + math.cos(a) * 14), P(cy + math.sin(a) * 14))], fill=(25, 25, 30), width=P(3))
+	d.ellipse([P(cx - r), P(cy - r), P(cx + r), P(cy + r)], fill=(25, 25, 30))
+	d.polygon([(P(73), P(64)), (P(93), P(72)), (P(73), P(80))], fill=(235, 50, 40))
+	d.rectangle([P(70), P(62), P(73), P(90)], fill=(40, 40, 40))
+	d.rectangle([P(63), P(88), P(82), P(91)], fill=(40, 40, 40))
+	return img
+
+
+def codebreak_icon():
+	img, d = base((134, 100, 66), (90, 64, 40))
+	colours = [(225, 50, 50), (245, 215, 40), (60, 170, 70), (40, 110, 225)]
+	for row, order in enumerate(((0, 1, 2, 3), (2, 0, 3, 1))):
+		y = 44 + row * 40
+		for i, c in enumerate(order):
+			x = 12 + i * 26
+			d.ellipse([P(x), P(y), P(x + 24), P(y + 24)], fill=colours[c])
+			d.ellipse([P(x + 5), P(y + 4), P(x + 11), P(y + 10)], fill=(255, 255, 255, 140))
+		for k in range(4):
+			px_, py_ = 119 + (k % 2) * 11, y + 2 + (k // 2) * 11
+			col = (20, 20, 20) if k < row + 1 else (245, 245, 245)
+			d.ellipse([P(px_), P(py_), P(px_ + 8), P(py_ + 8)], fill=col)
+	return img
+
+
+def knight_icon():
+	img, d = base((40, 36, 84), (14, 14, 36))
+	d.ellipse([P(96), P(18), P(128), P(50)], fill=(244, 240, 214))
+	# a grave and the ground
+	d.rectangle([P(0), P(122), P(150), P(150)], fill=(66, 52, 44))
+	d.rectangle([P(0), P(118), P(150), P(126)], fill=(70, 120, 60))
+	d.rounded_rectangle([P(98), P(80), P(130), P(124)], radius=P(14), fill=(140, 140, 152), outline=(84, 84, 98), width=P(2))
+	d.line([(P(114), P(92)), (P(114), P(110))], fill=(84, 84, 98), width=P(2))
+	d.line([(P(106), P(98)), (P(122), P(98))], fill=(84, 84, 98), width=P(2))
+	# the knight's helmet with its plume and a lance
+	d.line([(P(18), P(112)), (P(96), P(56))], fill=(150, 104, 60), width=P(5))
+	d.polygon([(P(92), P(52)), (P(108), P(44)), (P(100), P(62))], fill=(200, 208, 222))
+	d.ellipse([P(26), P(50), P(76), P(100)], fill=(178, 188, 204), outline=(26, 24, 34), width=P(2))
+	d.rectangle([P(48), P(70), P(76), P(76)], fill=(26, 24, 34))
+	d.polygon([(P(40), P(54)), (P(28), P(30)), (P(12), P(38)), (P(16), P(62))], fill=(214, 40, 46))
+	return img
+
+
 def other():
 	"""Installed game from another plugin: a simple game pad."""
 	img, d = base((70, 80, 110), (30, 35, 55))
@@ -494,7 +577,7 @@ def frame():
 
 
 ICONS = {"pinball": pinball, "solitaire": solitaire, "bubble": bubble, "sudoku": sudoku, "blocks": blocks,
-	"2048": g2048, "mine": diamond, "runner": runner, "snake": snake, "four": four, "maze": maze_icon, "invaders": invaders_icon, "chess": chess_icon, "backgammon": backgammon_icon, "bowling": bowling_icon, "billiards": billiards_icon, "lastcard": lastcard_icon, "seabattle": seabattle_icon, "balloon": balloon_icon, "minigolf": minigolf_icon, "mahjong": mahjong_icon, "dots": dots_icon, "slide": slide_icon, "hockey": hockey_icon, "other": other}
+	"2048": g2048, "mine": diamond, "runner": runner, "snake": snake, "four": four, "maze": maze_icon, "invaders": invaders_icon, "chess": chess_icon, "backgammon": backgammon_icon, "bowling": bowling_icon, "billiards": billiards_icon, "lastcard": lastcard_icon, "seabattle": seabattle_icon, "balloon": balloon_icon, "minigolf": minigolf_icon, "mahjong": mahjong_icon, "dots": dots_icon, "slide": slide_icon, "hockey": hockey_icon, "arrows": arrows_icon, "domino": domino_icon, "sweeper": sweeper_icon, "codebreak": codebreak_icon, "knight": knight_icon, "other": other}
 
 
 def save(img, size, path):

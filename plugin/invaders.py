@@ -20,6 +20,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import invaders_engine as ie
+from . import gamesave
 
 PANEL_X, PANEL_W = 815, 430
 TICK_MS = 30
@@ -157,6 +158,10 @@ class E2Invaders(Screen, HelpableScreen):
 
 		self.game = ie.Invaders(highscore=readNumber(SCORE_FILE))
 		self.savedHigh = self.game.highscore
+		saved, extra = gamesave.restore("invaders", ie, ie.Invaders)
+		if saved is not None and saved.state == saved.PAUSE:
+			saved.highscore = max(saved.highscore, self.savedHigh)
+			self.game = saved            # the game you left last time, waiting paused
 		self.speedIndex = readNumber(SPEED_FILE, SPEED_DEFAULT)
 		if not 0 <= self.speedIndex < len(GAME_SPEEDS):
 			self.speedIndex = SPEED_DEFAULT
@@ -204,6 +209,13 @@ class E2Invaders(Screen, HelpableScreen):
 			eActionMap.getInstance().unbindAction("", self.rawKey)
 			self.keysBound = False
 		self.storeHighscore()
+		game = self.game
+		if game.state not in (game.READY, game.OVER):
+			if game.state != game.PAUSE:
+				game.toggle_pause()
+			gamesave.store("invaders", game, ie)
+		else:
+			gamesave.forget("invaders")
 
 	def storeHighscore(self):
 		if self.game.highscore > self.savedHigh:

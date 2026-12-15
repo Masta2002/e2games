@@ -16,6 +16,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import seabattle_engine as se
+from . import gamesave
 
 CELL = 38
 GRID_X = (60, 490)            # your sea, the computer's sea (1280x720 screen)
@@ -141,7 +142,8 @@ class E2SeaBattle(Screen, HelpableScreen):
 		}, -1)
 
 		data = loadSettings()
-		self.game = se.Game(level=int(data.get("level", 1)) % len(se.LEVELS))
+		saved, extra = gamesave.restore("seabattle", se, se.Game)
+		self.game = saved if saved is not None and saved.state != saved.OVER else se.Game(level=int(data.get("level", 1)) % len(se.LEVELS))
 		wins = data.get("wins", [0, 0])
 		if isinstance(wins, list) and len(wins) == 2:
 			self.game.wins = [int(wins[0]), int(wins[1])]
@@ -175,6 +177,11 @@ class E2SeaBattle(Screen, HelpableScreen):
 
 	def store(self):
 		saveSettings({"level": self.game.level, "wins": self.game.wins})
+		game = self.game
+		if game.state == game.PLAY or (game.state == game.PLACE and game.placing > 0):
+			gamesave.store("seabattle", game, se)
+		else:
+			gamesave.forget("seabattle")
 
 	def advance(self):
 		game = self.game

@@ -20,6 +20,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import maze_engine as me
+from . import gamesave
 
 TILE = 26
 SPRITE = 36                   # see tools/make_maze.py
@@ -146,6 +147,10 @@ class E2Maze(Screen, HelpableScreen):
 
 		self.game = me.Maze(highscore=readNumber(SCORE_FILE))
 		self.savedHigh = self.game.highscore
+		saved, extra = gamesave.restore("maze", me, me.Maze)
+		if saved is not None and saved.state == saved.PAUSE:
+			saved.highscore = max(saved.highscore, self.savedHigh)
+			self.game = saved            # the game you left last time, waiting paused
 		self.speedIndex = readNumber(SPEED_FILE, SPEED_DEFAULT)
 		if not 0 <= self.speedIndex < len(GAME_SPEEDS):
 			self.speedIndex = SPEED_DEFAULT
@@ -176,7 +181,19 @@ class E2Maze(Screen, HelpableScreen):
 
 	def gameStop(self):
 		self.gameTimer.stop()
+		game = self.game
+		# a mouse being caught or a cleared maze plays out first
+		for i in range(1000):
+			if game.state not in (game.DYING, game.CLEAR):
+				break
+			game.update(0.02)
 		self.storeHighscore()
+		if game.state == game.PLAY or game.state == game.PAUSE or (game.state == game.READY and (game.score or game.level > 1)):
+			if game.state != game.PAUSE:
+				game.toggle_pause()
+			gamesave.store("maze", game, me)
+		else:
+			gamesave.forget("maze")
 
 	def storeHighscore(self):
 		if self.game.highscore > self.savedHigh:

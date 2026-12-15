@@ -21,6 +21,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import hockey_engine as he
+from . import gamesave
 
 RIM = 24                      # tools/make_hockey.py
 TABLE_X, TABLE_Y = 20, 110
@@ -135,6 +136,11 @@ class E2Hockey(Screen, HelpableScreen):
 		if isinstance(wins, list) and len(wins) == 2:
 			self.game.wins = [int(wins[0]), int(wins[1])]
 		self.waiting = True          # the game starts with OK
+		saved, extra = gamesave.restore("hockey", he, he.Game)
+		if saved is not None and saved.state != saved.OVER:
+			saved.level = self.game.level
+			saved.wins = self.game.wins
+			self.game = saved            # the match you left last time, waits for OK
 		self.paused = False
 		self.held = {}
 		self.keysBound = False
@@ -175,6 +181,14 @@ class E2Hockey(Screen, HelpableScreen):
 			eActionMap.getInstance().unbindAction("", self.rawKey)
 			self.keysBound = False
 		self.store()
+		game = self.game
+		if game.state != game.OVER and (game.score[0] or game.score[1]):
+			if game.state != game.GOAL_PAUSE:
+				# the puck is served again when the game goes on
+				game.serve(0 if game.puck.x < he.W / 2.0 else 1)
+			gamesave.store("hockey", game, he)
+		else:
+			gamesave.forget("hockey")
 
 	def store(self):
 		saveSettings({"level": self.game.level, "wins": self.game.wins})

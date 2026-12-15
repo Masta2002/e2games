@@ -20,6 +20,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import bubble_engine as be
+from . import gamesave
 
 FIELD_X, FIELD_Y = 464, 20    # field position on a 1280x720 screen
 BORDER = 8                    # see tools/make_bubbles.py
@@ -172,6 +173,12 @@ class E2Bubble(Screen, HelpableScreen):
 
 		self.game = be.BubbleShooter(highscore=readNumber(SCORE_FILE))
 		self.savedHigh = self.game.highscore
+		self.resumed = False
+		saved, extra = gamesave.restore("bubble", be, be.BubbleShooter)
+		if saved is not None and saved.state in (saved.PLAY, saved.CLEARED):
+			saved.highscore = max(saved.highscore, self.savedHigh)
+			self.resumed = True
+			self.game = saved            # the game you left last time
 		self.aimSpeed = readNumber(SPEED_FILE, AIM_DEFAULT)
 		if not 0 <= self.aimSpeed < len(AIM_SPEEDS):
 			self.aimSpeed = AIM_DEFAULT
@@ -206,7 +213,8 @@ class E2Bubble(Screen, HelpableScreen):
 			self.pixmaps["arrow%d" % i] = loadImage(d + "arrow%02d.png" % i)
 		for name in self.spriteNames:
 			self[name].hide()
-		self.game.new_game()
+		if not self.resumed:
+			self.game.new_game()
 		self.draw()
 		eActionMap.getInstance().bindAction("", -0x7FFFFFFF, self.rawKey)
 		self.keysBound = True
@@ -218,7 +226,19 @@ class E2Bubble(Screen, HelpableScreen):
 		if self.keysBound:
 			eActionMap.getInstance().unbindAction("", self.rawKey)
 			self.keysBound = False
+		game = self.game
+		# a bubble still flying lands first
+		for i in range(1000):
+			if game.shot is None:
+				break
+			game.update(0.02)
+		game.turn = 0
+		game.effects = []
 		self.storeHighscore()
+		if game.state in (game.PLAY, game.CLEARED) and (game.score or game.level > 1):
+			gamesave.store("bubble", game, be)
+		else:
+			gamesave.forget("bubble")
 
 	def storeHighscore(self):
 		if self.game.highscore > self.savedHigh:

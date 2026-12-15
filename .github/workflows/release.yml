@@ -41,6 +41,13 @@ jobs:
           python3 tools/test_mahjong.py
           python3 tools/test_dots.py
           python3 tools/test_slide_hockey.py
+          python3 tools/test_arrows.py
+          python3 tools/test_domino.py
+          python3 tools/test_sweeper.py
+          python3 tools/test_codebreak.py
+          python3 tools/test_knight.py
+          python3 tools/test_gamesave.py
+          python3 tools/check_po.py
           sh tools/build.sh
       - name: Publish release
         env:

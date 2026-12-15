@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.7.006
+
+New games:
+
+- **Graveyard Knight**: a platform game in which a knight in armour fights his way through a
+  graveyard, a haunted forest and a castle: zombies rise from the ground, bats and ghosts fly,
+  skull pillars spit fire, and a demon guards the key at the end of each level. A hit takes the
+  armour, a second hit a life. Lance, dagger and axe; jumps, ladders and pits. New armour every
+  1000 points, an extra life every 5000 points, and the start level can be chosen among the
+  levels reached. Its own characters, rooms and graphics.
+- **Minefield**: open every safe square and mark the mines; easy (9 x 9), normal (16 x 16) and
+  hard (24 x 14). The first square is always safe; OK on a number whose mines are marked opens the
+  squares around it. Each level keeps its game in progress and its best time.
+- **Code Breaker**: find the hidden row of colours; black and white pins tell how close each try
+  was. Three levels, number keys for the colours, and hints.
+- **Arrow Escape**: send the arrows off the board one by one; a blocked arrow costs one of three
+  hearts. Endless levels from 5 x 5 to 12 x 12, with hints.
+- **Domino**: the draw game with a double-six set against one to three computer players (easy or
+  normal); first to 100 points wins the match.
+
+Other changes:
+
+- Every game keeps a game in progress when you leave it (fast games come back paused).
+- BLUE in the start menu shows E2games in the receiver's main menu too.
+- New languages: German and Italian (Lululla Team), Greek (giorbak), Swedish, Spanish and
+  Portuguese.
+- Help texts get a little smaller when a language needs more room.
+- Smoother play on slower receivers (for example Vu+ Duo2): translated texts are looked up once,
+  not on every frame.
+- `tools/make_pot.py` and `tools/check_po.py` for translators.
+
 ## 0.7.000
 
 New games:

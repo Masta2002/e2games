@@ -20,6 +20,7 @@ from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import blocks_engine as be
+from . import gamesave
 
 CELL = 32
 BORDER = 8                    # see tools/make_blocks.py
@@ -174,6 +175,12 @@ class E2Blocks(Screen, HelpableScreen):
 
 		self.game = be.Blocks(highscore=readNumber(SCORE_FILE))
 		self.savedHigh = self.game.highscore
+		self.resumed = False
+		saved, extra = gamesave.restore("blocks", be, be.Blocks)
+		if saved is not None and saved.state == saved.PAUSE:
+			saved.highscore = max(saved.highscore, self.savedHigh)
+			self.resumed = True
+			self.game = saved            # the game you left last time
 		self.pixmaps = {}
 		self.drawn = {}
 		self.keysHeld = {}         # key code -> [time of last event, time pressed, time of last move]
@@ -200,7 +207,8 @@ class E2Blocks(Screen, HelpableScreen):
 		self.pixmaps["flash"] = loadImage(self.imgDir + "flash.png")
 		for name in self.cellNames:
 			self[name].hide()
-		self.game.new_game()
+		if not self.resumed:
+			self.game.new_game()
 		self.draw()
 		eActionMap.getInstance().bindAction("", -0x7FFFFFFF, self.rawKey)
 		self.keysBound = True
@@ -213,6 +221,13 @@ class E2Blocks(Screen, HelpableScreen):
 			eActionMap.getInstance().unbindAction("", self.rawKey)
 			self.keysBound = False
 		self.storeHighscore()
+		game = self.game
+		if game.state in (game.PLAY, game.PAUSE):
+			if game.state == game.PLAY:
+				game.toggle_pause()
+			gamesave.store("blocks", game, be)
+		else:
+			gamesave.forget("blocks")
 
 	def storeHighscore(self):
 		if self.game.highscore > self.savedHigh:

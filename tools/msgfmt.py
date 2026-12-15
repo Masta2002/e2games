@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Minimal .po -> .mo compiler (single-line and continued msgid/msgstr entries).
 import ast
+import os
 import struct
 import sys
 
@@ -41,6 +42,9 @@ def write(entries, path):
 	for s in strs:
 		vtab += struct.pack("<II", len(s), off + len(blob))
 		blob += s + b"\0"
+	folder = os.path.dirname(path)
+	if folder and not os.path.isdir(folder):
+		os.makedirs(folder)
 	with open(path, "wb") as f:
 		f.write(struct.pack("<IIIIIII", 0x950412DE, 0, n, koff, voff, 0, 0) + ktab + vtab + blob)
 
