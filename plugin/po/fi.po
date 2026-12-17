@@ -2346,3 +2346,41 @@ msgstr "MENU: valitse taso"
 
 msgid "Press OK to go on"
 msgstr "Paina OK jatkaaksesi"
+
+#, python-format
+msgid "%d colours, %d places"
+msgstr "%d väriä, %d paikkaa"
+
+msgid "1 / 2 / 3: choose a stack"
+msgstr "1 / 2 / 3: valitse pino"
+
+msgid "Arrows: move on the board"
+msgstr "Nuolet: liiku laudalla"
+
+msgid "Choose a stack"
+msgstr "Valitse pino"
+
+#, python-format
+msgid "Cleared: %d / %d"
+msgstr "Poistettu: %d / %d"
+
+msgid "GREEN: the next stack"
+msgstr "VIHREÄ: seuraava pino"
+
+msgid "Hex Stacks"
+msgstr "Kuusikulmiopinot"
+
+msgid "OK: put the stack down"
+msgstr "OK: laske pino"
+
+msgid "Put the stack down / start"
+msgstr "Laske pino / aloita"
+
+msgid "Put the stacks on empty places. Stacks side by side with the same colour on top slide together, and ten tiles of one colour on top are cleared. Clear enough tiles before the board is full."
+msgstr "Laske pinot tyhjiin paikkoihin. Vierekkäiset pinot, joiden päällä on sama väri, liukuvat yhteen, ja kymmenen samanväristä laattaa päällimmäisenä poistuu. Poista tarpeeksi laattoja ennen kuin lauta täyttyy."
+
+msgid "The board is full."
+msgstr "Lauta on täynnä."
+
+msgid "The next stack"
+msgstr "Seuraava pino"

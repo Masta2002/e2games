@@ -2346,3 +2346,41 @@ msgstr "MENU: escolher o nível"
 
 msgid "Press OK to go on"
 msgstr "Prime OK para continuar"
+
+#, python-format
+msgid "%d colours, %d places"
+msgstr "%d cores, %d casas"
+
+msgid "1 / 2 / 3: choose a stack"
+msgstr "1 / 2 / 3: escolher uma pilha"
+
+msgid "Arrows: move on the board"
+msgstr "Setas: mover no tabuleiro"
+
+msgid "Choose a stack"
+msgstr "Escolher uma pilha"
+
+#, python-format
+msgid "Cleared: %d / %d"
+msgstr "Eliminadas: %d / %d"
+
+msgid "GREEN: the next stack"
+msgstr "VERDE: a pilha seguinte"
+
+msgid "Hex Stacks"
+msgstr "Pilhas hexagonais"
+
+msgid "OK: put the stack down"
+msgstr "OK: pousar a pilha"
+
+msgid "Put the stack down / start"
+msgstr "Pousar a pilha / começar"
+
+msgid "Put the stacks on empty places. Stacks side by side with the same colour on top slide together, and ten tiles of one colour on top are cleared. Clear enough tiles before the board is full."
+msgstr "Põe as pilhas em casas vazias. Pilhas vizinhas com a mesma cor em cima juntam-se, e dez peças de uma cor em cima desaparecem. Elimina peças suficientes antes de o tabuleiro encher."
+
+msgid "The board is full."
+msgstr "O tabuleiro está cheio."
+
+msgid "The next stack"
+msgstr "A pilha seguinte"

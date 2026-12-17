@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.011
+
+New game:
+
+- **Hex Stacks**: put stacks of coloured hexagon tiles on a board of hexagons. Neighbouring
+  stacks with the same colour on top slide together, and ten tiles of one colour on top are
+  cleared. Clear enough tiles to finish the level before the board is full; more colours and
+  bigger boards as the levels go on. Starts with the level choice.
+
+Other changes:
+
+- Little Wanderers: CH- goes down the list of jobs and CH+ up.
+
 ## 0.7.010
 
 - Little Wanderers and Turning Rings start with the level choice: any level reached so far, or

@@ -2347,3 +2347,41 @@ msgstr "MENU: Level wählen"
 
 msgid "Press OK to go on"
 msgstr "OK zum Weiterspielen"
+
+#, python-format
+msgid "%d colours, %d places"
+msgstr "%d Farben, %d Plätze"
+
+msgid "1 / 2 / 3: choose a stack"
+msgstr "1 / 2 / 3: Stapel wählen"
+
+msgid "Arrows: move on the board"
+msgstr "Pfeile: auf dem Brett bewegen"
+
+msgid "Choose a stack"
+msgstr "Stapel wählen"
+
+#, python-format
+msgid "Cleared: %d / %d"
+msgstr "Entfernt: %d / %d"
+
+msgid "GREEN: the next stack"
+msgstr "GRÜN: nächster Stapel"
+
+msgid "Hex Stacks"
+msgstr "Sechseck-Stapel"
+
+msgid "OK: put the stack down"
+msgstr "OK: Stapel ablegen"
+
+msgid "Put the stack down / start"
+msgstr "Stapel ablegen / starten"
+
+msgid "Put the stacks on empty places. Stacks side by side with the same colour on top slide together, and ten tiles of one colour on top are cleared. Clear enough tiles before the board is full."
+msgstr "Lege die Stapel auf freie Plätze. Benachbarte Stapel mit derselben Farbe oben rutschen zusammen, und zehn Steine einer Farbe oben verschwinden. Entferne genug Steine, bevor das Brett voll ist."
+
+msgid "The board is full."
+msgstr "Das Brett ist voll."
+
+msgid "The next stack"
+msgstr "Nächster Stapel"

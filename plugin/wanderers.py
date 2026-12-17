@@ -44,8 +44,8 @@ SAVE_FILE = "/etc/enigma2/e2games_wanderers.json"
 KEY_OK = (352, 28)
 KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT = 103, 108, 105, 106
 KEY_NUMBERS = {2: 0, 3: 1, 4: 2, 5: 3, 6: 4, 7: 5, 8: 6, 9: 7}   # 1 ... 8
-KEY_NEXT = (402, 407)         # channel +, next
-KEY_PREV = (403, 412)         # channel -, previous
+KEY_NEXT = (403, 407)         # channel -, next: down the list of jobs
+KEY_PREV = (402, 412)         # channel +, previous: up the list
 
 
 def loadSettings():

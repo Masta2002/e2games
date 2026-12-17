@@ -2346,3 +2346,41 @@ msgstr "MENU: välj nivå"
 
 msgid "Press OK to go on"
 msgstr "Tryck OK för att fortsätta"
+
+#, python-format
+msgid "%d colours, %d places"
+msgstr "%d färger, %d platser"
+
+msgid "1 / 2 / 3: choose a stack"
+msgstr "1 / 2 / 3: välj en stapel"
+
+msgid "Arrows: move on the board"
+msgstr "Pilar: flytta på brädet"
+
+msgid "Choose a stack"
+msgstr "Välj en stapel"
+
+#, python-format
+msgid "Cleared: %d / %d"
+msgstr "Rensade: %d / %d"
+
+msgid "GREEN: the next stack"
+msgstr "GRÖN: nästa stapel"
+
+msgid "Hex Stacks"
+msgstr "Hexagonstaplar"
+
+msgid "OK: put the stack down"
+msgstr "OK: lägg ner stapeln"
+
+msgid "Put the stack down / start"
+msgstr "Lägg ner stapeln / starta"
+
+msgid "Put the stacks on empty places. Stacks side by side with the same colour on top slide together, and ten tiles of one colour on top are cleared. Clear enough tiles before the board is full."
+msgstr "Lägg staplarna på tomma platser. Staplar bredvid varandra med samma färg överst glider ihop, och tio brickor av en färg överst försvinner. Rensa tillräckligt många brickor innan brädet är fullt."
+
+msgid "The board is full."
+msgstr "Brädet är fullt."
+
+msgid "The next stack"
+msgstr "Nästa stapel"

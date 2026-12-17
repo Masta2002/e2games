@@ -2347,3 +2347,41 @@ msgstr "MENU: διάλεξε επίπεδο"
 
 msgid "Press OK to go on"
 msgstr "Πάτα OK για να συνεχίσεις"
+
+#, python-format
+msgid "%d colours, %d places"
+msgstr "%d χρώματα, %d θέσεις"
+
+msgid "1 / 2 / 3: choose a stack"
+msgstr "1 / 2 / 3: διάλεξε στοίβα"
+
+msgid "Arrows: move on the board"
+msgstr "Βέλη: κίνηση στον πίνακα"
+
+msgid "Choose a stack"
+msgstr "Διάλεξε στοίβα"
+
+#, python-format
+msgid "Cleared: %d / %d"
+msgstr "Καθαρίστηκαν: %d / %d"
+
+msgid "GREEN: the next stack"
+msgstr "ΠΡΑΣΙΝΟ: επόμενη στοίβα"
+
+msgid "Hex Stacks"
+msgstr "Εξάγωνες στοίβες"
+
+msgid "OK: put the stack down"
+msgstr "OK: άφησε τη στοίβα"
+
+msgid "Put the stack down / start"
+msgstr "Άφησε τη στοίβα / ξεκίνα"
+
+msgid "Put the stacks on empty places. Stacks side by side with the same colour on top slide together, and ten tiles of one colour on top are cleared. Clear enough tiles before the board is full."
+msgstr "Βάλε τις στοίβες σε άδειες θέσεις. Γειτονικές στοίβες με το ίδιο χρώμα πάνω ενώνονται, και δέκα πλακίδια ενός χρώματος πάνω εξαφανίζονται. Καθάρισε αρκετά πλακίδια πριν γεμίσει ο πίνακας."
+
+msgid "The board is full."
+msgstr "Ο πίνακας γέμισε."
+
+msgid "The next stack"
+msgstr "Επόμενη στοίβα"
