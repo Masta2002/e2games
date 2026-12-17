@@ -18,7 +18,7 @@ from . import _
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 
-VERSION = "0.7.011"
+VERSION = "0.8.000"
 MENU_FILE = "/etc/enigma2/e2games_menu.json"
 
 

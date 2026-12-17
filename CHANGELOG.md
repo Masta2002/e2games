@@ -1,50 +1,8 @@
 # Changelog
 
-## 0.7.011
+## 0.8.000
 
-New game:
-
-- **Hex Stacks**: put stacks of coloured hexagon tiles on a board of hexagons. Neighbouring
-  stacks with the same colour on top slide together, and ten tiles of one colour on top are
-  cleared. Clear enough tiles to finish the level before the board is full; more colours and
-  bigger boards as the levels go on. Starts with the level choice.
-
-Other changes:
-
-- Little Wanderers: CH- goes down the list of jobs and CH+ up.
-
-## 0.7.010
-
-- Little Wanderers and Turning Rings start with the level choice: any level reached so far, or
-  the unfinished one to go on with. MENU brings the choice back during a game.
-- Arrow Escape: BLUE chooses the level (it used to start again from level 1).
-- Turning Rings: fixed a crash on the receiver when a ring was chosen or turned (a name the game
-  used was one Enigma2 keeps for its own screens).
-
-## 0.7.008
-
-New game:
-
-- **Turning Rings**: rings inside rings with circles of coloured beads; turn them until every
-  spoke from the middle outwards is one colour. Later levels have more rings and beads, and
-  linked rings that turn each other the same way or the other way. Undo, and endless levels.
-
-Other changes:
-
-- Little Wanderers: the pointer moves more slowly; one press of an arrow moves it a little, and
-  it glides only when the arrow is held down.
-
-## 0.7.007
-
-New game:
-
-- **Little Wanderers**: the wanderers walk on and on, and you bring them home by giving some of
-  them jobs: climber, floater, bomber, blocker, builder, basher, miner and digger. Move the pointer
-  with the arrows, choose the job with 1-8 (or CH+ / CH-) and give it with OK. Twelve levels with
-  water, steel and long falls; fast forward, and the start level can be chosen among the levels
-  reached. Its own characters and graphics.
-
-## 0.7.006
+Changes since 0.7.000.
 
 New games:
 
@@ -52,8 +10,18 @@ New games:
   graveyard, a haunted forest and a castle: zombies rise from the ground, bats and ghosts fly,
   skull pillars spit fire, and a demon guards the key at the end of each level. A hit takes the
   armour, a second hit a life. Lance, dagger and axe; jumps, ladders and pits. New armour every
-  1000 points, an extra life every 5000 points, and the start level can be chosen among the
-  levels reached. Its own characters, rooms and graphics.
+  1000 points, an extra life every 5000 points. Its own characters, rooms and graphics.
+- **Little Wanderers**: the wanderers walk on and on, and you bring them home by giving some of
+  them jobs: climber, floater, bomber, blocker, builder, basher, miner and digger. Move the pointer
+  with the arrows, choose the job with 1-8 (or CH- / CH+) and give it with OK. Twelve levels with
+  water, steel and long falls, and fast forward. Its own characters and graphics.
+- **Turning Rings**: rings inside rings with circles of coloured beads; turn them until every
+  spoke from the middle outwards is one colour. Later levels have more rings and beads, and
+  linked rings that turn each other the same way or the other way. Undo, and endless levels.
+- **Hex Stacks**: put stacks of coloured hexagon tiles on a board of hexagons. Neighbouring
+  stacks with the same colour on top slide together, and ten tiles of one colour on top are
+  cleared. Clear enough tiles to finish the level before the board is full; more colours and
+  bigger boards as the levels go on.
 - **Minefield**: open every safe square and mark the mines; easy (9 x 9), normal (16 x 16) and
   hard (24 x 14). The first square is always safe; OK on a number whose mines are marked opens the
   squares around it. Each level keeps its game in progress and its best time.
@@ -67,6 +35,9 @@ New games:
 Other changes:
 
 - Every game keeps a game in progress when you leave it (fast games come back paused).
+- Games with levels let you choose the start level among the levels reached: Graveyard Knight,
+  Little Wanderers, Turning Rings and Hex Stacks start with the choice (MENU brings it back), and
+  BLUE chooses the level in Arrow Escape.
 - BLUE in the start menu shows E2games in the receiver's main menu too.
 - New languages: German and Italian (Lululla Team), Greek (giorbak), Swedish, Spanish and
   Portuguese.
