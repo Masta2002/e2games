@@ -7,10 +7,10 @@ SECTION = "extra"
 LICENSE = "GPL-3.0-or-later"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=1ebbd3e34237af26da5dc08a4e440464"
 
-# Pinned to a release tag commit (v0.7.000); update SRCREV and PV together.
+# Pinned to a release tag commit (v0.8.000); update SRCREV and PV together.
 SRC_URI = "git://github.com/onni-k/e2games.git;protocol=https;branch=main;destsuffix=git"
-SRCREV = "331630f25f1863e08ffda939540739631e5ef9f3"
-PV = "0.7.000+git"
+SRCREV = "4da0044397baaab965556465aa4d522371b9915e"
+PV = "0.8.000+git"
 
 # UNPACKDIR exists from Yocto 5.1 on; older releases unpack into WORKDIR
 S = "${@d.getVar('UNPACKDIR') or d.getVar('WORKDIR')}/git"
