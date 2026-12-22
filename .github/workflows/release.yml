@@ -1,0 +1,56 @@
+# A new version in src/E2games/__init__.py makes a release: tests, the .ipk,
+# the tag v<version> and the notes (tools/release_notes.py).  A version that
+# already has a tag is left alone.  Also manually from the Actions tab.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: [src/E2games/__init__.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0                # the notes list the commits since the last release
+      - name: Is this version new?
+        id: version
+        run: |
+          VERSION=$(python3 tools/build_ipk.py version)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null; then
+            echo "v$VERSION is released already"
+          else
+            echo "new=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Test and build
+        if: steps.version.outputs.new == 'yes'
+        run: |
+          sudo apt-get -q update
+          sudo apt-get install -y gettext fonts-dejavu-core
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q pillow resvg-py fonttools
+          for test in tools/test_*.py tools/check_po.py; do
+            echo "== $test"
+            /tmp/venv/bin/python "$test" > /tmp/out.txt 2>&1 || { cat /tmp/out.txt; exit 1; }
+          done
+          python3 tools/build_ipk.py
+      - name: Publish release
+        if: steps.version.outputs.new == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          IPK=$(ls dist/*.ipk)
+          (cd dist && sha256sum -- *.ipk > SHA256SUMS)
+          python3 tools/release_notes.py "$GITHUB_REPOSITORY" "$IPK" > notes.md
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"
+          gh release create "v$VERSION" "$IPK" dist/SHA256SUMS --title "E2games $VERSION" --notes-file notes.md --target "$GITHUB_SHA"

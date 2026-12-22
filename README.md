@@ -1,9 +1,9 @@
 # <p align="center">E2games Plugin for Enigma2 (E²)</p>
 
 <p align="center">
-  <a href="https://github.com/oe-alliance-plugins/E2games"><img alt="Repository size" src="https://img.shields.io/github/repo-size/oe-alliance-plugins/E2games.svg"></a>
-  <a href="https://visitorbadge.io/status?path=https://github.com/oe-alliance-plugins/E2games"><img alt="Views" src="https://api.visitorbadge.io/api/visitors?path=https://github.com/oe-alliance-plugins/E2games&label=Views&countColor=blue&style=flat"></a>
-  <a href="https://visitorbadge.io/status?path=https://github.com/oe-alliance-plugins/E2games"><img alt="Visitors today" src="https://api.visitorbadge.io/api/daily?path=https://github.com/oe-alliance-plugins/E2games&label=Visitors%20Today&countColor=blue&style=flat"></a>
+  <a href="https://github.com/onni-k/e2games"><img alt="Repository size" src="https://img.shields.io/github/repo-size/onni-k/e2games.svg"></a>
+  <a href="https://visitorbadge.io/status?path=https://github.com/onni-k/e2games"><img alt="Views" src="https://api.visitorbadge.io/api/visitors?path=https://github.com/onni-k/e2games&label=Views&countColor=blue&style=flat"></a>
+  <a href="https://visitorbadge.io/status?path=https://github.com/onni-k/e2games"><img alt="Visitors today" src="https://api.visitorbadge.io/api/daily?path=https://github.com/onni-k/e2games&label=Visitors%20Today&countColor=blue&style=flat"></a>
 </p>
 
 ---
@@ -31,12 +31,20 @@
 
 Package: `enigma2-plugin-extensions-e2games`
 
+### 📥 Install
+
+One package for all receivers (ARM, AArch64 and MIPS). Download the `.ipk` of the [latest release](https://github.com/onni-k/e2games/releases/latest) to `/tmp` on the receiver:
+
+    opkg install /tmp/enigma2-plugin-extensions-e2games_<version>_all.ipk
+    # then restart the GUI
+
 ---
 
 ### 🛠️ Development
 
     python3 tools/check_all.py [DIR]   # all tests, names, translations and every screen in three sizes (needs Pillow and resvg_py)
     python3 tools/check_po.py          # what is missing in the translations
+    python3 tools/build_ipk.py         # the installable package, in dist/ (needs msgfmt)
     python3 tools/optimize_png.py      # pack new pictures smaller, no pixel changes
     cd src/E2games/locale && ./updatepot.sh   # collect the texts
 
@@ -46,6 +54,10 @@ Every game has a screen (`<game>.py`), rules without any Enigma2 import (`<game>
 Pillow and fontTools); only the landscapes of Lemmings are PNG files. To add a language, copy `E2games.pot` to
 `<language>.po` and fill in the texts.
 
+A new version in `src/E2games/__init__.py` makes a release when it reaches `main`: tests, tag, `.ipk` and the notes
+with this version's part of `CHANGELOG.md` and the commits since the last release. The recipe for image builders (`bitbake/`) takes the version of the package from that tag. The buildbot
+workflow keeps the translation files in step with the texts.
+
 ---
 
 <div align="center">
@@ -53,52 +65,39 @@ Pillow and fontTools); only the landscapes of Lemmings are PNG files. To add a l
   <tr>
     <td><b>🏗️ Build</b></td>
     <td>
-      <a href="https://github.com/oe-alliance-plugins/E2games/actions/workflows/buildbot.yml"><img alt="Build" src="https://github.com/oe-alliance-plugins/E2games/actions/workflows/buildbot.yml/badge.svg"></a>
-      <a href="https://github.com/oe-alliance-plugins/E2games/actions/workflows/compile.yml"><img alt="Compile" src="https://github.com/oe-alliance-plugins/E2games/actions/workflows/compile.yml/badge.svg"></a>
+      <a href="https://github.com/onni-k/e2games/actions/workflows/buildbot.yml"><img alt="Build" src="https://github.com/onni-k/e2games/actions/workflows/buildbot.yml/badge.svg"></a>
+      <a href="https://github.com/onni-k/e2games/actions/workflows/compile.yml"><img alt="Compile" src="https://github.com/onni-k/e2games/actions/workflows/compile.yml/badge.svg"></a>
       <br>
-      <a href="https://github.com/oe-alliance-plugins/E2games/actions/workflows/pylint.yml"><img alt="Lint" src="https://github.com/oe-alliance-plugins/E2games/actions/workflows/pylint.yml/badge.svg"></a>
-      <a href="https://github.com/oe-alliance-plugins/E2games/actions/workflows/ruff.yml"><img alt="Ruff" src="https://github.com/oe-alliance-plugins/E2games/actions/workflows/ruff.yml/badge.svg"></a>
-      <a href="https://github.com/oe-alliance-plugins/E2games/actions/workflows/autotag.yml"><img alt="Autotag" src="https://github.com/oe-alliance-plugins/E2games/actions/workflows/autotag.yml/badge.svg"></a>
-    </td>
-  </tr>
-  <tr>
-    <td><b>🔍 Code quality</b></td>
-    <td>
-      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_E2games"><img alt="Quality Gate" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_E2games&metric=alert_status"></a>
-      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_E2games"><img alt="Reliability" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_E2games&metric=reliability_rating"></a>
-      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_E2games"><img alt="Security" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_E2games&metric=security_rating"></a>
-      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_E2games"><img alt="Maintainability" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_E2games&metric=sqale_rating"></a>
-      <br>
-      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_E2games"><img alt="Bugs" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_E2games&metric=bugs"></a>
-      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_E2games"><img alt="Vulnerabilities" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_E2games&metric=vulnerabilities"></a>
-      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_E2games"><img alt="Code smells" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_E2games&metric=code_smells"></a>
-      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_E2games"><img alt="Duplicated lines" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_E2games&metric=duplicated_lines_density"></a>
-      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_E2games"><img alt="Lines of code" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_E2games&metric=ncloc"></a>
+      <a href="https://github.com/onni-k/e2games/actions/workflows/pylint.yml"><img alt="Lint" src="https://github.com/onni-k/e2games/actions/workflows/pylint.yml/badge.svg"></a>
+      <a href="https://github.com/onni-k/e2games/actions/workflows/ruff.yml"><img alt="Ruff" src="https://github.com/onni-k/e2games/actions/workflows/ruff.yml/badge.svg"></a>
+      <a href="https://github.com/onni-k/e2games/actions/workflows/release.yml"><img alt="Release" src="https://github.com/onni-k/e2games/actions/workflows/release.yml/badge.svg"></a>
     </td>
   </tr>
   <tr>
     <td><b>📦 Releases</b></td>
     <td>
-      <a href="https://github.com/oe-alliance-plugins/E2games/tags"><img alt="Latest version" src="https://img.shields.io/github/v/tag/oe-alliance-plugins/E2games?label=Latest%20version&color=darkviolet"></a>
-      <a href="https://github.com/oe-alliance-plugins/E2games/releases/latest"><img alt="Release date" src="https://img.shields.io/github/release-date/oe-alliance-plugins/E2games?label=From&color=darkviolet"></a>
+      <a href="https://github.com/onni-k/e2games/tags"><img alt="Latest version" src="https://img.shields.io/github/v/tag/onni-k/e2games?label=Latest%20version&color=darkviolet"></a>
+      <a href="https://github.com/onni-k/e2games/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/onni-k/e2games/total?label=Downloads&color=blue"></a>
+      <a href="https://github.com/onni-k/e2games/releases/latest"><img alt="Downloads of the latest version" src="https://img.shields.io/github/downloads/onni-k/e2games/latest/total?label=Latest%20version&color=blue"></a>
+      <a href="https://github.com/onni-k/e2games/releases/latest"><img alt="Release date" src="https://img.shields.io/github/release-date/onni-k/e2games?label=From&color=darkviolet"></a>
     </td>
   </tr>
   <tr>
     <td><b>📈 Activity</b></td>
     <td>
-      <a href="https://github.com/oe-alliance-plugins/E2games/commits"><img alt="Last commit" src="https://img.shields.io/github/last-commit/oe-alliance-plugins/E2games"></a>
-      <a href="https://github.com/oe-alliance-plugins/E2games/commits"><img alt="Commits per year" src="https://img.shields.io/github/commit-activity/y/oe-alliance-plugins/E2games.svg?label=commits%2Fyear"></a>
-      <a href="https://github.com/oe-alliance-plugins/E2games/commits"><img alt="Commits per month" src="https://img.shields.io/github/commit-activity/m/oe-alliance-plugins/E2games.svg?label=commits%2Fmonth"></a>
-      <a href="https://github.com/oe-alliance-plugins/E2games/graphs/contributors"><img alt="Contributors" src="https://img.shields.io/github/contributors/oe-alliance-plugins/E2games?style=flat"></a>
+      <a href="https://github.com/onni-k/e2games/commits"><img alt="Last commit" src="https://img.shields.io/github/last-commit/onni-k/e2games"></a>
+      <a href="https://github.com/onni-k/e2games/commits"><img alt="Commits per year" src="https://img.shields.io/github/commit-activity/y/onni-k/e2games.svg?label=commits%2Fyear"></a>
+      <a href="https://github.com/onni-k/e2games/commits"><img alt="Commits per month" src="https://img.shields.io/github/commit-activity/m/onni-k/e2games.svg?label=commits%2Fmonth"></a>
+      <a href="https://github.com/onni-k/e2games/graphs/contributors"><img alt="Contributors" src="https://img.shields.io/github/contributors/onni-k/e2games?style=flat"></a>
     </td>
   </tr>
   <tr>
     <td><b>🤝 Community</b></td>
     <td>
-      <a href="https://github.com/oe-alliance-plugins/E2games/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/oe-alliance-plugins/E2games?style=flat"></a>
-      <a href="https://github.com/oe-alliance-plugins/E2games/forks"><img alt="Forks" src="https://img.shields.io/github/forks/oe-alliance-plugins/E2games?style=flat"></a>
-      <a href="https://github.com/oe-alliance-plugins/E2games/issues"><img alt="Issues" src="https://img.shields.io/github/issues/oe-alliance-plugins/E2games?color=blue&style=flat"></a>
-      <a href="https://github.com/oe-alliance-plugins/E2games/pulls"><img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat"></a>
+      <a href="https://github.com/onni-k/e2games/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/onni-k/e2games?style=flat"></a>
+      <a href="https://github.com/onni-k/e2games/forks"><img alt="Forks" src="https://img.shields.io/github/forks/onni-k/e2games?style=flat"></a>
+      <a href="https://github.com/onni-k/e2games/issues"><img alt="Issues" src="https://img.shields.io/github/issues/onni-k/e2games?color=blue&style=flat"></a>
+      <a href="https://github.com/onni-k/e2games/pulls"><img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat"></a>
     </td>
   </tr>
   <tr>
@@ -110,7 +109,6 @@ Pillow and fontTools); only the landscapes of Lemmings are PNG files. To add a l
     </td>
   </tr>
 </table>
-<a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_E2games"><img alt="SonarQube Cloud" src="https://sonarcloud.io/images/project_badges/sonarcloud-light.svg"></a>
 </div>
 
 ---
@@ -165,12 +163,6 @@ Enjoy and help us improve it today. :)
 ### 🚨 Disclaimer
 
 The chips in the card games are play money: they cannot be bought, sold or paid out.
-
----
-
-### 🤝 Contributing Details
-
-For detailed contributing guidelines including testing procedures and AI policy, please see [CONTRIBUTING.md](https://github.com/oe-alliance-plugins/.github/blob/main/docs/CONTRIBUTING.md).
 
 ---
 

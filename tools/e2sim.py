@@ -100,6 +100,7 @@ class gFont:
 
 class gPixmap:
 	"""A picture in memory."""
+
 	def __init__(self, image):
 		self.image = image
 

@@ -39,6 +39,10 @@ More stable:
 For developers:
 
 - Repository in the layout of the OE-Alliance plugins (`src/E2games`, `src/setup.py`)
+- A new version in `src/E2games/__init__.py` makes the release with tag, `.ipk`, checksum and notes
+  (`tools/build_ipk.py`, `tools/release_notes.py`); compile, ruff and pylint run for every push and pull request, the
+  buildbot updates the translation files
+- The recipe follows the OE-Alliance standard and takes its version from the release tag
 - `tools/check_all.py` runs all tests and draws every screen without a receiver;
   `tools/test_session.py` opens, closes and breaks games the way Enigma2 handles its screens
 - Common code of the screens in `drawing.py` and `storage.py`

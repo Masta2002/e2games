@@ -5,6 +5,10 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+# it commits the translation files
+permissions:
+  contents: write
+
 jobs:
   build:
     uses: oe-alliance-plugins/.github/.github/workflows/buildbot.yml@main
