@@ -1,0 +1,118 @@
+# Quizfragen für E2games, GPL-3.0-or-later
+# Bereich|Stufe|Frage|richtige Antwort|falsch|falsch|falsch
+geo|1|Welche Stadt ist die Hauptstadt von Frankreich?|Paris|Lyon|Marseille|Nizza
+geo|1|Auf welchem Kontinent liegt Ägypten zum größten Teil?|Afrika|Asien|Europa|Südamerika
+geo|1|Welcher Ozean liegt zwischen Europa und Nordamerika?|Atlantik|Pazifik|Indischer Ozean|Arktischer Ozean
+geo|1|Welches Land hat die Form eines Stiefels?|Italien|Griechenland|Portugal|Norwegen
+geo|1|Wie heißt der höchste Berg der Erde?|Mount Everest|K2|Mont Blanc|Kilimandscharo
+geo|1|In welchem Land steht die Cheops-Pyramide?|Ägypten|Mexiko|Sudan|Irak
+geo|1|Welcher Fluss fließt durch London?|Themse|Seine|Rhein|Donau
+geo|2|Welche Stadt ist die Hauptstadt von Australien?|Canberra|Sydney|Melbourne|Perth
+geo|2|Welche Stadt ist die Hauptstadt von Kanada?|Ottawa|Toronto|Montreal|Vancouver
+geo|2|Welches ist flächenmäßig das größte Land der Erde?|Russland|Kanada|China|USA
+geo|2|In welches Meer mündet die Donau?|Schwarzes Meer|Mittelmeer|Adria|Nordsee
+geo|2|Welches Land hat keine Grenze zu Deutschland?|Italien|Dänemark|Luxemburg|Polen
+geo|2|Wie heißt die größte Insel der Erde?|Grönland|Madagaskar|Borneo|Island
+geo|2|Welche Meerenge trennt Spanien und Marokko?|Straße von Gibraltar|Bosporus|Ärmelkanal|Beringstraße
+geo|2|In welchem Land liegt Machu Picchu?|Peru|Chile|Bolivien|Mexiko
+geo|3|Welche Stadt ist die Hauptstadt von Kasachstan?|Astana|Almaty|Taschkent|Bischkek
+geo|3|Wie heißt der tiefste See der Erde?|Baikalsee|Kaspisches Meer|Tanganjikasee|Bodensee
+geo|3|Welches Land grenzt an die meisten anderen Länder Südamerikas?|Brasilien|Argentinien|Peru|Kolumbien
+geo|3|Welche Stadt liegt auf zwei Kontinenten?|Istanbul|Athen|Kairo|Moskau
+geo|3|Wie heißt die Hauptstadt von Neuseeland?|Wellington|Auckland|Christchurch|Hamilton
+nat|1|Wie viele Beine hat eine Spinne?|Acht|Sechs|Zehn|Vier
+nat|1|Welcher Planet ist der Sonne am nächsten?|Merkur|Venus|Mars|Erde
+nat|1|Welches Tier ist das größte der Erde?|Blauwal|Afrikanischer Elefant|Walhai|Giraffe
+nat|1|Bei wie viel Grad Celsius gefriert Wasser auf Meereshöhe?|0|10|-10|100
+nat|1|Welches Gas brauchen wir zum Atmen?|Sauerstoff|Stickstoff|Helium|Wasserstoff
+nat|1|Wie nennt man ein junges Pferd?|Fohlen|Kalb|Lamm|Welpe
+nat|1|Welches Organ pumpt das Blut durch den Körper?|Herz|Lunge|Leber|Niere
+nat|2|Welches chemische Zeichen hat Gold?|Au|Ag|Go|Fe
+nat|2|Wie viele Planeten hat unser Sonnensystem?|Acht|Sieben|Neun|Zehn
+nat|2|Welches ist das schnellste Landtier?|Gepard|Löwe|Pferd|Strauß
+nat|2|Wie viele Knochen hat ein erwachsener Mensch ungefähr?|206|106|306|406
+nat|2|Woraus besteht ein Diamant?|Kohlenstoff|Silizium|Quarz|Eisen
+nat|2|Welcher Planet hat den größten Durchmesser?|Jupiter|Saturn|Neptun|Uranus
+nat|2|Welcher Vogel legt seine Eier in fremde Nester?|Kuckuck|Amsel|Specht|Schwalbe
+nat|2|Was misst man mit einem Barometer?|Luftdruck|Luftfeuchte|Temperatur|Windstärke
+nat|3|Welches Gas macht den größten Teil der Luft aus?|Stickstoff|Sauerstoff|Kohlendioxid|Argon
+nat|3|Wie viele Herzen hat ein Krake?|Drei|Eins|Zwei|Fünf
+nat|3|Welches Metall ist bei Zimmertemperatur flüssig?|Quecksilber|Blei|Zinn|Zink
+nat|3|Welches Vitamin bildet die Haut im Sonnenlicht?|Vitamin D|Vitamin C|Vitamin A|Vitamin K
+nat|3|Welches Element hat die Ordnungszahl 1?|Wasserstoff|Helium|Sauerstoff|Lithium
+his|1|In welchem Jahr fiel die Berliner Mauer?|1989|1961|1979|1999
+his|1|Wer betrat als erster Mensch den Mond?|Neil Armstrong|Buzz Aldrin|Juri Gagarin|Michael Collins
+his|1|Welches Schiff sank 1912 nach dem Stoß mit einem Eisberg?|Titanic|Lusitania|Bismarck|Santa Maria
+his|1|Welches Volk baute das Kolosseum?|Römer|Griechen|Ägypter|Wikinger
+his|2|In welchem Jahr erreichte Kolumbus Amerika?|1492|1392|1592|1692
+his|2|Wer war der erste Bundeskanzler der Bundesrepublik Deutschland?|Konrad Adenauer|Ludwig Erhard|Willy Brandt|Helmut Schmidt
+his|2|In welchem Jahr begann die Französische Revolution?|1789|1689|1815|1848
+his|2|Wer war der erste Präsident der USA?|George Washington|Abraham Lincoln|Thomas Jefferson|John Adams
+his|2|In welchem Jahr endete der Zweite Weltkrieg?|1945|1918|1939|1949
+his|2|Welche Stadt wurde im Jahr 79 vom Vesuv verschüttet?|Pompeji|Rom|Karthago|Troja
+his|3|Wer schlug der Überlieferung nach 1517 die 95 Thesen an?|Martin Luther|Johannes Calvin|Jan Hus|Thomas Müntzer
+his|3|In welchem Jahr wurde Karl der Große zum Kaiser gekrönt?|800|600|1000|1200
+his|3|Mit welchem Vertrag endete der Dreißigjährige Krieg?|Westfälischer Friede|Versailler Vertrag|Wiener Kongress|Augsburger Religionsfriede
+his|3|Wer war der erste Mensch im Weltall?|Juri Gagarin|Alan Shepard|John Glenn|Neil Armstrong
+his|3|Welche Königin regierte Großbritannien von 1837 bis 1901?|Victoria|Elisabeth I.|Anne|Maria II.
+kul|1|Wer malte die Mona Lisa?|Leonardo da Vinci|Vincent van Gogh|Pablo Picasso|Rembrandt
+kul|1|Wie viele Saiten hat eine übliche Gitarre?|Sechs|Vier|Fünf|Acht
+kul|1|Wer sammelte Märchen wie "Hänsel und Gretel"?|Brüder Grimm|Goethe und Schiller|Wilhelm Busch|Astrid Lindgren
+kul|1|Welcher Detektiv wohnt in der Baker Street 221b?|Sherlock Holmes|Hercule Poirot|Miss Marple|Philip Marlowe
+kul|1|Wie viele Tasten hat ein übliches Klavier?|88|66|100|72
+kul|2|Wer schrieb "Faust"?|Johann Wolfgang von Goethe|Friedrich Schiller|Thomas Mann|Heinrich Heine
+kul|2|Wer komponierte "Die Zauberflöte"?|Wolfgang Amadeus Mozart|Ludwig van Beethoven|Richard Wagner|Johann Sebastian Bach
+kul|2|Wer schrieb "Romeo und Julia"?|William Shakespeare|Charles Dickens|Oscar Wilde|Molière
+kul|2|Welcher Maler schnitt sich ein Ohr ab?|Vincent van Gogh|Claude Monet|Paul Gauguin|Salvador Dalí
+kul|2|In welcher Stadt steht der Louvre?|Paris|Madrid|Rom|Wien
+kul|2|Wie viele Sinfonien vollendete Beethoven?|Neun|Fünf|Sieben|Zwölf
+kul|3|Wer schrieb "Die Verwandlung"?|Franz Kafka|Hermann Hesse|Robert Musil|Stefan Zweig
+kul|3|Wer malte "Der Schrei"?|Edvard Munch|Gustav Klimt|Egon Schiele|Paul Klee
+kul|3|Aus welchem Land stammt die Kurzgedichtform Haiku?|Japan|China|Indien|Korea
+kul|3|Wer schrieb "Hundert Jahre Einsamkeit"?|Gabriel García Márquez|Pablo Neruda|Isabel Allende|Mario Vargas Llosa
+kul|3|Wie heißt Beethovens einzige Oper?|Fidelio|Tosca|Carmen|Lohengrin
+spo|1|Wie viele Spieler einer Fußballmannschaft stehen zu Beginn auf dem Platz?|11|9|10|12
+spo|1|Wie viele Ringe hat das olympische Zeichen?|Fünf|Vier|Sechs|Sieben
+spo|1|Bei welchem Sport gibt es einen Slam Dunk?|Basketball|Volleyball|Tennis|Handball
+spo|1|Welche Farbe hat das Trikot des Führenden der Tour de France?|Gelb|Grün|Rot|Weiß
+spo|2|Wie lang ist ein Marathonlauf?|42,195 km|40 km|45,5 km|38,195 km
+spo|2|Welches Land gewann die Fußball-WM der Männer 2014?|Deutschland|Argentinien|Brasilien|Spanien
+spo|2|In welcher Stadt findet das Tennisturnier von Wimbledon statt?|London|Paris|New York|Melbourne
+spo|2|Wie viele Felder hat ein Schachbrett?|64|49|81|100
+spo|2|Wie viele Spieler einer Volleyballmannschaft stehen in der Halle auf dem Feld?|Sechs|Fünf|Sieben|Acht
+spo|3|Wo fanden 1896 die ersten Olympischen Spiele der Neuzeit statt?|Athen|Paris|London|Rom
+spo|3|Wie viele Disziplinen hat der Zehnkampf am ersten Tag?|Fünf|Vier|Sechs|Drei
+spo|3|Wie viele Punkte bringt die schwarze Kugel beim Snooker?|Sieben|Fünf|Sechs|Acht
+spo|3|In welchem Land wurde Judo entwickelt?|Japan|China|Korea|Thailand
+spo|3|Wie schwer ist die Kugel der Männer beim Kugelstoßen?|7,26 kg|5 kg|6 kg|8,5 kg
+tec|1|Wofür steht die Abkürzung TV?|Television|Television Video|Tele Video|Tonvideo
+tec|1|Wie viele Bits hat ein Byte?|8|4|10|16
+tec|1|Welche Einheit misst die elektrische Spannung?|Volt|Watt|Ampere|Ohm
+tec|1|Welches Gerät zeigt immer nach Norden?|Kompass|Tachometer|Thermometer|Sextant
+tec|2|Wie viele Bildpunkte in der Breite hat Full HD?|1920|1280|1080|2560
+tec|2|Wer gilt als Erfinder des Buchdrucks mit beweglichen Lettern in Europa?|Johannes Gutenberg|Galileo Galilei|Isaac Newton|Albrecht Dürer
+tec|2|Wie heißt das Maskottchen von Linux?|Tux|Beastie|Clippy|Duke
+tec|2|Wofür steht "USB"?|Universal Serial Bus|United System Board|Universal System Base|Unified Serial Board
+tec|2|Wer meldete 1886 den Motorwagen zum Patent an?|Carl Benz|Henry Ford|Rudolf Diesel|Ferdinand Porsche
+tec|2|Welches Zahlensystem nutzen Computer?|Dualsystem|Dezimalsystem|Römische Zahlen|Zwölfersystem
+tec|3|Wofür steht "DVB"?|Digital Video Broadcasting|Direct Video Band|Digital Visual Base|Dual Video Broadcast
+tec|3|Wer entwickelte 1941 den Rechner Z3?|Konrad Zuse|Alan Turing|John von Neumann|Charles Babbage
+tec|3|Auf welcher Position steht die Satellitengruppe Astra für Deutschland?|19,2° Ost|13° Ost|28,2° Ost|5° West
+tec|3|Welche Programmiersprache ist nach einer Komikergruppe benannt?|Python|Java|Ruby|Perl
+tec|3|In welchem Jahr wurde das erste iPhone vorgestellt?|2007|2001|2004|2010
+all|1|Wie viele Minuten hat ein Tag?|1440|1240|1400|2400
+all|1|Welche Farbe entsteht aus Blau und Gelb?|Grün|Orange|Lila|Braun
+all|1|Wie viele Tage hat ein Schaltjahr?|366|365|364|367
+all|1|Wie viele Ecken hat ein Sechseck?|Sechs|Fünf|Sieben|Acht
+all|1|Aus welcher Frucht macht man Rosinen?|Weintraube|Pflaume|Kirsche|Feige
+all|2|Welche römische Zahl steht für 50?|L|C|D|X
+all|2|Was ist die Hauptzutat von Hummus?|Kichererbsen|Linsen|Bohnen|Erbsen
+all|2|Welche Zahl ist die kleinste Primzahl?|2|1|3|0
+all|2|Welches Gewürz ist das teuerste?|Safran|Vanille|Zimt|Pfeffer
+all|2|Wie viele Karten hat ein Skatblatt?|32|36|52|24
+all|2|Welche Sprache hat die meisten Muttersprachler?|Mandarin|Englisch|Spanisch|Hindi
+all|3|Wie heißt die Angst vor engen Räumen?|Klaustrophobie|Akrophobie|Arachnophobie|Agoraphobie
+all|3|Wie viele Kanten hat jede Fläche eines 20-seitigen Würfels?|Drei|Vier|Fünf|Sechs
+all|3|Welche Währung hat die Schweiz?|Franken|Euro|Krone|Gulden
+all|3|Was ist die Wurzel aus 169?|13|12|14|17
+all|3|Welcher griechische Buchstabe steht am Ende des Alphabets?|Omega|Alpha|Sigma|Zeta

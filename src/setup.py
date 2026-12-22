@@ -11,6 +11,6 @@ setup(name='enigma2-plugin-extensions-e2games',
        description="A collection of games for the remote control",
        package_dir={pkg: 'E2games'},
        packages=[pkg],
-       package_data={pkg: ['*.png', 'images/wqhd/*.png', 'images/wqhd/*/*.png', 'locale/*/LC_MESSAGES/*.mo']},
+       package_data={pkg: ['*.png', '*.txt', 'images/wqhd/*.png', 'images/wqhd/*/*.png', 'locale/*/LC_MESSAGES/*.mo']},
        cmdclass=setup_translate.cmdclass,  # for translation
       )

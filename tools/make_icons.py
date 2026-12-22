@@ -2,19 +2,24 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Generates the start menu icons and selection frame (needs Pillow).
 # All pictures are drawn here from simple shapes - original artwork.
-# Usage: python3 tools/make_icons.py
+# The newer games use their own pictures (tools/make_suite.py first).
+# Usage: python3 tools/make_icons.py [GAME ...]
 import math
 import os
+import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "src", "E2games", "images")
 SS = 4                      # supersampling
 ICON = 150                  # icon size at 1280x720
 TILE = (250, 220)           # selection frame size at 1280x720
-BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+FONTS = "/usr/share/fonts/truetype/dejavu/"
+if not os.path.exists(FONTS):
+	import matplotlib             # brings the same fonts on any computer
+	FONTS = os.path.join(matplotlib.get_data_path(), "fonts", "ttf", "")
+BOLD, SANS = FONTS + "DejaVuSans-Bold.ttf", FONTS + "DejaVuSans.ttf"
 K = ICON * SS
 
 
@@ -428,6 +433,7 @@ def dots_icon():
 	for i in range(5):
 		d.line([(P(15 + i * c), P(15)), (P(15 + i * c), P(135))], fill=(60, 70, 100), width=P(1))
 		d.line([(P(15), P(15 + i * c)), (P(135), P(15 + i * c))], fill=(60, 70, 100), width=P(1))
+
 	def cell(x, y):
 		return P(15 + x * c + c / 2.0), P(15 + y * c + c / 2.0)
 	for colour, path in (((229, 57, 53), [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2)]), ((30, 136, 229), [(0, 1), (0, 2), (0, 3), (1, 3), (2, 3), (3, 3)]),
@@ -606,6 +612,48 @@ def hexsort_icon():
 	return img
 
 
+def scene(top, bottom, *pictures):
+	"""An icon made of the pictures of the game: (file, middle x, middle y, height, angle)."""
+	img, d = base(top, bottom)
+	mask = img.getchannel("A")
+	layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+	for name, x, y, h, angle in pictures:
+		pic = Image.open(os.path.join(OUT, "wqhd", name + ".png")).convert("RGBA")
+		pic = pic.resize((P(h * pic.size[0] / pic.size[1]), P(h)), Image.LANCZOS).rotate(angle, Image.BICUBIC, expand=True)
+		layer.alpha_composite(pic, (max(0, P(x) - pic.size[0] // 2), max(0, P(y) - pic.size[1] // 2)))
+	layer.putalpha(ImageChops.multiply(layer.getchannel("A"), mask))
+	img.alpha_composite(layer)
+	return img
+
+
+NAVY, DEEP = (44, 66, 124), (18, 28, 60)
+FELT, FELT_DARK = (26, 124, 78), (10, 66, 42)
+SCENES = {
+	"memory": (NAVY, DEEP, ("memory/back", 46, 52, 56, 8), ("menu/chess", 104, 52, 56, -8), ("menu/chess", 50, 106, 56, -6), ("memory/back", 106, 106, 56, 6)),
+	"blackjack": (FELT, FELT_DARK, ("cards/c01s", 58, 74, 92, 14), ("cards/c11h", 94, 80, 92, -10)),
+	"jpoker": (FELT, FELT_DARK, ("jpoker/c13h", 44, 84, 80, 20), ("jpoker/c13s", 106, 84, 80, -20), ("jpoker/joker", 75, 74, 96, 0)),
+	"dice": (NAVY, DEEP, ("dice/die5", 54, 56, 58, 14), ("dice/die6", 102, 72, 58, -12), ("dice/die3", 62, 110, 50, -6)),
+	"same": (NAVY, DEEP) + tuple(("same/%s" % n, 39 + 24 * (i % 4), 39 + 24 * (i // 4), 24, 0) for i, n in enumerate(
+		("s0", "s1", "s1", "s3", "s2", "m0", "m0", "s1", "s3", "m0", "m0", "s2", "s1", "s2", "s3", "s0"))),
+	"checkers": ((150, 98, 56), (84, 52, 28), ("checkers/board", 75, 75, 300, 0), ("checkers/white", 54, 96, 48, 0), ("checkers/blackking", 96, 54, 48, 0)),
+	"mill": ((206, 164, 108), (160, 116, 70), ("mill/board", 75, 75, 140, 0), ("mill/white", 27, 27, 28, 0), ("mill/white", 75, 27, 28, 0), ("mill/white", 123, 27, 28, 0),
+		("mill/black", 75, 100, 28, 0), ("mill/black", 107, 75, 28, 0)),
+	"halma": (NAVY, DEEP, ("halma/board", 75, 75, 106, 0), ("halma/red", 58, 84, 26, 0), ("halma/red", 75, 66, 26, 0), ("halma/blue", 94, 84, 26, 0)),
+	"ludo": ((246, 232, 196), (214, 192, 146), ("ludo/red", 46, 50, 54, 0), ("ludo/blue", 104, 50, 54, 0), ("ludo/yellow", 46, 106, 54, 0), ("ludo/green", 104, 106, 54, 0), ("ludo/die6", 75, 77, 36, 10)),
+	"sokoban": (NAVY, DEEP, ("sokoban/wall", 39, 39, 36, 0), ("sokoban/wall", 75, 39, 36, 0), ("sokoban/wall", 111, 39, 36, 0), ("sokoban/right", 39, 75, 36, 0), ("sokoban/box", 75, 75, 36, 0),
+		("sokoban/goal", 111, 75, 36, 0), ("sokoban/wall", 39, 111, 36, 0), ("sokoban/done", 75, 111, 36, 0), ("sokoban/wall", 111, 111, 36, 0)),
+	"tanks": ((40, 52, 104), (232, 146, 92), ("tanks/bang", 108, 46, 46, 0), ("tanks/barrel45", 62, 88, 74, 0), ("tanks/red", 60, 104, 40, 0)),
+}
+
+
+def quiz_icon():
+	img, d = base((120, 70, 190), (54, 26, 104))
+	d.ellipse([P(26), P(26), P(124), P(124)], fill=(255, 210, 60))
+	d.ellipse([P(34), P(34), P(116), P(116)], fill=(70, 36, 128))
+	d.text((P(75), P(76)), "?", font=ImageFont.truetype(BOLD, P(66)), fill=(255, 255, 255), anchor="mm")
+	return img
+
+
 def other():
 	"""Installed game from another plugin: a simple game pad."""
 	img, d = base((70, 80, 110), (30, 35, 55))
@@ -629,8 +677,23 @@ def frame():
 	return img
 
 
+def star():
+	"""The mark of a favourite, at the corner of its tile."""
+	n = 64 * SS
+	img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+	points = []
+	for k in range(10):
+		r = n * (0.47 if k % 2 == 0 else 0.2)
+		a = math.radians(-90 + k * 36)
+		points.append((n / 2 + r * math.cos(a), n * 0.52 + r * math.sin(a)))
+	d = ImageDraw.Draw(img)
+	d.polygon(points, fill=(255, 210, 60, 255))
+	d.line(points + points[:2], fill=(120, 80, 0, 255), width=2 * SS, joint="curve")
+	return img
+
+
 ICONS = {"pinball": pinball, "solitaire": solitaire, "bubble": bubble, "sudoku": sudoku, "blocks": blocks,
-	"2048": g2048, "mine": diamond, "runner": runner, "snake": snake, "four": four, "maze": maze_icon, "invaders": invaders_icon, "chess": chess_icon, "backgammon": backgammon_icon, "bowling": bowling_icon, "billiards": billiards_icon, "lastcard": lastcard_icon, "seabattle": seabattle_icon, "balloon": balloon_icon, "minigolf": minigolf_icon, "mahjong": mahjong_icon, "dots": dots_icon, "slide": slide_icon, "hockey": hockey_icon, "arrows": arrows_icon, "domino": domino_icon, "sweeper": sweeper_icon, "codebreak": codebreak_icon, "knight": knight_icon, "wanderers": wanderers_icon, "rings": rings_icon, "hexsort": hexsort_icon, "other": other}
+	"2048": g2048, "mine": diamond, "runner": runner, "snake": snake, "four": four, "maze": maze_icon, "invaders": invaders_icon, "chess": chess_icon, "backgammon": backgammon_icon, "bowling": bowling_icon, "billiards": billiards_icon, "lastcard": lastcard_icon, "seabattle": seabattle_icon, "balloon": balloon_icon, "minigolf": minigolf_icon, "mahjong": mahjong_icon, "dots": dots_icon, "slide": slide_icon, "hockey": hockey_icon, "arrows": arrows_icon, "domino": domino_icon, "sweeper": sweeper_icon, "codebreak": codebreak_icon, "knight": knight_icon, "wanderers": wanderers_icon, "rings": rings_icon, "hexsort": hexsort_icon, "other": other, "quiz": quiz_icon}
 
 
 def save(img, size, path):
@@ -638,7 +701,9 @@ def save(img, size, path):
 
 
 def main():
-	pics = dict((name, fn()) for name, fn in ICONS.items())
+	wanted = sys.argv[1:]              # only these, else all
+	pics = {name: fn() for name, fn in ICONS.items() if not wanted or name in wanted}
+	pics.update((name, scene(*parts)) for name, parts in SCENES.items() if not wanted or name in wanted)
 	sel = frame()
 	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
@@ -648,6 +713,7 @@ def main():
 		for key, img in pics.items():
 			save(img, (n, n), os.path.join(outdir, "%s.png" % key))
 		save(sel, (int(round(TILE[0] * s)), int(round(TILE[1] * s))), os.path.join(outdir, "select.png"))
+		save(star(), (64, 64), os.path.join(outdir, "star.png"))
 	print("menu icons written")
 
 
