@@ -15,8 +15,9 @@ New start menu:
 
 - Groups, favourites and the games played last
 - A game is loaded when it is started
-- Other installed game plugins are shown too
-- E2games can be shown in the receiver's main menu
+- Other installed game plugins are no longer listed: the games are all part of E2games now
+- Settings & info (MENU or BLUE): E2games in the main menu and the extensions menu, the group shown at the start,
+  delete saved games and high scores, installed version
 
 Improved:
 

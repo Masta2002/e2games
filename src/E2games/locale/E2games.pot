@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: E2games\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 16:07+0100\n"
+"POT-Creation-Date: 2026-12-22 20:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,6 +27,10 @@ msgstr ""
 
 #, python-format
 msgid "%d colours, %d places"
+msgstr ""
+
+#, python-format
+msgid "%d files"
 msgstr ""
 
 #, python-format
@@ -341,7 +345,13 @@ msgstr ""
 msgid "All together"
 msgstr ""
 
+msgid "Also resets the level, speed and opponent chosen in the games. The favourites and this page stay as they are."
+msgstr ""
+
 msgid "An arrow can leave when nothing lies in front of its head, all the way to the edge. A blocked arrow costs a heart. Clear the board!"
+msgstr ""
+
+msgid "An entry in the main menu of the receiver."
 msgstr ""
 
 msgid "An unfinished game is saved and continues next time."
@@ -460,6 +470,9 @@ msgstr ""
 msgid "Back to the previous step"
 msgstr ""
 
+msgid "Back to the start menu"
+msgstr ""
+
 msgid "Backgammon"
 msgstr ""
 
@@ -473,6 +486,10 @@ msgid "Balloon Flight"
 msgstr ""
 
 msgid "Balls"
+msgstr ""
+
+#, python-format
+msgid "Based on: %s"
 msgstr ""
 
 msgid "Basher"
@@ -672,6 +689,9 @@ msgstr ""
 msgid "Change table (between games)"
 msgstr ""
 
+msgid "Change the setting"
+msgstr ""
+
 msgid "Check!"
 msgstr ""
 
@@ -846,6 +866,12 @@ msgstr ""
 
 #, python-format
 msgid "Deck: %d cards"
+msgstr ""
+
+msgid "Delete all saved games and high scores?"
+msgstr ""
+
+msgid "Delete saved games and high scores"
 msgstr ""
 
 msgid "Difficulty"
@@ -1127,6 +1153,9 @@ msgstr ""
 msgid "Grid size"
 msgstr ""
 
+msgid "Group shown at the start"
+msgstr ""
+
 msgid "Gutter ball"
 msgstr ""
 
@@ -1204,14 +1233,15 @@ msgstr ""
 msgid "Hole in one!"
 msgstr ""
 
-msgid "In main menu: no"
+#, python-format
+msgid "In with %d strokes"
 msgstr ""
 
-msgid "In main menu: yes"
+msgid "Info"
 msgstr ""
 
 #, python-format
-msgid "In with %d strokes"
+msgid "Installed version: %s"
 msgstr ""
 
 msgid "Invalid move"
@@ -1367,6 +1397,9 @@ msgstr ""
 
 #, python-format
 msgid "Level: %s"
+msgstr ""
+
+msgid "Licence: GNU General Public License, version 3 or later"
 msgstr ""
 
 msgid "Light all three green targets for a bonus and a higher multiplier."
@@ -1555,6 +1588,9 @@ msgid "Next ring inwards"
 msgstr ""
 
 msgid "Next ring outwards"
+msgstr ""
+
+msgid "Next setting"
 msgstr ""
 
 msgid "Next step / throw"
@@ -2007,6 +2043,9 @@ msgstr ""
 msgid "Previous place"
 msgstr ""
 
+msgid "Previous setting"
+msgstr ""
+
 msgid "Previous tile"
 msgstr ""
 
@@ -2214,6 +2253,9 @@ msgstr ""
 msgid "Send the arrow out / go on"
 msgstr ""
 
+msgid "Settings & info"
+msgstr ""
+
 #, python-format
 msgid "Shell: %s"
 msgstr ""
@@ -2235,7 +2277,10 @@ msgstr ""
 msgid "Shoot (hold to keep shooting)"
 msgstr ""
 
-msgid "Show E2games in the main menu too (on / off)"
+msgid "Show E2games in the extensions menu"
+msgstr ""
+
+msgid "Show E2games in the main menu"
 msgstr ""
 
 msgid "Sixes"
@@ -2483,10 +2528,16 @@ msgstr ""
 msgid "The graveyard"
 msgstr ""
 
+msgid "The group that is open when the start menu appears."
+msgstr ""
+
 msgid "The haunted forest"
 msgstr ""
 
 msgid "The long way home"
+msgstr ""
+
+msgid "The menu on the BLUE key while watching TV. E2games always stays in the list of plugins."
 msgstr ""
 
 msgid "The next stack"
@@ -2502,6 +2553,12 @@ msgid "The time is over"
 msgstr ""
 
 msgid "The water round a sunk ship"
+msgstr ""
+
+msgid "There are no saved games or high scores."
+msgstr ""
+
+msgid "This cannot be undone."
 msgstr ""
 
 msgid "Three of a kind"
@@ -2631,6 +2688,9 @@ msgid "UP / DOWN: aim finely"
 msgstr ""
 
 msgid "UP / DOWN: choose"
+msgstr ""
+
+msgid "UP / DOWN: choose    LEFT / RIGHT / OK: change    EXIT: back"
 msgstr ""
 
 msgid "UP / DOWN: choose a ring"
@@ -2977,6 +3037,9 @@ msgstr ""
 msgid "next level"
 msgstr ""
 
+msgid "no"
+msgstr ""
+
 msgid "no colour twice"
 msgstr ""
 
@@ -3070,6 +3133,9 @@ msgstr ""
 msgid "the empty square at the bottom right."
 msgstr ""
 
+msgid "the one used last"
+msgstr ""
+
 msgid "undo"
 msgstr ""
 
@@ -3080,6 +3146,9 @@ msgid "wins"
 msgstr ""
 
 msgid "yellow"
+msgstr ""
+
+msgid "yes"
 msgstr ""
 
 #, python-format

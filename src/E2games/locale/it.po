@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: E2games\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 16:07+0100\n"
+"POT-Creation-Date: 2026-12-22 20:09+0100\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,6 +22,10 @@ msgstr ""
 #, python-format
 msgid "%d colours, %d places"
 msgstr "%d colori, %d posti"
+
+#, python-format
+msgid "%d files"
+msgstr ""
 
 #, python-format
 msgid "%d games"
@@ -335,8 +339,14 @@ msgstr "Tutte le tessere sono state rimosse!"
 msgid "All together"
 msgstr "Tutti insieme"
 
+msgid "Also resets the level, speed and opponent chosen in the games. The favourites and this page stay as they are."
+msgstr ""
+
 msgid "An arrow can leave when nothing lies in front of its head, all the way to the edge. A blocked arrow costs a heart. Clear the board!"
 msgstr "Una freccia può uscire se davanti alla punta non c'è nulla fino al bordo. Una freccia bloccata costa un cuore. Svuota il tabellone!"
+
+msgid "An entry in the main menu of the receiver."
+msgstr ""
 
 msgid "An unfinished game is saved and continues next time."
 msgstr "Una partita non finita viene salvata e continua la volta successiva."
@@ -454,6 +464,9 @@ msgstr "Torna al menù"
 msgid "Back to the previous step"
 msgstr "Torna al passaggio precedente"
 
+msgid "Back to the start menu"
+msgstr ""
+
 msgid "Backgammon"
 msgstr "Backgammon"
 
@@ -468,6 +481,10 @@ msgstr "Mongolfiera"
 
 msgid "Balls"
 msgstr "Palle"
+
+#, python-format
+msgid "Based on: %s"
+msgstr ""
 
 msgid "Basher"
 msgstr "Sfondatore"
@@ -666,6 +683,9 @@ msgstr "Cambia la velocità di mira"
 msgid "Change table (between games)"
 msgstr "Cambia tabella (tra una partita e l'altra)"
 
+msgid "Change the setting"
+msgstr ""
+
 msgid "Check!"
 msgstr "Controllo!"
 
@@ -841,6 +861,12 @@ msgstr ""
 #, python-format
 msgid "Deck: %d cards"
 msgstr "Mazzo: %d carte"
+
+msgid "Delete all saved games and high scores?"
+msgstr ""
+
+msgid "Delete saved games and high scores"
+msgstr ""
 
 msgid "Difficulty"
 msgstr "Difficoltà"
@@ -1121,6 +1147,9 @@ msgstr ""
 msgid "Grid size"
 msgstr "Dimensione della griglia"
 
+msgid "Group shown at the start"
+msgstr ""
+
 msgid "Gutter ball"
 msgstr "Palla di grondaia"
 
@@ -1198,15 +1227,16 @@ msgstr "Foro %d / %d"
 msgid "Hole in one!"
 msgstr "Buco in uno!"
 
-msgid "In main menu: no"
-msgstr ""
-
-msgid "In main menu: yes"
-msgstr ""
-
 #, python-format
 msgid "In with %d strokes"
 msgstr "Dentro con %d colpi"
+
+msgid "Info"
+msgstr ""
+
+#, python-format
+msgid "Installed version: %s"
+msgstr ""
 
 msgid "Invalid move"
 msgstr "Mossa non valida"
@@ -1362,6 +1392,9 @@ msgstr "Livello completato!"
 #, python-format
 msgid "Level: %s"
 msgstr "Livello: %s"
+
+msgid "Licence: GNU General Public License, version 3 or later"
+msgstr ""
 
 msgid "Light all three green targets for a bonus and a higher multiplier."
 msgstr "Accendi tutti e tre i bersagli verdi per ottenere un bonus e un moltiplicatore più alto."
@@ -1550,6 +1583,9 @@ msgstr "Anello successivo verso l'interno"
 
 msgid "Next ring outwards"
 msgstr "Anello successivo verso l'esterno"
+
+msgid "Next setting"
+msgstr ""
 
 msgid "Next step / throw"
 msgstr "Passaggio/lancio successivo"
@@ -2001,6 +2037,9 @@ msgstr ""
 msgid "Previous place"
 msgstr "Posto precedente"
 
+msgid "Previous setting"
+msgstr ""
+
 msgid "Previous tile"
 msgstr "Tessera precedente"
 
@@ -2208,6 +2247,9 @@ msgstr ""
 msgid "Send the arrow out / go on"
 msgstr "Fai uscire la freccia / continua"
 
+msgid "Settings & info"
+msgstr ""
+
 #, python-format
 msgid "Shell: %s"
 msgstr ""
@@ -2229,8 +2271,11 @@ msgstr "Sparare"
 msgid "Shoot (hold to keep shooting)"
 msgstr "Spara (tieni premuto per continuare a sparare)"
 
-msgid "Show E2games in the main menu too (on / off)"
-msgstr "Mostra E2games anche nel menu principale (sì / no)"
+msgid "Show E2games in the extensions menu"
+msgstr ""
+
+msgid "Show E2games in the main menu"
+msgstr ""
 
 msgid "Sixes"
 msgstr ""
@@ -2477,11 +2522,17 @@ msgstr "Il gioco viene salvato quando esci e continua la prossima volta."
 msgid "The graveyard"
 msgstr "Il cimitero"
 
+msgid "The group that is open when the start menu appears."
+msgstr ""
+
 msgid "The haunted forest"
 msgstr "La foresta stregata"
 
 msgid "The long way home"
 msgstr "La lunga strada di casa"
+
+msgid "The menu on the BLUE key while watching TV. E2games always stays in the list of plugins."
+msgstr ""
 
 msgid "The next stack"
 msgstr "Pila successiva"
@@ -2497,6 +2548,12 @@ msgstr ""
 
 msgid "The water round a sunk ship"
 msgstr "L'acqua attorno ad una nave affondata"
+
+msgid "There are no saved games or high scores."
+msgstr ""
+
+msgid "This cannot be undone."
+msgstr ""
 
 msgid "Three of a kind"
 msgstr ""
@@ -2625,6 +2682,9 @@ msgid "UP / DOWN: aim finely"
 msgstr "SU/GIÙ: mirare con precisione"
 
 msgid "UP / DOWN: choose"
+msgstr ""
+
+msgid "UP / DOWN: choose    LEFT / RIGHT / OK: change    EXIT: back"
 msgstr ""
 
 msgid "UP / DOWN: choose a ring"
@@ -2971,6 +3031,9 @@ msgstr ""
 msgid "next level"
 msgstr ""
 
+msgid "no"
+msgstr ""
+
 msgid "no colour twice"
 msgstr "nessun colore ripetuto"
 
@@ -3064,6 +3127,9 @@ msgstr ""
 msgid "the empty square at the bottom right."
 msgstr "il quadrato vuoto in basso a destra."
 
+msgid "the one used last"
+msgstr ""
+
 msgid "undo"
 msgstr ""
 
@@ -3075,6 +3141,9 @@ msgstr "vince"
 
 msgid "yellow"
 msgstr "giallo"
+
+msgid "yes"
+msgstr ""
 
 #, python-format
 msgid "you %d, computer %d"

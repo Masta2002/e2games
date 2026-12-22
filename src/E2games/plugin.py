@@ -19,15 +19,10 @@ from . import registry
 from . import theme
 from .screenscale import screenScale
 from .imageload import PLUGIN_DIR, fittingSize, loadScaled, release
+from .settings import LAST, MENU_FILE, E2gamesSettings, setting
 from .storage import loadSettings, saveSettings
 
-MENU_FILE = "/etc/enigma2/e2games_menu.json"
 RECENT_MAX = 12
-
-# folders of other game plugins that the menu offers when they are installed
-OTHER_GAMES = ("Backgammon", "Battleship", "Bowling", "Chess", "ConnectFour", "Dame", "Halma", "Lemmings",
-	"Ludo", "Mastermind", "Minesweeper", "Muehle", "Pacman", "RetroGaming", "Schiffe", "Snake", "Sokoban", "Solitaire",
-	"SpaceInvaders", "Sudoku", "TankWars", "Tetris", "Uno", "Yahtzee", "eSame", "vierg")
 
 COLS, ROWS = 6, 3
 TILE_W, TILE_H, GAP = 186, 166, 8
@@ -39,7 +34,7 @@ NAME_H, NAME_SIZE = 40, 20
 
 def inMainMenu():
 	"""Is E2games shown in the receiver's main menu too?"""
-	return bool(loadSettings(MENU_FILE).get("mainmenu", False))
+	return setting(loadSettings(MENU_FILE), "mainmenu")
 
 
 def openGame(session, game):
@@ -53,20 +48,6 @@ def openGame(session, game):
 	return guard.startGame(session, opener, game)
 
 
-def otherGames():
-	"""{id: (title, plugin)} of game plugins installed separately."""
-	found = {}
-	try:
-		from Components.PluginComponent import plugins
-		for p in plugins.getPlugins(PluginDescriptor.WHERE_PLUGINMENU):
-			folder = os.path.basename((p.path or "").rstrip("/"))
-			if folder in OTHER_GAMES and "+" + folder not in found:
-				found["+" + folder] = (p.name if p.name and p.name != "movex" else folder, p)
-	except Exception as err:
-		print("[E2games] other games: %s" % err)
-	return found
-
-
 class E2gamesMenu(Screen, HelpableScreen):
 	def __init__(self, session):
 		self.menuScale, res = screenScale()
@@ -76,9 +57,7 @@ class E2gamesMenu(Screen, HelpableScreen):
 			# a file that was changed by hand may hold anything
 			games = self.data.get(key)
 			self.data[key] = [g for g in games if isinstance(g, str)] if isinstance(games, list) else []
-		self.others = otherGames()
 		self.names = {g: registry.gameName(g) for g in registry.GAMES}
-		self.names.update((g, title) for g, (title, plugin) in self.others.items())
 		bg = theme.BG
 		parts = ['<screen name="E2gamesMenu" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="%s">' % (v(1280), v(720), bg)]
 
@@ -86,7 +65,8 @@ class E2gamesMenu(Screen, HelpableScreen):
 			parts.append('<widget name="%s" position="%d,%d" size="%d,%d" font="Regular;%d" halign="%s" valign="center" foregroundColor="%s" backgroundColor="%s" %szPosition="%d" />' % (
 				name, v(x), v(y), v(w), v(h), v(size), align, color, back or bg, "" if back else 'transparent="1" ', z))
 
-		label("title", GRID_X, 14, 500, 50, 36, theme.TEXT)
+		label("title", GRID_X, 14, 170, 50, 36, theme.TEXT)
+		label("version", GRID_X + 174, 19, 300, 45, 22, theme.SOFT)
 		label("clock", 1280 - GRID_X - 300, 14, 300, 50, 30, theme.TEXT, "right")
 		self.tabW = (1280 - 2 * GRID_X) // len(registry.CATEGORIES)
 		label("tabMark", GRID_X, 70, self.tabW, 38, 20, theme.TEXT, back=theme.LINE, z=1)
@@ -110,6 +90,7 @@ class E2gamesMenu(Screen, HelpableScreen):
 		HelpableScreen.__init__(self)
 		self.setTitle("E2games")
 		self["title"] = Label("E2games")
+		self["version"] = Label("v" + __version__)
 		self["select"] = Pixmap()
 		for name in ["clock", "tabMark", "tabLine", "empty", "hint", "page"] + ["key%d" % i for i in range(4)]:
 			self[name] = Label("")
@@ -137,9 +118,13 @@ class E2gamesMenu(Screen, HelpableScreen):
 			"red": (lambda: self.changeCategory(-1), _("Previous group")),
 			"green": (lambda: self.changeCategory(1), _("Next group")),
 			"yellow": (self.keyFavourite, _("Add to or remove from the favourites")),
-			"blue": (self.keyMainMenu, _("Show E2games in the main menu too (on / off)")),
+			"blue": (self.keySettings, _("Settings & info")),
 		}, -1)
-		self.category = self.data.get("category", registry.ALL)
+		self["menuActions"] = HelpableActionMap(self, "MenuActions", {
+			"menu": (self.keySettings, _("Settings & info")),
+		}, -1)
+		start = setting(self.data, "start")
+		self.category = self.data.get("category", registry.ALL) if start == LAST else start
 		if self.category not in registry.CATEGORIES:
 			self.category = registry.ALL
 		self.games = []
@@ -234,10 +219,10 @@ class E2gamesMenu(Screen, HelpableScreen):
 			self["empty"].setText(_("No favourites yet - YELLOW adds the selected game."))
 		else:
 			self["empty"].setText(_("No games played yet."))
-		self["hint"].setText(_("OK: play    EXIT: close    CH- / CH+: group") + "    v" + __version__)
+		self["hint"].setText(_("OK: play    EXIT: close    CH- / CH+: group"))
 		self["key0"].setText(_("Previous group"))
 		self["key1"].setText(_("Next group"))
-		self["key3"].setText(_("In main menu: yes") if self.data.get("mainmenu") else _("In main menu: no"))
+		self["key3"].setText(_("Settings & info"))
 		self.refresh()
 
 	def refresh(self):
@@ -249,7 +234,7 @@ class E2gamesMenu(Screen, HelpableScreen):
 			for i in range(per):
 				n = page * per + i
 				game = self.games[n] if n < len(self.games) else None
-				picture = self.picture(game if game in registry.GAMES else "other", ICON, ICON) if game else None
+				picture = self.picture(game, ICON, ICON) if game else None
 				if picture is not None:
 					self["icon%d" % i].instance.setPixmap(picture)
 					self["icon%d" % i].show()
@@ -329,12 +314,13 @@ class E2gamesMenu(Screen, HelpableScreen):
 		self.shownPage = None
 		self.refresh()
 
-	def keyMainMenu(self):
-		# the main menu asks mainMenuEntry() each time it opens, so this
-		# works at once, without restarting the GUI
-		self.data["mainmenu"] = not self.data.get("mainmenu", False)
-		self.remember()
-		self.fill(self.current())
+	def keySettings(self):
+		self.session.open(E2gamesSettings, self.data, self.settingChanged)
+
+	def settingChanged(self, key):
+		# (the main menu asks mainMenuEntry() each time it opens)
+		if key == "extensions":
+			showInExtensions(setting(self.data, key))
 
 	def keyOk(self):
 		game = self.current()
@@ -345,14 +331,34 @@ class E2gamesMenu(Screen, HelpableScreen):
 		self.remember()
 		if self.category == registry.RECENT:
 			self.fill(game)
-		if game in self.others:
-			guard.startGame(self.session, lambda session: self.others[game][1](session=session), game)
-		else:
-			openGame(self.session, game)
+		openGame(self.session, game)
 
 
 def main(session, **kwargs):
 	session.open(E2gamesMenu)
+
+
+def mainFromExtensions(session, **kwargs):
+	# a function of its own: Enigma2 tells plugin entries apart by their function
+	main(session)
+
+
+extensionsEntry = PluginDescriptor(name="E2games", description=_("Games for your receiver"),
+	where=PluginDescriptor.WHERE_EXTENSIONSMENU, icon="plugin.png", fnc=mainFromExtensions)
+
+
+def showInExtensions(on):
+	"""Add or remove the entry in the extensions menu, without restarting the GUI."""
+	try:
+		from Components.PluginComponent import plugins
+		there = extensionsEntry in plugins.getPlugins(PluginDescriptor.WHERE_EXTENSIONSMENU)
+		if on and not there:
+			extensionsEntry.updateIcon(PLUGIN_DIR)
+			plugins.addPlugin(extensionsEntry)
+		elif there and not on:
+			plugins.removePlugin(extensionsEntry)
+	except Exception as err:
+		print("[E2games] extensions menu: %s" % err)      # it is right after the next start
 
 
 def mainMenuEntry(menuid, **kwargs):
@@ -363,8 +369,10 @@ def mainMenuEntry(menuid, **kwargs):
 
 
 def Plugins(**kwargs):
-	where = [PluginDescriptor.WHERE_PLUGINMENU, PluginDescriptor.WHERE_EXTENSIONSMENU]
-	return [PluginDescriptor(name="E2games", description=_("Games for your receiver"),
-			where=where, icon="plugin.png", fnc=main),
+	entries = [PluginDescriptor(name="E2games", description=_("Games for your receiver"),
+			where=PluginDescriptor.WHERE_PLUGINMENU, icon="plugin.png", fnc=main),
 		PluginDescriptor(name="E2games", description=_("Games for your receiver"),
 			where=PluginDescriptor.WHERE_MENU, fnc=mainMenuEntry)]
+	if setting(loadSettings(MENU_FILE), "extensions"):
+		entries.append(extensionsEntry)
+	return entries

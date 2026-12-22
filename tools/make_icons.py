@@ -654,21 +654,6 @@ def quiz_icon():
 	return img
 
 
-def other():
-	"""Installed game from another plugin: a simple game pad."""
-	img, d = base((70, 80, 110), (30, 35, 55))
-	pad = (225, 230, 240)
-	d.rounded_rectangle([P(18), P(50), P(132), P(104)], radius=P(26), fill=pad)
-	d.ellipse([P(14), P(70), P(60), P(124)], fill=pad)
-	d.ellipse([P(90), P(70), P(136), P(124)], fill=pad)
-	ink = (50, 55, 75)
-	d.rectangle([P(36), P(70), P(46), P(98)], fill=ink)
-	d.rectangle([P(27), P(79), P(55), P(89)], fill=ink)
-	for cx, cy, c in ((104, 72, (230, 70, 80)), (118, 84, (70, 190, 90)), (104, 96, (80, 150, 255)), (90, 84, (240, 200, 50))):
-		d.ellipse([P(cx - 6), P(cy - 6), P(cx + 6), P(cy + 6)], fill=c)
-	return img
-
-
 def frame():
 	w, h = TILE[0] * SS, TILE[1] * SS
 	img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -693,7 +678,7 @@ def star():
 
 
 ICONS = {"pinball": pinball, "solitaire": solitaire, "bubble": bubble, "sudoku": sudoku, "blocks": blocks,
-	"2048": g2048, "mine": diamond, "runner": runner, "snake": snake, "four": four, "maze": maze_icon, "invaders": invaders_icon, "chess": chess_icon, "backgammon": backgammon_icon, "bowling": bowling_icon, "billiards": billiards_icon, "lastcard": lastcard_icon, "seabattle": seabattle_icon, "balloon": balloon_icon, "minigolf": minigolf_icon, "mahjong": mahjong_icon, "dots": dots_icon, "slide": slide_icon, "hockey": hockey_icon, "arrows": arrows_icon, "domino": domino_icon, "sweeper": sweeper_icon, "codebreak": codebreak_icon, "knight": knight_icon, "wanderers": wanderers_icon, "rings": rings_icon, "hexsort": hexsort_icon, "other": other, "quiz": quiz_icon}
+	"2048": g2048, "mine": diamond, "runner": runner, "snake": snake, "four": four, "maze": maze_icon, "invaders": invaders_icon, "chess": chess_icon, "backgammon": backgammon_icon, "bowling": bowling_icon, "billiards": billiards_icon, "lastcard": lastcard_icon, "seabattle": seabattle_icon, "balloon": balloon_icon, "minigolf": minigolf_icon, "mahjong": mahjong_icon, "dots": dots_icon, "slide": slide_icon, "hockey": hockey_icon, "arrows": arrows_icon, "domino": domino_icon, "sweeper": sweeper_icon, "codebreak": codebreak_icon, "knight": knight_icon, "wanderers": wanderers_icon, "rings": rings_icon, "hexsort": hexsort_icon, "quiz": quiz_icon}
 
 
 def save(img, size, path):

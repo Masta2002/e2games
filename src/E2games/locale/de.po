@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: E2games\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 16:07+0100\n"
+"POT-Creation-Date: 2026-12-22 20:09+0100\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,6 +22,10 @@ msgstr "%d Farben"
 #, python-format
 msgid "%d colours, %d places"
 msgstr "%d Farben, %d Plätze"
+
+#, python-format
+msgid "%d files"
+msgstr "%d Dateien"
 
 #, python-format
 msgid "%d games"
@@ -335,8 +339,14 @@ msgstr "Alle Steine abgeräumt!"
 msgid "All together"
 msgstr "Alle zusammen"
 
+msgid "Also resets the level, speed and opponent chosen in the games. The favourites and this page stay as they are."
+msgstr "Setzt auch Stufe, Tempo und Gegner in den Spielen zurück. Die Favoriten und diese Seite bleiben, wie sie sind."
+
 msgid "An arrow can leave when nothing lies in front of its head, all the way to the edge. A blocked arrow costs a heart. Clear the board!"
 msgstr "Ein Pfeil kann hinaus, wenn vor seiner Spitze bis zum Rand nichts liegt. Ein blockierter Pfeil kostet ein Herz. Leere das Brett!"
+
+msgid "An entry in the main menu of the receiver."
+msgstr "Ein Eintrag im Hauptmenü des Receivers."
 
 msgid "An unfinished game is saved and continues next time."
 msgstr "Ein nicht beendetes Spiel wird gespeichert und beim nächsten Mal fortgesetzt."
@@ -454,6 +464,9 @@ msgstr "Zurück zum Menü"
 msgid "Back to the previous step"
 msgstr "Zurück zum vorherigen Schritt"
 
+msgid "Back to the start menu"
+msgstr "Zurück zum Startmenü"
+
 msgid "Backgammon"
 msgstr "Backgammon"
 
@@ -468,6 +481,10 @@ msgstr "Ballonflug"
 
 msgid "Balls"
 msgstr "Bälle"
+
+#, python-format
+msgid "Based on: %s"
+msgstr "Grundlage: %s"
 
 msgid "Basher"
 msgstr "Brecher"
@@ -666,6 +683,9 @@ msgstr "Zieltempo ändern"
 msgid "Change table (between games)"
 msgstr "Tisch wechseln (zwischen den Spielen)"
 
+msgid "Change the setting"
+msgstr "Einstellung ändern"
+
 msgid "Check!"
 msgstr "Schach!"
 
@@ -841,6 +861,12 @@ msgstr "Geber"
 #, python-format
 msgid "Deck: %d cards"
 msgstr "Stapel: %d Karten"
+
+msgid "Delete all saved games and high scores?"
+msgstr "Alle Spielstände und Rekorde löschen?"
+
+msgid "Delete saved games and high scores"
+msgstr "Spielstände und Rekorde löschen"
 
 msgid "Difficulty"
 msgstr "Schwierigkeit"
@@ -1121,6 +1147,9 @@ msgstr "Grün"
 msgid "Grid size"
 msgstr "Rastergröße"
 
+msgid "Group shown at the start"
+msgstr "Gruppe beim Start"
+
 msgid "Gutter ball"
 msgstr "In die Rinne"
 
@@ -1198,15 +1227,16 @@ msgstr "Loch %d / %d"
 msgid "Hole in one!"
 msgstr "Hole-in-one!"
 
-msgid "In main menu: no"
-msgstr "Im Hauptmenü: nein"
-
-msgid "In main menu: yes"
-msgstr "Im Hauptmenü: ja"
-
 #, python-format
 msgid "In with %d strokes"
 msgstr "Eingelocht mit %d Schlägen"
+
+msgid "Info"
+msgstr "Info"
+
+#, python-format
+msgid "Installed version: %s"
+msgstr "Installierte Version: %s"
 
 msgid "Invalid move"
 msgstr "Ungültiger Zug"
@@ -1362,6 +1392,9 @@ msgstr "Level abgeschlossen!"
 #, python-format
 msgid "Level: %s"
 msgstr "Stufe: %s"
+
+msgid "Licence: GNU General Public License, version 3 or later"
+msgstr "Lizenz: GNU General Public License, Version 3 oder neuer"
 
 msgid "Light all three green targets for a bonus and a higher multiplier."
 msgstr "Triff alle drei grünen Ziele für einen Bonus und einen höheren Multiplikator."
@@ -1550,6 +1583,9 @@ msgstr "Nächster Ring nach innen"
 
 msgid "Next ring outwards"
 msgstr "Nächster Ring nach außen"
+
+msgid "Next setting"
+msgstr "Nächste Einstellung"
 
 msgid "Next step / throw"
 msgstr "Nächster Schritt/Wurf"
@@ -2001,6 +2037,9 @@ msgstr "Vorige Gruppe"
 msgid "Previous place"
 msgstr "Vorheriger Platz"
 
+msgid "Previous setting"
+msgstr "Vorige Einstellung"
+
 msgid "Previous tile"
 msgstr "Vorheriger Stein"
 
@@ -2208,6 +2247,9 @@ msgstr "Wählen / weiter"
 msgid "Send the arrow out / go on"
 msgstr "Pfeil hinausschicken / weiter"
 
+msgid "Settings & info"
+msgstr "Einstellungen & Info"
+
 #, python-format
 msgid "Shell: %s"
 msgstr "Granate: %s"
@@ -2229,8 +2271,11 @@ msgstr "Schießen"
 msgid "Shoot (hold to keep shooting)"
 msgstr "Schießen (halten: weiter schießen)"
 
-msgid "Show E2games in the main menu too (on / off)"
-msgstr "E2games auch im Hauptmenü zeigen (ein / aus)"
+msgid "Show E2games in the extensions menu"
+msgstr "E2games im Erweiterungsmenü zeigen"
+
+msgid "Show E2games in the main menu"
+msgstr "E2games im Hauptmenü zeigen"
 
 msgid "Sixes"
 msgstr "Sechser"
@@ -2477,11 +2522,17 @@ msgstr "Das Spiel wird beim Verlassen gespeichert und beim nächsten Mal fortges
 msgid "The graveyard"
 msgstr "Der Friedhof"
 
+msgid "The group that is open when the start menu appears."
+msgstr "Diese Gruppe ist offen, wenn das Startmenü erscheint."
+
 msgid "The haunted forest"
 msgstr "Der Spukwald"
 
 msgid "The long way home"
 msgstr "Der lange Weg nach Hause"
+
+msgid "The menu on the BLUE key while watching TV. E2games always stays in the list of plugins."
+msgstr "Das Menü auf der BLAUEN Taste beim Fernsehen. In der Liste der Erweiterungen bleibt E2games immer."
 
 msgid "The next stack"
 msgstr "Nächster Stapel"
@@ -2497,6 +2548,12 @@ msgstr "Die Zeit ist um"
 
 msgid "The water round a sunk ship"
 msgstr "Das Wasser um ein versenktes Schiff"
+
+msgid "There are no saved games or high scores."
+msgstr "Es gibt keine Spielstände oder Rekorde."
+
+msgid "This cannot be undone."
+msgstr "Das lässt sich nicht rückgängig machen."
 
 msgid "Three of a kind"
 msgstr "Drilling"
@@ -2626,6 +2683,9 @@ msgstr "AUF / AB: fein zielen"
 
 msgid "UP / DOWN: choose"
 msgstr "AUF / AB: wählen"
+
+msgid "UP / DOWN: choose    LEFT / RIGHT / OK: change    EXIT: back"
+msgstr "AUF / AB: wählen    LINKS / RECHTS / OK: ändern    EXIT: zurück"
 
 msgid "UP / DOWN: choose a ring"
 msgstr "AUF / AB: Ring wählen"
@@ -2971,6 +3031,9 @@ msgstr "neues Spiel"
 msgid "next level"
 msgstr "nächstes Level"
 
+msgid "no"
+msgstr "nein"
+
 msgid "no colour twice"
 msgstr "keine Farbe doppelt"
 
@@ -3064,6 +3127,9 @@ msgstr "halben Gewinn nehmen"
 msgid "the empty square at the bottom right."
 msgstr "das leere Feld unten rechts."
 
+msgid "the one used last"
+msgstr "zuletzt benutzte"
+
 msgid "undo"
 msgstr "rückgängig"
 
@@ -3075,6 +3141,9 @@ msgstr "Siege"
 
 msgid "yellow"
 msgstr "Gelb"
+
+msgid "yes"
+msgstr "ja"
 
 #, python-format
 msgid "you %d, computer %d"

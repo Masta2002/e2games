@@ -512,6 +512,12 @@ def install(size="hd", savedir=None, lang=None):
 
 		def __init__(self, **kwargs):
 			self.__dict__.update(kwargs)
+
+		def __eq__(self, other):
+			return self.fnc == other.fnc         # as Enigma2 does
+
+		def updateIcon(self, path):
+			self.path = path
 	module("Plugins.Plugin", PluginDescriptor=PluginDescriptor)
 	plain_time, plain_monotonic = time.time, time.monotonic
 	thinking = {}
@@ -549,6 +555,8 @@ def redirect(folder):
 
 	def there(path):
 		return os.path.join(folder, os.path.basename(path)) if isinstance(path, str) and re.match(r"^/etc/enigma2[/\\]", path) else path
+	plain_list = os.listdir
+	os.listdir = lambda path=".": plain_list(folder if path == "/etc/enigma2" else path)
 	builtins.open = lambda path, *a, **k: plain_open(there(path), *a, **k)
 	os.path.exists = lambda path: plain_exists(there(path))
 	os.rename = os.replace = lambda a, b: plain_replace(there(a), there(b))

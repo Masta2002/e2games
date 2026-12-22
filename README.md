@@ -21,7 +21,8 @@
 | **Sport** | Air Hockey, Billiards, Bowling, Minigolf |
 
 **Key features**
-- **Start menu:** groups, favourites and the games played last; other installed game plugins are shown too
+- **Start menu:** groups, favourites and the games played last
+- **Settings & info:** MENU or BLUE in the start menu
 - **Pure Python 3:** no extra libraries and no internet access; an error in a game leads back to the menu
 - **HD, FHD and WQHD:** the pictures are SVG drawings, one packed file per game; Enigma2 draws them in the size of the screen
 - **Saved games:** leave with EXIT and go on later (`/etc/enigma2/e2games_<game>.save`)

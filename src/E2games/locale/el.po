@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: E2games\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 16:07+0100\n"
+"POT-Creation-Date: 2026-12-22 20:09+0100\n"
 "Language: el\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,6 +22,10 @@ msgstr ""
 #, python-format
 msgid "%d colours, %d places"
 msgstr "%d χρώματα, %d θέσεις"
+
+#, python-format
+msgid "%d files"
+msgstr ""
 
 #, python-format
 msgid "%d games"
@@ -335,8 +339,14 @@ msgstr "Όλα τα πλακίδια αφαιρέθηκαν!"
 msgid "All together"
 msgstr "Όλοι μαζί"
 
+msgid "Also resets the level, speed and opponent chosen in the games. The favourites and this page stay as they are."
+msgstr ""
+
 msgid "An arrow can leave when nothing lies in front of its head, all the way to the edge. A blocked arrow costs a heart. Clear the board!"
 msgstr "Ένα βέλος βγαίνει όταν μπροστά από τη μύτη του δεν υπάρχει τίποτα ως την άκρη. Ένα μπλοκαρισμένο βέλος κοστίζει μια καρδιά. Άδειασε τον πίνακα!"
+
+msgid "An entry in the main menu of the receiver."
+msgstr ""
 
 msgid "An unfinished game is saved and continues next time."
 msgstr "Ένα παιχνίδι που δεν έχει ολοκληρωθεί αποθηκεύεται και συνεχίζεται την επόμενη φορά."
@@ -454,6 +464,9 @@ msgstr "Επιστροφή στο μενού"
 msgid "Back to the previous step"
 msgstr "Επιστροφή στο προηγούμενο βήμα"
 
+msgid "Back to the start menu"
+msgstr ""
+
 msgid "Backgammon"
 msgstr "Τάβλι"
 
@@ -468,6 +481,10 @@ msgstr "Αερόστατο"
 
 msgid "Balls"
 msgstr "Μπάλες"
+
+#, python-format
+msgid "Based on: %s"
+msgstr ""
 
 msgid "Basher"
 msgstr "Σκαφτιάς τοίχων"
@@ -666,6 +683,9 @@ msgstr "Αλλαγή ταχύτητας σκόπευσης"
 msgid "Change table (between games)"
 msgstr "Αλλαγή τραπεζιού (μεταξύ παιχνιδιών)"
 
+msgid "Change the setting"
+msgstr ""
+
 msgid "Check!"
 msgstr "Σαχ!"
 
@@ -841,6 +861,12 @@ msgstr ""
 #, python-format
 msgid "Deck: %d cards"
 msgstr "Τράπουλα: %d φύλλα"
+
+msgid "Delete all saved games and high scores?"
+msgstr ""
+
+msgid "Delete saved games and high scores"
+msgstr ""
 
 msgid "Difficulty"
 msgstr "Δυσκολία"
@@ -1121,6 +1147,9 @@ msgstr ""
 msgid "Grid size"
 msgstr "Μέγεθος πλέγματος"
 
+msgid "Group shown at the start"
+msgstr ""
+
 msgid "Gutter ball"
 msgstr "Άστοχη ρίψη"
 
@@ -1198,15 +1227,16 @@ msgstr "Τρύπα %d/%d"
 msgid "Hole in one!"
 msgstr "Hole in one!"
 
-msgid "In main menu: no"
-msgstr ""
-
-msgid "In main menu: yes"
-msgstr ""
-
 #, python-format
 msgid "In with %d strokes"
 msgstr "Ολοκλήρωση με %d χτυπήματα"
+
+msgid "Info"
+msgstr ""
+
+#, python-format
+msgid "Installed version: %s"
+msgstr ""
 
 msgid "Invalid move"
 msgstr "Μη έγκυρη κίνηση"
@@ -1362,6 +1392,9 @@ msgstr "Το επίπεδο ολοκληρώθηκε!"
 #, python-format
 msgid "Level: %s"
 msgstr "Επίπεδο: %s"
+
+msgid "Licence: GNU General Public License, version 3 or later"
+msgstr ""
 
 msgid "Light all three green targets for a bonus and a higher multiplier."
 msgstr "Φωτίστε και τους τρεις πράσινους στόχους για μπόνους και υψηλότερο πολλαπλασιαστή."
@@ -1550,6 +1583,9 @@ msgstr "Επόμενο δαχτυλίδι προς τα μέσα"
 
 msgid "Next ring outwards"
 msgstr "Επόμενο δαχτυλίδι προς τα έξω"
+
+msgid "Next setting"
+msgstr ""
 
 msgid "Next step / throw"
 msgstr "Επόμενο βήμα/ρίψη"
@@ -2001,6 +2037,9 @@ msgstr ""
 msgid "Previous place"
 msgstr "Προηγούμενη θέση"
 
+msgid "Previous setting"
+msgstr ""
+
 msgid "Previous tile"
 msgstr "Προηγούμενο πλακίδιο"
 
@@ -2208,6 +2247,9 @@ msgstr ""
 msgid "Send the arrow out / go on"
 msgstr "Στείλε το βέλος έξω / συνέχεια"
 
+msgid "Settings & info"
+msgstr ""
+
 #, python-format
 msgid "Shell: %s"
 msgstr ""
@@ -2229,8 +2271,11 @@ msgstr "Βολή"
 msgid "Shoot (hold to keep shooting)"
 msgstr "Βολή (κρατήστε πατημένο για συνεχείς βολές)"
 
-msgid "Show E2games in the main menu too (on / off)"
-msgstr "Εμφάνιση του E2games και στο κύριο μενού (ναι / όχι)"
+msgid "Show E2games in the extensions menu"
+msgstr ""
+
+msgid "Show E2games in the main menu"
+msgstr ""
 
 msgid "Sixes"
 msgstr ""
@@ -2477,11 +2522,17 @@ msgstr "Το παιχνίδι αποθηκεύεται όταν αποχωρεί
 msgid "The graveyard"
 msgstr "Το νεκροταφείο"
 
+msgid "The group that is open when the start menu appears."
+msgstr ""
+
 msgid "The haunted forest"
 msgstr "Το στοιχειωμένο δάσος"
 
 msgid "The long way home"
 msgstr "Ο μακρύς δρόμος για το σπίτι"
+
+msgid "The menu on the BLUE key while watching TV. E2games always stays in the list of plugins."
+msgstr ""
 
 msgid "The next stack"
 msgstr "Επόμενη στοίβα"
@@ -2497,6 +2548,12 @@ msgstr ""
 
 msgid "The water round a sunk ship"
 msgstr "Η περιοχή γύρω από ένα βυθισμένο πλοίο"
+
+msgid "There are no saved games or high scores."
+msgstr ""
+
+msgid "This cannot be undone."
+msgstr ""
 
 msgid "Three of a kind"
 msgstr ""
@@ -2625,6 +2682,9 @@ msgid "UP / DOWN: aim finely"
 msgstr "ΠΑΝΩ/ΚΑΤΩ: Λεπτή ρύθμιση σκόπευσης"
 
 msgid "UP / DOWN: choose"
+msgstr ""
+
+msgid "UP / DOWN: choose    LEFT / RIGHT / OK: change    EXIT: back"
 msgstr ""
 
 msgid "UP / DOWN: choose a ring"
@@ -2971,6 +3031,9 @@ msgstr ""
 msgid "next level"
 msgstr ""
 
+msgid "no"
+msgstr ""
+
 msgid "no colour twice"
 msgstr "κανένα χρώμα δύο φορές"
 
@@ -3064,6 +3127,9 @@ msgstr ""
 msgid "the empty square at the bottom right."
 msgstr "το κενό τετράγωνο κάτω δεξιά."
 
+msgid "the one used last"
+msgstr ""
+
 msgid "undo"
 msgstr ""
 
@@ -3075,6 +3141,9 @@ msgstr "κερδίζει"
 
 msgid "yellow"
 msgstr "Κίτρινο"
+
+msgid "yes"
+msgstr ""
 
 #, python-format
 msgid "you %d, computer %d"
