@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Tests for plugin/balloon_engine.py: every level can be flown through, and an
+# Tests for src/E2games/balloon_engine.py: every level can be flown through, and an
 # automatic pilot gets through them all.
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import balloon_engine as be  # noqa: E402
 
 

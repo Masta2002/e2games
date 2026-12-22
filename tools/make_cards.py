@@ -7,7 +7,7 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 SS = 4
 CW, CH = 100, 140            # card size on a 1280x720 screen
@@ -71,7 +71,7 @@ def slot(k, symbol=None):
 
 
 def main():
-	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "cards")
 		os.makedirs(outdir, exist_ok=True)

@@ -11,7 +11,7 @@ import sys
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import invaders_engine as ie  # noqa: E402
 
@@ -174,7 +174,7 @@ def save(img, s, path):
 
 def main():
 	pics = pictures()
-	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "invaders")
 		os.makedirs(outdir, exist_ok=True)

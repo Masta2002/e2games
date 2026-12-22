@@ -10,12 +10,12 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import mahjong_engine as mj  # noqa: E402
 
 SS = 4
-TW, TH = 50, 64               # tile face (plugin/mahjong.py)
+TW, TH = 50, 64               # tile face (src/E2games/mahjong.py)
 DEPTH = 6
 FONTS = ("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
 	"/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc")
@@ -208,7 +208,7 @@ def save(pic, s, path):
 def main():
 	outdir = os.path.join(PLUGIN, "images", "wqhd", "mahjong")
 	os.makedirs(outdir, exist_ok=True)
-	s = 2.0                  # only wqhd: plugin/imageload.py makes the others
+	s = 2.0                  # only wqhd: src/E2games/imageload.py makes the others
 	for name in mj.FACES:
 		pic = tile(name)
 		save(pic, s, os.path.join(outdir, name + ".png"))

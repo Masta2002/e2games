@@ -9,7 +9,7 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "plugin", "images")
+OUT = os.path.join(HERE, "..", "src", "E2games", "images")
 SS = 4                      # supersampling
 ICON = 150                  # icon size at 1280x720
 TILE = (250, 220)           # selection frame size at 1280x720
@@ -640,7 +640,7 @@ def save(img, size, path):
 def main():
 	pics = dict((name, fn()) for name, fn in ICONS.items())
 	sel = frame()
-	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(OUT, name, "menu")
 		os.makedirs(outdir, exist_ok=True)

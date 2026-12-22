@@ -23,7 +23,7 @@ def main():
 	wanted = make_pot.texts()
 	bad = 0
 	langs = []
-	for path in sorted(glob.glob(os.path.join(HERE, "..", "plugin", "po", "*.po"))):
+	for path in sorted(glob.glob(os.path.join(HERE, "..", "src", "E2games", "locale", "*.po"))):
 		lang = os.path.basename(path)[:-3]
 		langs.append(lang)
 		entries = msgfmt.parse(path)

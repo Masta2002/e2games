@@ -35,3 +35,5 @@ def _(txt):
 
 localeInit()
 language.addCallback(localeInit)
+
+__version__ = "0.8.000"

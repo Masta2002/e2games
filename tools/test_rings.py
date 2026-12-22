@@ -2,7 +2,7 @@
 # Turning Rings: every level starts unsolved and can be solved (the scramble
 # turned back), links turn the linked rings, undo and restart.
 import os, sys, time
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import rings_engine as re_
 
 start = time.time()

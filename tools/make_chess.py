@@ -8,9 +8,9 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 SS = 4
-SQ = 76                       # square size on a 1280x720 screen (see plugin/chess.py)
+SQ = 76                       # square size on a 1280x720 screen (see src/E2games/chess.py)
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 LIGHT, DARK = (238, 216, 176), (176, 128, 86)
 GLYPHS = {"K": "♚", "Q": "♛", "R": "♜", "B": "♝", "N": "♞", "P": "♟"}
@@ -76,7 +76,7 @@ def main():
 		pics["b" + kind] = piece(kind, False)
 	for kind in ("cursor", "selected", "last", "check", "dot", "ring"):
 		pics[kind] = overlay(kind)
-	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "chess")
 		os.makedirs(outdir, exist_ok=True)

@@ -10,12 +10,12 @@ import sys
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import seabattle_engine as se  # noqa: E402
 
 SS = 4
-CELL = 38                     # see plugin/seabattle.py
+CELL = 38                     # see src/E2games/seabattle.py
 K = CELL * SS
 
 
@@ -133,7 +133,7 @@ def main():
 			base = part(kind, wreck)
 			for horizontal in (True, False):
 				pics["%s%s_%s" % ("wreck_" if wreck else "", "h" if horizontal else "v", kind)] = turn(base, horizontal)
-	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "seabattle")
 		os.makedirs(outdir, exist_ok=True)

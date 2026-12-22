@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Tests for plugin/slide_engine.py and plugin/hockey_engine.py
+# Tests for src/E2games/slide_engine.py and src/E2games/hockey_engine.py
 import math
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import hockey_engine as he  # noqa: E402
 import slide_engine as se  # noqa: E402
 

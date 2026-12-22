@@ -4,12 +4,12 @@ Games for Enigma2 receivers (developed for OpenViX). Games: **Pinball** (three t
 
 - Native Enigma2 plugin (no pygame/SDL needed): `plugin.py` (menu), one screen module per game (`pinball.py`, `solitaire.py`, `bubble.py`, `sudoku.py`, `blocks.py`, `g2048.py`, `mine.py`, `runner.py`, `snake.py`, `four.py`, `maze.py`, `invaders.py`, `chess.py`, `backgammon.py`, `bowling.py`, `billiards.py`, `lastcard.py`, `seabattle.py`, `balloon.py`, `minigolf.py`, `mahjong.py`, `dots.py`, `slide.py`, `hockey.py`, `arrows.py`, `domino.py`, `sweeper.py`, `codebreak.py`, `knight.py`, `wanderers.py`, `rings.py`, `hexsort.py`) and a pure-Python engine for each (`pinball_engine.py`, `solitaire_engine.py`, `bubble_engine.py`, `sudoku_engine.py`, `blocks_engine.py`, `g2048_engine.py`, `mine_engine.py`, `runner_engine.py`, `snake_engine.py`, `four_engine.py`, `maze_engine.py`, `invaders_engine.py`, `chess_engine.py`, `backgammon_engine.py`, `bowling_engine.py`, `billiards_engine.py`, `lastcard_engine.py`, `seabattle_engine.py`, `balloon_engine.py`, `minigolf_engine.py`, `mahjong_engine.py`, `dots_engine.py`, `slide_engine.py`, `hockey_engine.py`, `arrows_engine.py`, `domino_engine.py`, `sweeper_engine.py`, `codebreak_engine.py`, `knight_engine.py`, `wanderers_engine.py`, `rings_engine.py`, `hexsort_engine.py`).
 - Languages: English (source), Finnish, German, Italian, Greek, Swedish, Spanish and Portuguese
-  (`plugin/po/*.po`), chosen automatically from the system language. German and Italian by Lululla
+  (`src/E2games/locale/*.po`), chosen automatically from the system language. German and Italian by Lululla
   Team, Greek by giorbak.
 - Every game keeps a game in progress: leave with EXIT and it is there again next time
   (`/etc/enigma2/e2games_<game>.save`; fast games come back paused).
 - HD (1280x720), FHD (1920x1080) and WQHD (2560x1440) skins are supported; screens are centred on the desktop.
-  Only the WQHD pictures are installed (`images/wqhd`): on smaller skins `plugin/imageload.py` makes
+  Only the WQHD pictures are installed (`images/wqhd`): on smaller skins `src/E2games/imageload.py` makes
   each picture smaller with Enigma2's own picture loader when it is first needed. A picture that should
   look different at a smaller size can still be given its own file in `images/hd` or `images/fhd`;
   such a file is always used first.
@@ -291,34 +291,23 @@ EXIT = back to the menu.
     python3 tools/test_rings.py  # Turning Rings levels can be solved; links and undo
     python3 tools/test_hexsort.py  # Hex Stacks: tiles kept, slides and clears
     python3 tools/test_gamesave.py  # games in progress are saved and read back
-    python3 tools/make_pot.py  # collect the texts into plugin/po/E2games.pot
-    python3 tools/check_po.py  # every language has every text (build.sh runs it)
-    sh tools/build.sh              # compiles .mo and builds dist/*.ipk
+    python3 tools/make_pot.py  # collect the texts into src/E2games/locale/E2games.pot
+    python3 tools/check_po.py  # every language has every text
 
 ## Translations
 
-`plugin/po/E2games.pot` has every text of the plugin (`python3 tools/make_pot.py` collects them).
-To add a language, copy it to `plugin/po/<language code>.po` and fill in the `msgstr` lines;
-`python3 tools/check_po.py` tells what is still missing. `tools/build.sh` compiles every `.po`.
+`src/E2games/locale/E2games.pot` has every text of the plugin (`python3 tools/make_pot.py` collects them).
+To add a language, copy it to `src/E2games/locale/<language code>.po` and fill in the `msgstr` lines;
+`python3 tools/check_po.py` tells what is still missing. `src/setup.py` compiles every `.po`
+when the package is built.
 
-## Bitbake recipe
+## Package
 
-`bitbake/enigma2-plugin-extensions-e2games.bb` is a recipe for image builders (OE-Alliance,
-OpenPLi and other OpenEmbedded based images) who want to ship E2games in their feeds. It is
-pinned to a release (`SRCREV` = the commit of the release tag, `PV` = its version). The release
-workflow updates both after each release (`tools/update_recipe.sh`) and commits the change to
-`main`. The package is `allarch` (pure Python and PNG images), compiles
-the translations with `gettext-native`, and depends on `enigma2`, `python3-json` and
-`python3-math`.
-
-## Releases
-
-The installable `.ipk` is attached to each GitHub release; it is not stored in the repository.
-Pushing a version tag (for example `v0.1.002`), or running the release workflow on `main`, builds the
-package and publishes the release automatically; the release notes come from `CHANGELOG.md`.
-See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+The repository has the layout of the OE-Alliance plugins: `src/setup.py` builds the package
+(`enigma2-plugin-extensions-e2games`) and compiles the translations, and the version is kept in
+`src/E2games/__init__.py`. See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
 ## License
 
 E2games is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version (SPDX: `GPL-3.0-or-later`).
-See [LICENSE](LICENSE) for the full text.
+See [LICENSE](LICENSE.txt) for the full text.

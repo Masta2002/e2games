@@ -9,12 +9,12 @@ import sys
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import dots_engine as de  # noqa: E402
 
 SS = 4
-BOARD = 640                   # plugin/dots.py
+BOARD = 640                   # src/E2games/dots.py
 COLOURS = de.COLOURS
 
 
@@ -69,7 +69,7 @@ def save(img, w, h, s, path):
 def main():
 	outdir = os.path.join(PLUGIN, "images", "wqhd", "dots")
 	os.makedirs(outdir, exist_ok=True)
-	s = 2.0                  # only wqhd: plugin/imageload.py makes the others
+	s = 2.0                  # only wqhd: src/E2games/imageload.py makes the others
 	for n in de.SIZES:
 		save(*grid(n), s=s, path=os.path.join(outdir, "grid%d.png" % n))
 		for k in range(de.colours_for(n)):

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Tests for plugin/minigolf_engine.py: the physics, the rules, and that every
+# Tests for src/E2games/minigolf_engine.py: the physics, the rules, and that every
 # hole can be played (an automatic player gets the ball in).
 import math
 import os
 import sys
 from collections import deque
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import minigolf_engine as mg  # noqa: E402
 
 CELL = 8

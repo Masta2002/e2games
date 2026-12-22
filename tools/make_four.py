@@ -8,12 +8,12 @@ import sys
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import four_engine as fe  # noqa: E402
 
 SS = 4
-CELL = 80                     # see plugin/four.py
+CELL = 80                     # see src/E2games/four.py
 PAD = 16
 HOLE = 33                     # hole radius
 DISC = 34                     # disc radius (a little bigger: the board edge hides it)
@@ -70,7 +70,7 @@ def main():
 		"yellow": disc((250, 205, 40), (170, 125, 10), (255, 245, 180)),
 		"ring": ring(),
 	}
-	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "four")
 		os.makedirs(outdir, exist_ok=True)

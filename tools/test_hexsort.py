@@ -3,7 +3,7 @@
 # neighbouring stacks have the same colour on top and no stack has ten of a
 # colour on top; levels, clearing and the end of the game.
 import os, random, sys, time
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import hexsort_engine as he
 
 start = time.time()

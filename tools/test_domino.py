@@ -2,7 +2,7 @@
 # Plays many dominoes matches between computer players and checks the rules
 # and the line on the table.
 import os, random, sys, time
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import domino_engine as de
 
 assert len(de.TILES) == 28 and de.pips(de.TILES) == 168

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Generates the Little Wanderers graphics (needs Pillow): the wanderers (little
 # folk in pointed red hats) in all their jobs, job icons, the pointer, and a
-# picture of every level drawn from its cells in plugin/wanderers_engine.py.
+# picture of every level drawn from its cells in src/E2games/wanderers_engine.py.
 # Original design.  Usage: python3 tools/make_wanderers.py
 import math
 import os
@@ -12,7 +12,7 @@ import sys
 from PIL import Image, ImageDraw, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import wanderers_engine as we  # noqa: E402
 

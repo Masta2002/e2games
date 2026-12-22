@@ -11,13 +11,13 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import slide_engine as se  # noqa: E402
 
 SS = 3
 GAP = 6
-TILE = {3: 190, 4: 142, 5: 112}          # plugin/slide.py uses the same numbers
+TILE = {3: 190, 4: 142, 5: 112}          # src/E2games/slide.py uses the same numbers
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 PICTURES = ("lake", "balloons")
 
@@ -153,7 +153,7 @@ def save(img, size, s, path):
 def main():
 	outdir = os.path.join(PLUGIN, "images", "wqhd", "slide")
 	os.makedirs(outdir, exist_ok=True)
-	s = 2.0                  # only wqhd: plugin/imageload.py makes the others
+	s = 2.0                  # only wqhd: src/E2games/imageload.py makes the others
 	for n in se.SIZES:
 		T = TILE[n]
 		for t in range(1, n * n):

@@ -9,11 +9,11 @@ import os
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 OUT = 2
 SS = 3
 K = OUT * SS
-HW, HH = 64, 74               # a hexagon (pointy top), plugin/hexsort.py
+HW, HH = 64, 74               # a hexagon (pointy top), src/E2games/hexsort.py
 SIDE = 6                      # the thickness of a tile
 COLOURS = [(226, 64, 60), (246, 146, 40), (246, 212, 50), (70, 180, 80), (40, 196, 210), (56, 112, 226), (150, 84, 214), (236, 110, 170)]
 

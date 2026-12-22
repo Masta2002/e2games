@@ -10,11 +10,11 @@ import os
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 OUT = 2
 SS = 3
 K = OUT * SS
-BOARD = 640                   # plugin/rings.py
+BOARD = 640                   # src/E2games/rings.py
 BEAD = 34
 INNER, OUTER = 76, 270
 COLOURS = [(230, 60, 60), (250, 200, 40), (60, 180, 80), (50, 120, 230), (170, 90, 220), (250, 140, 40)]

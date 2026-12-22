@@ -6,7 +6,7 @@ import random
 import sys
 import time
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import mine_engine as me  # noqa: E402
 from mine_engine import EMPTY, DIRT, WALL, STEEL, ROCK, GEM, EXIT, PLAYER, FIREFLY, BUTTERFLY, BOOM  # noqa: E402
 

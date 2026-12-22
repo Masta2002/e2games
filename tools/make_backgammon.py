@@ -8,9 +8,9 @@ import random
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 SS = 4
-# board layout on a 1280x720 screen (plugin/backgammon.py uses the same numbers)
+# board layout on a 1280x720 screen (src/E2games/backgammon.py uses the same numbers)
 BOARD_W, BOARD_H = 890, 600
 FRAME = 20
 POINT_W, POINT_H = 60, 240
@@ -115,7 +115,7 @@ def main():
 	for v in range(1, 7):
 		pics["die%d" % v] = die(v, False)
 		pics["used%d" % v] = die(v, True)
-	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "backgammon")
 		os.makedirs(outdir, exist_ok=True)

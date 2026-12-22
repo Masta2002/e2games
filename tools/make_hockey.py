@@ -8,12 +8,12 @@ import sys
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import hockey_engine as he  # noqa: E402
 
 SS = 3
-RIM = 24                      # plugin/hockey.py
+RIM = 24                      # src/E2games/hockey.py
 
 
 def table():
@@ -70,7 +70,7 @@ def save(img, w, h, s, path):
 def main():
 	outdir = os.path.join(PLUGIN, "images", "wqhd", "hockey")
 	os.makedirs(outdir, exist_ok=True)
-	s = 2.0                  # only wqhd: plugin/imageload.py makes the others
+	s = 2.0                  # only wqhd: src/E2games/imageload.py makes the others
 	save(*table(), s=s, path=os.path.join(outdir, "table.png"))
 	save(*disc(he.PUCK_R, (30, 30, 36), (70, 70, 80)), s=s, path=os.path.join(outdir, "puck.png"))
 	save(*disc(he.PADDLE_R, (220, 50, 50), (140, 20, 20), (240, 90, 90)), s=s, path=os.path.join(outdir, "paddle0.png"))

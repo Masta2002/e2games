@@ -2,7 +2,7 @@
 # Arrow Escape: every puzzle can be cleared by sending free arrows out, the
 # arrows never overlap, and blocked choices cost hearts.
 import os, sys, time
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import arrows_engine as ae
 
 start = time.time()

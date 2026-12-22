@@ -9,12 +9,12 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import billiards_engine as be  # noqa: E402
 
 SS = 4
-RAIL = 40                     # wood + cushion around the playing area (see plugin/billiards.py)
+RAIL = 40                     # wood + cushion around the playing area (see src/E2games/billiards.py)
 CUSH = 12
 BALL = 26
 ICON = 22
@@ -123,7 +123,7 @@ def main():
 	for n in range(16):
 		pics["ball%d" % n] = ball(n, BALL)
 		pics["icon%d" % n] = ball(n, ICON)
-	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "billiards")
 		os.makedirs(outdir, exist_ok=True)

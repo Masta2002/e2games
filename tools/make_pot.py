@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Collects every _("...") text of the plugin into plugin/po/E2games.pot.
+# Collects every _("...") text of the plugin into src/E2games/locale/E2games.pot.
 # Usage: python3 tools/make_pot.py
 import ast
 import glob
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 
 
 def texts():
@@ -35,9 +35,9 @@ def main():
 		refs = "#: " + " ".join(found[text][:4]) + "\n"
 		flag = "#, python-format\n" if "%" in text else ""
 		out.append('%s%smsgid "%s"\nmsgstr ""\n' % (refs, flag, esc(text)))
-	with open(os.path.join(PLUGIN, "po", "E2games.pot"), "w", encoding="utf-8") as f:
+	with open(os.path.join(PLUGIN, "locale", "E2games.pot"), "w", encoding="utf-8") as f:
 		f.write("\n".join(out))
-	print("%d texts written to plugin/po/E2games.pot" % len(found))
+	print("%d texts written to src/E2games/locale/E2games.pot" % len(found))
 
 
 if __name__ == "__main__":

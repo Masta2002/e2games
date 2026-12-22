@@ -9,7 +9,7 @@ import random
 from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 SS = 4
 T = 48                       # tile size on a 1280x720 screen
 
@@ -199,7 +199,7 @@ def boom(k, frame):
 
 
 def main():
-	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "mine")
 		os.makedirs(outdir, exist_ok=True)

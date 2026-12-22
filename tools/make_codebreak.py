@@ -8,10 +8,10 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 SS = 4
-PEG = 40                      # plugin/codebreak.py
+PEG = 40                      # src/E2games/codebreak.py
 SMALL = 16
 COLOURS = [(225, 50, 50), (245, 140, 30), (245, 215, 40), (60, 170, 70), (40, 110, 225), (150, 75, 205),
 	(40, 200, 215), (240, 240, 240)]
@@ -60,7 +60,7 @@ def cursor():
 
 
 def save(img, size, path):
-	img.resize((size * 2, size * 2), Image.BOX).save(path)      # wqhd: plugin/imageload.py makes the others
+	img.resize((size * 2, size * 2), Image.BOX).save(path)      # wqhd: src/E2games/imageload.py makes the others
 
 
 def main():

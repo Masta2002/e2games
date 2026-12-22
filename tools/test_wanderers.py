@@ -3,7 +3,7 @@
 # solution; the jobs change the cells as they should; levels, the end of a
 # level and the start level.
 import os, sys, time
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import wanderers_engine as we
 
 W = lambda w: w.state == "walk"

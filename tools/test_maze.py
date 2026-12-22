@@ -7,7 +7,7 @@ import random
 import sys
 from collections import deque
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import maze_engine as me  # noqa: E402
 
 WALK = ".o PE"

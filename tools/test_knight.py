@@ -3,7 +3,7 @@
 # from points, the demon, the levels and the start level; a simple bot walks
 # and jumps through every room of every level.
 import os, random, sys, time
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import knight_engine as ke
 
 start = time.time()

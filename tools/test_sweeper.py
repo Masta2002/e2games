@@ -2,7 +2,7 @@
 # Minefield rules: a safe first square, flood opening, marking, opening around
 # a number, winning and losing; a simple solver plays many games.
 import os, random, sys, time
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import sweeper_engine as se
 
 start = time.time()

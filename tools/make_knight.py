@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Generates the Graveyard Knight graphics (needs Pillow): the knight, his
 # enemies, weapons, items and a background picture for every room (drawn
-# from the room data in plugin/knight_engine.py).  Original design.
+# from the room data in src/E2games/knight_engine.py).  Original design.
 # Usage: python3 tools/make_knight.py
 import math
 import os
@@ -12,7 +12,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import knight_engine as ke  # noqa: E402
 

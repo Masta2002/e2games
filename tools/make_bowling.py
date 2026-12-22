@@ -10,12 +10,12 @@ import sys
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import bowling_engine as be  # noqa: E402
 
 SS = 4
-SCALE = 240                   # pixels per metre on a 1280x720 screen (see plugin/bowling.py)
+SCALE = 240                   # pixels per metre on a 1280x720 screen (see src/E2games/bowling.py)
 LANE_W = int(round(2 * be.LANE_HALF * SCALE))          # 256
 GUT_W = int(round(be.GUTTER * SCALE))                  # 29
 FULL_W = LANE_W + 2 * GUT_W
@@ -197,7 +197,7 @@ def main():
 		pics["lying%d" % i] = pin_lying(i * 22.5)
 	for f in range(4):
 		pics["ball%d" % f] = ball(f)
-	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "bowling")
 		os.makedirs(outdir, exist_ok=True)

@@ -9,12 +9,12 @@ import sys
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import snake_engine as se  # noqa: E402
 
 SS = 4
-CELL = 36                     # cell size on a 1280x720 screen (see plugin/snake.py)
+CELL = 36                     # cell size on a 1280x720 screen (see src/E2games/snake.py)
 BORDER = 10
 C = CELL * SS
 GREEN = (96, 205, 92)
@@ -199,7 +199,7 @@ def save(img, s, path):
 def main():
 	pics = pictures()
 	boards = {"board_walls": board(True), "board_open": board(False)}
-	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "snake")
 		os.makedirs(outdir, exist_ok=True)

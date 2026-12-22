@@ -9,12 +9,12 @@ import sys
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import maze_engine as me  # noqa: E402
 
 SS = 4
-TILE = 26                     # tile size on a 1280x720 screen (see plugin/maze.py)
+TILE = 26                     # tile size on a 1280x720 screen (see src/E2games/maze.py)
 SPRITE = 36                   # characters are a little bigger than a tile
 T = TILE * SS
 S = SPRITE * SS
@@ -212,7 +212,7 @@ def save(img, s, path):
 def main():
 	pics = pictures()
 	mazes = dict(("maze%d" % i, maze_image(layout, WALL_COLORS[i % len(WALL_COLORS)])) for i, layout in enumerate(me.MAZES))
-	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "maze")
 		os.makedirs(outdir, exist_ok=True)

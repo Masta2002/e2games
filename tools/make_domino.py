@@ -9,10 +9,10 @@ import os
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 
 SS = 4
-U = 30                        # table unit, plugin/domino.py: a tile is 2 x 1 units
+U = 30                        # table unit, src/E2games/domino.py: a tile is 2 x 1 units
 HW, HH = 36, 72               # a tile in your hand
 BW, BH = 20, 40               # the backs of the computer players' tiles
 SPOTS = {0: [], 1: [(1, 1)], 2: [(0, 0), (2, 2)], 3: [(0, 0), (1, 1), (2, 2)],
@@ -65,7 +65,7 @@ def frame(w, h, colour=(255, 200, 40)):
 
 
 def save(img, w, h, path):
-	img.resize((w * 2, h * 2), Image.BOX).save(path)   # wqhd: plugin/imageload.py makes the others
+	img.resize((w * 2, h * 2), Image.BOX).save(path)   # wqhd: src/E2games/imageload.py makes the others
 
 
 def main():

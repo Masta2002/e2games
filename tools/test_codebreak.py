@@ -3,7 +3,7 @@
 # a player who keeps to the answers so far always finds the code in time on
 # the first two levels.
 import itertools, os, random, sys, time
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import codebreak_engine as ce
 
 assert ce.score([0, 1, 2, 3], [0, 1, 2, 3]) == (4, 0)

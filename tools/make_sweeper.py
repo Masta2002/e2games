@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Generates the Minefield graphics (needs Pillow): squares for the three
-# square sizes of plugin/sweeper.py.  Original design.
+# square sizes of src/E2games/sweeper.py.  Original design.
 # Usage: python3 tools/make_sweeper.py
 import math
 import os
@@ -9,10 +9,10 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 SS = 4
-SIZES = (64, 40, 36)          # plugin/sweeper.py CELL
+SIZES = (64, 40, 36)          # src/E2games/sweeper.py CELL
 NUMBERS = {1: (30, 90, 220), 2: (30, 140, 60), 3: (215, 40, 40), 4: (40, 40, 150), 5: (150, 30, 30),
 	6: (0, 140, 150), 7: (30, 30, 30), 8: (110, 110, 110)}
 

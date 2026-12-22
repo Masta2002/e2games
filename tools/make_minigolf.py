@@ -11,12 +11,12 @@ import sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import minigolf_engine as mg  # noqa: E402
 
 SS = 3
-BALL = 18                     # ball picture (plugin/minigolf.py)
+BALL = 18                     # ball picture (src/E2games/minigolf.py)
 PANEL = (520, 200)
 SCORE_PANEL = (860, 300)
 POWER = (300, 26)
@@ -267,7 +267,7 @@ def save(pic, s, path, rgb=False):
 def main():
 	outdir = os.path.join(PLUGIN, "images", "wqhd", "minigolf")
 	os.makedirs(outdir, exist_ok=True)
-	s = 2.0                  # only wqhd: plugin/imageload.py makes the others
+	s = 2.0                  # only wqhd: src/E2games/imageload.py makes the others
 	for n in range(len(mg.HOLES)):
 		save(hole_picture(n), s, os.path.join(outdir, "hole%d.png" % (n + 1)), rgb=True)
 	lengths = sorted(set(m[2] for h in mg.HOLES for m in h.get("mills", [])))

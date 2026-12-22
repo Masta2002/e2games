@@ -2,7 +2,7 @@
 # Games in progress are written as JSON and read back the same: tuples, sets,
 # dicts with tuple keys, engine objects (also with __slots__) and random.
 import os, random, sys, tempfile
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 sys.modules.setdefault("E2games", type(sys)("E2games"))
 import gamesave
 import knight_engine as ke

@@ -10,12 +10,12 @@ import sys
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(HERE, "..", "plugin")
+PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import runner_engine as re_  # noqa: E402
 
 SS = 4
-# layout (pixels on a 1280x720 screen); plugin/runner.py uses the same numbers
+# layout (pixels on a 1280x720 screen); src/E2games/runner.py uses the same numbers
 PANEL_X, PANEL_Y, PANEL_W, PANEL_H = 30, 40, 900, 640
 COL_W = 110
 COL_X0 = PANEL_X + 10
@@ -187,7 +187,7 @@ def panel(k):
 
 
 def main():
-	# only wqhd: the plugin makes hd and fhd copies when it runs (plugin/imageload.py)
+	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "runner")
 		os.makedirs(outdir, exist_ok=True)
