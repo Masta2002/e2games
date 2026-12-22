@@ -1,11 +1,6 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Diamond Mine screen (Enigma2 front end for mine_engine).
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+# E2games - Boulder Dash screen (Enigma2 front end for mine_engine).
+from time import monotonic
 
 from enigma import eActionMap, eTimer
 
@@ -16,11 +11,13 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import mine_engine as me
 from . import gamesave
+from .storage import readNumber, writeNumber
 
 T = 48                        # tile size on a 1280x720 screen
 VIEW_COLS, VIEW_ROWS = 13, 13   # square view, odd so the player sits in the middle
@@ -40,23 +37,7 @@ KEYS_OK = (352, 28)
 TILE_KEYS = {me.DIRT: "dirt", me.WALL: "wall", me.STEEL: "steel", me.ROCK: "rock"}
 
 
-def readNumber(path, default=0):
-	try:
-		with open(path) as f:
-			return int(f.read().strip())
-	except Exception:
-		return default
-
-
-def writeNumber(path, value):
-	try:
-		with open(path, "w") as f:
-			f.write("%d\n" % value)
-	except Exception:
-		pass
-
-
-class E2Mine(Screen, HelpableScreen):
+class E2Mine(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: give up the cave (costs a life)"), "yellow": _("YELLOW: choose a cave"), "blue": _("BLUE: pause")}
 		scale, res = screenScale()
@@ -95,12 +76,12 @@ class E2Mine(Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Diamond Mine"))
+		self.setTitle("E2games - " + _("Boulder Dash"))
 
 		for r in range(VIEW_ROWS):
 			for c in range(VIEW_COLS):
 				self["v%d_%d" % (r, c)] = Pixmap()
-		self["title"] = Label(_("Diamond Mine"))
+		self["title"] = Label(_("Boulder Dash"))
 		self["cave"] = Label("")
 		self["gems"] = Label("")
 		self["time"] = Label("")
@@ -351,11 +332,6 @@ class E2Mine(Screen, HelpableScreen):
 		self.viewR = pr - VIEW_ROWS // 2
 		self.viewC = pc - VIEW_COLS // 2
 
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
 	def draw(self):
 		mine = self.mine
 		selecting = mine.state == mine.SELECT
@@ -388,9 +364,9 @@ class E2Mine(Screen, HelpableScreen):
 			self.setText("gems", "%d/%d" % (mine.collected, mine.quota))
 			self.setText("time", "%d s" % int(mine.time_left + 0.99))
 			self.setText("score", "%s %d" % (_("Score"), mine.score))
-			self.setText("lives", u"♥ %d" % max(0, mine.lives))
+			self.setText("lives", "♥ %d" % max(0, mine.lives))
 		if selecting:
-			msg = "%s\n\n%s %d / %d\n\n%s\n%s" % (_("Diamond Mine"), _("Cave"), self.choice + 1, count,
+			msg = "%s\n\n%s %d / %d\n\n%s\n%s" % (_("Boulder Dash"), _("Cave"), self.choice + 1, count,
 				_("LEFT / RIGHT: choose a cave"), _("OK: start"))
 		elif self.paused:
 			msg = _("Paused") + "\n" + _("Press BLUE to continue")

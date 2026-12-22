@@ -1,11 +1,6 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Star Defense screen (Enigma2 front end for invaders_engine).
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+# E2games - Space Invaders screen (Enigma2 front end for invaders_engine).
+from time import monotonic
 
 from enigma import eActionMap, ePoint, eTimer
 
@@ -16,11 +11,14 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
+from .registry import groupName
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import invaders_engine as ie
 from . import gamesave
+from .storage import readNumber, writeNumber
 
 PANEL_X, PANEL_W = 815, 430
 TICK_MS = 30
@@ -36,23 +34,7 @@ KEY_LEFT, KEY_RIGHT = 105, 106
 KEYS_FIRE = (352, 28, 103)    # OK, ENTER, UP
 
 
-def readNumber(path, default=0):
-	try:
-		with open(path) as f:
-			return int(f.read().strip())
-	except Exception:
-		return default
-
-
-def writeNumber(path, value):
-	try:
-		with open(path, "w") as f:
-			f.write("%d\n" % value)
-	except Exception:
-		pass
-
-
-class E2Invaders(Screen, HelpableScreen):
+class E2Invaders(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"green": _("GREEN: game speed"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: pause")}
 		scale, res = screenScale()
@@ -109,7 +91,7 @@ class E2Invaders(Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Star Defense"))
+		self.setTitle("E2games - " + _("Space Invaders"))
 
 		for c in range(ie.COLS):
 			for r in range(ie.ROWS):
@@ -119,8 +101,8 @@ class E2Invaders(Screen, HelpableScreen):
 		for name in ["ship", "shot", "ufo"] + ["bomb%d" % i for i in range(ie.BOMBS_MAX)] + ["boom%d" % i for i in range(BOOMS)]:
 			self[name] = Pixmap()
 		self["popup"] = Label("")
-		self["title"] = Label("E2games")
-		self["game"] = Label(_("Star Defense"))
+		self["title"] = Label(_("Space Invaders"))
+		self["game"] = Label(groupName("invaders"))
 		self["scoreCaption"] = Label(_("Score"))
 		self["score"] = Label("0")
 		self["highCaption"] = Label(_("High score"))
@@ -165,7 +147,6 @@ class E2Invaders(Screen, HelpableScreen):
 		self.speedIndex = readNumber(SPEED_FILE, SPEED_DEFAULT)
 		if not 0 <= self.speedIndex < len(GAME_SPEEDS):
 			self.speedIndex = SPEED_DEFAULT
-		self.pixmaps = {}
 		self.drawn = {}
 		self.keysHeld = {}          # key code -> time of the last event
 		self.keysBound = False
@@ -182,11 +163,6 @@ class E2Invaders(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.fieldScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
@@ -312,11 +288,6 @@ class E2Invaders(Screen, HelpableScreen):
 			widget.instance.setPixmap(self.pic(key))
 		if old is None or old[0] is None:
 			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
 
 	def draw(self):
 		game = self.game

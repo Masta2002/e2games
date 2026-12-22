@@ -18,7 +18,7 @@ SS = 4
 FW, FH = be.FIELD_W, be.FIELD_H
 
 
-class Pic(object):
+class Pic:
 	"""A picture drawn at SS times its size, in picture pixels."""
 
 	def __init__(self, w, h, fill=(0, 0, 0, 0)):

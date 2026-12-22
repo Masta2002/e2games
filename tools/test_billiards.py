@@ -7,7 +7,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
-import billiards_engine as be  # noqa: E402
+import billiards_engine as be
 
 
 def settle(t, limit=3000):
@@ -39,39 +39,62 @@ for a in t.balls:
 			assert math.hypot(a.x - c.x, a.y - c.y) >= 2 * be.R - 0.01
 
 # a straight shot: the cue ball stops, the object ball goes on (equal balls)
-t = be.Table(); only(t, (0, 1))
-t.cue().x, t.cue().y = 200, 225; t.ball(1).x, t.ball(1).y = 400, 225
-t.shoot(0, 0.3); settle(t)
+t = be.Table()
+only(t, (0, 1))
+t.cue().x, t.cue().y = 200, 225
+t.ball(1).x, t.ball(1).y = 400, 225
+t.shoot(0, 0.3)
+settle(t)
 assert t.first_hit == 1 and t.ball(1).x > 430 and abs(t.cue().x - 375) < 40, (t.cue().x, t.ball(1).x)
 # draw brings the cue ball back, follow takes it on
-t = be.Table(); only(t, (0, 1))
-t.cue().x, t.cue().y = 200, 225; t.ball(1).x, t.ball(1).y = 400, 225
-t.shoot(0, 0.3, -1); settle(t); draw_x = t.cue().x
-t = be.Table(); only(t, (0, 1))
-t.cue().x, t.cue().y = 200, 225; t.ball(1).x, t.ball(1).y = 400, 225
-t.shoot(0, 0.3, 1); settle(t); follow_x = t.cue().x
+t = be.Table()
+only(t, (0, 1))
+t.cue().x, t.cue().y = 200, 225
+t.ball(1).x, t.ball(1).y = 400, 225
+t.shoot(0, 0.3, -1)
+settle(t)
+draw_x = t.cue().x
+t = be.Table()
+only(t, (0, 1))
+t.cue().x, t.cue().y = 200, 225
+t.ball(1).x, t.ball(1).y = 400, 225
+t.shoot(0, 0.3, 1)
+settle(t)
+follow_x = t.cue().x
 assert draw_x < 340 and follow_x > 420, (draw_x, follow_x)
 # cushions bounce, balls slow down and stop
-t = be.Table(); only(t, (0,))
+t = be.Table()
+only(t, (0,))
 t.cue().x, t.cue().y = 300, 200
-t.shoot(90, 0.5); settle(t)
+t.shoot(90, 0.5)
+settle(t)
 assert not t.cue().potted and "cushion" in t.events
 # into a corner pocket
-t = be.Table(); only(t, (0, 3))
-t.cue().x, t.cue().y = 300, 300; t.ball(3).x, t.ball(3).y = 100, 100
+t = be.Table()
+only(t, (0, 3))
+t.cue().x, t.cue().y = 300, 300
+t.ball(3).x, t.ball(3).y = 100, 100
 ang = math.degrees(math.atan2(100 - 300, 100 - 300))
-t.shoot(ang, 0.5); settle(t)
+t.shoot(ang, 0.5)
+settle(t)
 assert t.ball(3).potted and t.ball(3).pocket == 0 and t.potted[0] == 3
 # into a middle pocket
-t = be.Table(); only(t, (0, 4))
-t.cue().x, t.cue().y = 450, 300; t.ball(4).x, t.ball(4).y = 450, 200
-t.shoot(-90, 0.5); settle(t)
+t = be.Table()
+only(t, (0, 4))
+t.cue().x, t.cue().y = 450, 300
+t.ball(4).x, t.ball(4).y = 450, 200
+t.shoot(-90, 0.5)
+settle(t)
 assert t.ball(4).potted and t.ball(4).pocket == 1
 # aiming line
-t = be.Table(); only(t, (0, 5))
-t.cue().x, t.cue().y = 200, 225; t.ball(5).x, t.ball(5).y = 400, 225
-x, y, hit = t.trace(0); assert hit.n == 5 and abs(x - (400 - 2 * be.R)) < 0.01
-x, y, hit = t.trace(90); assert hit is None and abs(y - (be.H - be.R)) < 0.01
+t = be.Table()
+only(t, (0, 5))
+t.cue().x, t.cue().y = 200, 225
+t.ball(5).x, t.ball(5).y = 400, 225
+x, y, hit = t.trace(0)
+assert hit.n == 5 and abs(x - (400 - 2 * be.R)) < 0.01
+x, y, hit = t.trace(90)
+assert hit is None and abs(y - (be.H - be.R)) < 0.01
 
 # ---- rules -------------------------------------------------------------------
 g = be.Game(two_players=True, rng=random.Random(2))
@@ -133,7 +156,8 @@ assert g.state == g.OVER and g.winner == 0 and g.wins == [1, 0]
 # the cue ball in a pocket: foul, ball in hand
 g = be.Game(two_players=True)
 setup(g, (0, 2, 9))
-c = g.table.cue(); c.x, c.y = 100, 100
+c = g.table.cue()
+c.x, c.y = 100, 100
 g.table.ball(2).x, g.table.ball(2).y = 500, 300
 g.table.ball(9).x, g.table.ball(9).y = 700, 300
 play(g, 225, 0.4)
@@ -152,7 +176,7 @@ x, y, hit = g.table.trace(shot[0])
 assert hit.n in (1, 2), hit.n
 # whole games: computer against a random player, and against itself
 wins = 0
-for seed in range(6):
+for seed in range(40):
 	rng = random.Random(seed)
 	g = be.Game(level=1, rng=random.Random(seed))
 	for k in range(400):
@@ -172,8 +196,8 @@ for seed in range(6):
 			ang, power = rng.uniform(0, 360), rng.uniform(0.2, 0.8)
 		play(g, ang, power)
 		on = [b for b in g.table.balls if not b.potted]
-		assert len(set((round(b.x, 3), round(b.y, 3)) for b in on)) == len(on)
+		assert len({(round(b.x, 3), round(b.y, 3)) for b in on}) == len(on)
 	assert g.state == g.OVER, (seed, k)
 	wins += g.winner == 1
-assert wins >= 5, wins
-print("billiards engine ok, computer won", wins, "of 6")
+assert wins >= 30, wins                  # about 37 here; the balls roll a little differently on other computers
+print("billiards engine ok, computer won", wins, "of 40")

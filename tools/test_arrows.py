@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Arrow Escape: every puzzle can be cleared by sending free arrows out, the
 # arrows never overlap, and blocked choices cost hearts.
-import os, sys, time
+import os
+import sys
+import time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import arrows_engine as ae
 
@@ -30,6 +32,8 @@ g.restart()
 assert g.state == g.PLAY and g.hearts == ae.HEARTS
 h = g.hint()
 assert h is not None and g.blocker(h) is None and g.hints == 1
-g.move(-99, -99); assert g.cursor == (0, 0)
-g.next_level(); assert g.level == 4
+g.move(-99, -99)
+assert g.cursor == (0, 0)
+g.next_level()
+assert g.level == 4
 print("arrow escape engine ok (fill %d%%-%d%%, 20 levels in %.1f s)" % (min(fills) * 100, max(fills) * 100, time.time() - start))

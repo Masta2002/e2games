@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - "LCD Runner": a platform game in the style of the old handheld
 # LCD games.  Original rules code, characters, graphics and courses.
@@ -49,7 +48,7 @@ WORLD_SPECS = [
 ]
 
 
-class Column(object):
+class Column:
 	__slots__ = ("plats", "items", "used", "flame", "flame_phase", "lift", "lift_phase", "goal")
 
 	def __init__(self):
@@ -92,7 +91,7 @@ def build_course(world, loop, rng=None):
 		x = rng.random()
 		if x < spec["lift"] and c + 2 < length - 2:
 			# a lift column between two levels
-			nxt = rng.choice([l for l in range(LEVELS) if l != level])
+			nxt = rng.choice([lv for lv in range(LEVELS) if lv != level])
 			lift_col = cols[c + 1]
 			lift_col.lift = (min(level, nxt), max(level, nxt))
 			lift_col.lift_phase = rng.random() * LIFT_PERIOD
@@ -116,7 +115,7 @@ def build_course(world, loop, rng=None):
 	return cols
 
 
-class Runner(object):
+class Runner:
 	TITLE, PLAY, DYING, CLEARED, OVER = range(5)
 
 	def __init__(self, rng=None, highscore=0):
@@ -227,17 +226,17 @@ class Runner(object):
 		"""Jump forward: up one level, across a gap, or onto the next column."""
 		if self.busy():
 			return False
-		c, l, d = self.col, self.lvl, self.facing
-		lower_next = any(self.plat(c + d, x) for x in range(l))
-		if l + 1 < LEVELS and self.plat(c + d, l + 1) and self._in_view(c + d):
-			target = (c + d, l + 1)
-		elif not self.plat(c + d, l) and self._in_view(c + 2 * d):
-			target = (c + 2 * d, l)          # across a gap
-		elif self._in_view(c + d) and (self.plat(c + d, l) or lower_next):
-			target = (c + d, l)
+		c, lv, d = self.col, self.lvl, self.facing
+		lower_next = any(self.plat(c + d, x) for x in range(lv))
+		if lv + 1 < LEVELS and self.plat(c + d, lv + 1) and self._in_view(c + d):
+			target = (c + d, lv + 1)
+		elif not self.plat(c + d, lv) and self._in_view(c + 2 * d):
+			target = (c + 2 * d, lv)          # across a gap
+		elif self._in_view(c + d) and (self.plat(c + d, lv) or lower_next):
+			target = (c + d, lv)
 		else:
-			target = (c, l)                  # never jump blindly off the screen edge into a pit
-		self.action = ["jump", (c, l), target, 0.0, JUMP_TIME]
+			target = (c, lv)                  # never jump blindly off the screen edge into a pit
+		self.action = ["jump", (c, lv), target, 0.0, JUMP_TIME]
 		return True
 
 	def punch(self):
@@ -380,7 +379,7 @@ class Runner(object):
 			self._start_fall()
 
 	def _start_fall(self):
-		below = [l for l in range(self.lvl - 1, -1, -1) if self.plat(self.col, l)]
+		below = [lv for lv in range(self.lvl - 1, -1, -1) if self.plat(self.col, lv)]
 		target = below[0] if below else -1
 		levels = self.lvl - target
 		self.action = ["fall", (self.col, self.lvl), (self.col, target), 0.0, FALL_TIME * max(1, levels)]
@@ -489,7 +488,7 @@ class Runner(object):
 			return {"world": world, "loop": loop, "score": self.score, "lives": self.lives}
 		if self.state != self.PLAY:
 			return None
-		used = [[c, l] for c, col in enumerate(self.cols) for l in col.used]
+		used = [[c, lv] for c, col in enumerate(self.cols) for lv in col.used]
 		return {"world": self.world, "loop": self.loop, "score": self.score, "lives": self.lives,
 			"col": self.col, "lvl": self.lvl, "facing": self.facing, "view": self.view, "clock": self.clock,
 			"time_left": self.time_left, "best_col": self.best_col, "star": self.star, "used": used}
@@ -507,9 +506,9 @@ class Runner(object):
 			return                    # saved between worlds or after a lost life
 		col, lvl = int(data["col"]), int(data["lvl"])
 		view = float(data["view"])
-		for c, l in data.get("used", []):
+		for c, lv in data.get("used", []):
 			if 0 <= c < len(self.cols):
-				self.cols[c].used.add(int(l))
+				self.cols[c].used.add(int(lv))
 		self.clock = float(data.get("clock", 0.0))
 		if not (0 <= col < len(self.cols) and 0 <= lvl < LEVELS and self.plat(col, lvl) and 0.0 <= view <= col):
 			return                    # odd position: start the world from the beginning

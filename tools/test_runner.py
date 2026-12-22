@@ -2,12 +2,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Self-test for LCD Runner: every course of every round can be finished by a
 # careful player (a bot that knows the rules), and the rules behave.
+import json
 import os
 import random
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
-import runner_engine as re_  # noqa: E402
+import runner_engine as re_
 
 DT = 0.05
 
@@ -33,7 +34,7 @@ def lift_at(g, c, lvl, after):
 
 def bot_action(g):
 	"""One decision for a careful player standing still. Returns True if it acted."""
-	c, l = g.col, g.lvl
+	c, lv = g.col, g.lvl
 	g.facing = 1
 	if c + 1 >= len(g.cols):
 		return False
@@ -41,67 +42,67 @@ def bot_action(g):
 	nxt = g.cols[c + 1]
 	# dodge: jump over a shell that is about to arrive, step away from a falling hammer
 	for b in g.bullets:
-		if b[1] == l and b[0] == c + 1:
+		if b[1] == lv and b[0] == c + 1:
 			if b[2] < re_.PUNCH_TIME - 0.08:
 				return g.punch()          # jump just as it arrives
 			return False                  # wait for the right moment
 	for h in g.hammers:
-		if h[0] == c and h[1] > l:
-			if g.plat(c - 1, l) and g._in_view(c - 1) and g.cols[c - 1].flame is None:
+		if h[0] == c and h[1] > lv:
+			if g.plat(c - 1, lv) and g._in_view(c - 1) and g.cols[c - 1].flame is None:
 				return g.walk(-1)
-			if g.plat(c + 1, l) and g._in_view(c + 1) and g.cols[c + 1].flame is None:
+			if g.plat(c + 1, lv) and g._in_view(c + 1) and g.cols[c + 1].flame is None:
 				return g.walk(1)
 	for b in g.bullets:
-		if b[1] == l and b[0] in (c + 2, c + 3):
+		if b[1] == lv and b[0] in (c + 2, c + 3):
 			return False                  # let it come, then jump over it
 	# never move onto a flame column without being able to leave it at once
-	if (nxt.flame is not None or (c + 2 < len(g.cols) and g.cols[c + 2].flame is not None and not g.plat(c + 1, l) and not g.plat(c + 1, l + 1))) and c + 3 >= g.view_col() + re_.VIEW and c + 3 < len(g.cols):
+	if (nxt.flame is not None or (c + 2 < len(g.cols) and g.cols[c + 2].flame is not None and not g.plat(c + 1, lv) and not g.plat(c + 1, lv + 1))) and c + 3 >= g.view_col() + re_.VIEW and c + 3 < len(g.cols):
 		return False
 	# do not land where a shell is about to arrive
 	for b in g.bullets:
 		if 0 <= b[0] - (c + 1) <= 3 or 0 <= b[0] - (c + 2) <= 3:
-			if b[1] in (l, l + 1, l - 1):
+			if b[1] in (lv, lv + 1, lv - 1):
 				return False
 	# like a careful player: keep a column of room before the right screen edge
 	room = c + 2 < g.view_col() + re_.VIEW or c + 2 >= len(g.cols)
-	standing_safe = col.flame is None and (col.lift is None or l in col.plats)
+	standing_safe = col.flame is None and (col.lift is None or lv in col.plats)
 	if not room and standing_safe:
 		return False
 	# riding a lift: step off when it is level with the next column
-	if col.lift is not None and l not in col.plats:
-		if g.plat(c + 1, l) and safe_flame(g, c + 1, l) and lift_at(g, c, l, re_.WALK_TIME + 0.05):
+	if col.lift is not None and lv not in col.plats:
+		if g.plat(c + 1, lv) and safe_flame(g, c + 1, lv) and lift_at(g, c, lv, re_.WALK_TIME + 0.05):
 			return g.walk(1)
-		if l + 1 < re_.LEVELS and g.plat(c + 1, l + 1) and lift_at(g, c, l, re_.JUMP_TIME + 0.05):
+		if lv + 1 < re_.LEVELS and g.plat(c + 1, lv + 1) and lift_at(g, c, lv, re_.JUMP_TIME + 0.05):
 			return g.jump()
 		return False
 	# stepping onto a lift: wait until it is here and stays a moment
 	if nxt.lift is not None and not nxt.plats:
-		if lift_at(g, c + 1, l, 0.0) and lift_at(g, c + 1, l, re_.WALK_TIME + 0.1):
+		if lift_at(g, c + 1, lv, 0.0) and lift_at(g, c + 1, lv, re_.WALK_TIME + 0.1):
 			return g.walk(1)
-		if l + 1 < re_.LEVELS and lift_at(g, c + 1, l + 1, 0.0) and lift_at(g, c + 1, l + 1, re_.JUMP_TIME + 0.1):
+		if lv + 1 < re_.LEVELS and lift_at(g, c + 1, lv + 1, 0.0) and lift_at(g, c + 1, lv + 1, re_.JUMP_TIME + 0.1):
 			return g.jump()
-		lower = [x for x in range(l) if lift_at(g, c + 1, x, 0.0) and lift_at(g, c + 1, x, re_.WALK_TIME + 0.4)]
+		lower = [x for x in range(lv) if lift_at(g, c + 1, x, 0.0) and lift_at(g, c + 1, x, re_.WALK_TIME + 0.4)]
 		if lower:
 			return g.walk(1)
 		return False
 	# hidden items above: punch them
-	if (l + 1) in col.items and (l + 1) not in col.used and g.rng.random() < 0.5:
+	if (lv + 1) in col.items and (lv + 1) not in col.used and g.rng.random() < 0.5:
 		return g.punch()
-	if l + 1 < re_.LEVELS and g.plat(c + 1, l + 1):
-		if safe_flame(g, c + 1, l + 1):
+	if lv + 1 < re_.LEVELS and g.plat(c + 1, lv + 1):
+		if safe_flame(g, c + 1, lv + 1):
 			return g.jump()
 		return False
-	if g.plat(c + 1, l):
-		if safe_flame(g, c + 1, l):
+	if g.plat(c + 1, lv):
+		if safe_flame(g, c + 1, lv):
 			return g.walk(1)
 		return False
-	lower = [x for x in range(l - 1, -1, -1) if g.plat(c + 1, x)]
+	lower = [x for x in range(lv - 1, -1, -1) if g.plat(c + 1, x)]
 	if lower:
 		if safe_flame(g, c + 1, lower[0], 0.9):
 			return g.walk(1)
 		return False
 	# a gap: jump across (it lands on the same level or drops lower)
-	target = [x for x in range(l, -1, -1) if c + 2 < len(g.cols) and g.plat(c + 2, x)]
+	target = [x for x in range(lv, -1, -1) if c + 2 < len(g.cols) and g.plat(c + 2, x)]
 	if target and safe_flame(g, c + 2, target[0], 1.0):
 		return g.jump()
 	return False
@@ -169,13 +170,14 @@ assert g.state == g.DYING and g.col > 3, "idle player should be carried to a gap
 # carried along on a platform, he stays alive
 g.start_world()
 for c in g.cols:
-	c.plats = set([0]); c.lift = None; c.flame = None
+	c.plats = {0}
+	c.lift = None
+	c.flame = None
 for i in range(int(15 / DT)):
 	g.update(DT)
 assert g.state == g.PLAY and g.col == g.view_col() > 5
 
 # saving and continuing
-import json
 g.start_world()
 g.lives = 4
 g.score = 1234

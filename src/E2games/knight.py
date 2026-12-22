@@ -1,14 +1,8 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Graveyard Knight screen (Enigma2 front end for knight_engine).
-import json
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+# E2games - Ghosts 'n Goblins screen (Enigma2 front end for knight_engine).
+from time import monotonic
 
-from enigma import eActionMap, ePoint, eSize, eTimer
+from enigma import eActionMap, eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -17,11 +11,13 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import knight_engine as ke
 from . import gamesave
+from .storage import loadSettings, saveSettings
 
 PF_X, PF_Y = 30, 40           # the playfield on a 1280x720 screen
 SIDE_X, SIDE_W = 960, 300
@@ -39,23 +35,12 @@ KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT = 103, 108, 105, 106
 KEY_JUMPS = {2: -1, 3: 0, 4: 1}   # 1, 2, 3
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
+class E2Knight(Drawing, Screen, HelpableScreen):
+	ORIGIN = (PF_X, PF_Y)         # place() uses places in the playfield
 
+	def sizeOf(self, key):
+		return ke.SIZES.get(key)
 
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
-class E2Knight(Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: pause"), "yellow": _("YELLOW: new game")}
 		scale, res = screenScale()
@@ -110,7 +95,7 @@ class E2Knight(Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Graveyard Knight"))
+		self.setTitle("E2games - " + _("Ghosts 'n Goblins"))
 
 		self["bg"] = Pixmap()
 		for name in self.spriteNames:
@@ -118,7 +103,7 @@ class E2Knight(Screen, HelpableScreen):
 		for name in ("maskL", "maskR", "maskT", "maskB"):
 			self[name] = Label("")
 		self["message"] = Label("")
-		self["title"] = Label(_("Graveyard Knight"))
+		self["title"] = Label(_("Ghosts 'n Goblins"))
 		self["level"] = Label("")
 		self["scoreCaption"] = Label(_("Score"))
 		self["score"] = Label("")
@@ -153,7 +138,7 @@ class E2Knight(Screen, HelpableScreen):
 			"yellow": (self.keyNewGame, _("New game")),
 		}, -1)
 
-		data = loadSettings()
+		data = loadSettings(SAVE_FILE)
 		self.game = ke.Game(highscore=int(data.get("high", 0)), reached=int(data.get("reached", 0)))
 		self.paused = False
 		saved, extra = gamesave.restore("knight", ke, ke.Game)
@@ -166,7 +151,6 @@ class E2Knight(Screen, HelpableScreen):
 		self.walkOrder = []        # LEFT / RIGHT, the last one pressed last
 		self.lastWalk = (0, 0.0)   # the way you walked last, and when
 		self.keysBound = False
-		self.pixmaps = {}
 		self.drawn = {}
 		self.slots = {}
 		self.lastTick = monotonic()
@@ -177,11 +161,6 @@ class E2Knight(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.knightScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	def keyHelpOnly(self):
 		# keys read directly from the remote (see rawKey) are listed in the
@@ -216,7 +195,7 @@ class E2Knight(Screen, HelpableScreen):
 			gamesave.forget("knight")
 
 	def store(self):
-		saveSettings({"high": self.game.highscore, "reached": self.game.reached})
+		saveSettings(SAVE_FILE, {"high": self.game.highscore, "reached": self.game.reached})
 
 	# ---- keys -----------------------------------------------------------
 	def keyPause(self):
@@ -336,34 +315,6 @@ class E2Knight(Screen, HelpableScreen):
 		self.draw()
 
 	# ---- drawing --------------------------------------------------------
-	def place(self, name, key, x=None, y=None):
-		"""Show picture `key` on a widget at playfield x, y (None hides it)."""
-		pos = None if x is None else (self.px(PF_X + x), self.px(PF_Y + y))
-		# a hidden widget has no place: it must be moved again when it is shown
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if old is None or old[0] != key:
-			size = ke.SIZES.get(key)
-			if size is not None and (old is None or old[0] is None or ke.SIZES.get(old[0]) != size):
-				widget.instance.resize(eSize(self.px(size[0]), self.px(size[1])))
-			widget.instance.setPixmap(self.pic(key))
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] is None:
-			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
 	def levelName(self, level):
 		return (_("The graveyard"), _("The haunted forest"), _("The castle"))[level]
 
@@ -376,7 +327,7 @@ class E2Knight(Screen, HelpableScreen):
 			self["bg"].show()
 		# everything moving keeps its widget while it is on screen
 		items = game.visible() if game.state != game.TITLE else []
-		keys = set(k for k, p, x, y in items)
+		keys = {k for k, p, x, y in items}
 		for k in list(self.slots):
 			if k not in keys:
 				del self.slots[k]
@@ -409,7 +360,7 @@ class E2Knight(Screen, HelpableScreen):
 		self.setText("armour", _("Armour") if game.armor else _("No armour"))
 
 		if game.state == game.TITLE:
-			msg = _("Graveyard Knight") + "\n\n"
+			msg = _("Ghosts 'n Goblins") + "\n\n"
 			if game.reached > 0:
 				msg += _("Start level: %d (LEFT / RIGHT)") % (game.start_level + 1) + "\n"
 			msg += _("Press OK to start")

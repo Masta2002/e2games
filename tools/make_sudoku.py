@@ -57,10 +57,6 @@ def cursor(k):
 	return img
 
 
-def same_empty(k):
-	return Image.new("RGBA", (int(se.CELL * k), int(se.CELL * k)), SAME + (255,))
-
-
 def main():
 	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):

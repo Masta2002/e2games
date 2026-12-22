@@ -1,13 +1,7 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - eight-ball pool screen (Enigma2 front end for billiards_engine).
-import json
 import math
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+from time import monotonic
 
 from enigma import ePoint, eSize, eTimer
 
@@ -18,11 +12,14 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
+from .registry import groupName
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import billiards_engine as be
 from . import gamesave
+from .storage import loadSettings, saveSettings
 
 RAIL = 40
 TABLE_X, TABLE_Y = 20, 170    # table image (with rails) on a 1280x720 screen
@@ -42,23 +39,7 @@ COMPUTER_DELAY = 0.7
 SAVE_FILE = "/etc/enigma2/e2games_billiards.json"
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
-class E2Billiards(Screen, HelpableScreen):
+class E2Billiards(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: back to aiming"), "green": _("GREEN: spin (none / follow / draw)"),
 			"yellow": _("YELLOW: new game"), "blue": _("BLUE: opponent (computer level / two players)")}
@@ -125,8 +106,8 @@ class E2Billiards(Screen, HelpableScreen):
 			self["group%d" % p] = Label("")
 		self["powerFill"] = Label("")
 		self["powerCaption"] = Label(_("Power"))
-		self["title"] = Label("E2games")
-		self["game"] = Label(_("Billiards"))
+		self["title"] = Label(_("Billiards"))
+		self["game"] = Label(groupName("billiards"))
 		self["status"] = Label("")
 		self["spin"] = Label("")
 		self["helpCaption"] = Label(_("Controls"))
@@ -158,7 +139,7 @@ class E2Billiards(Screen, HelpableScreen):
 			"blue": (self.keyOpponent, _("Opponent (computer level / two players)")),
 		}, -1)
 
-		data = loadSettings()
+		data = loadSettings(SAVE_FILE)
 		saved, extra = gamesave.restore("billiards", be, be.Game)
 		if saved is not None and saved.state in (saved.PLACE, saved.AIM):
 			self.game = saved            # the game you left last time
@@ -175,7 +156,6 @@ class E2Billiards(Screen, HelpableScreen):
 		self.handX, self.handY = be.HEAD_X, be.H / 2
 		self.computer = None        # the computer's shot while it is shown: [angle now, target angle, power, time]
 		self.computerWait = 0.0
-		self.pixmaps = {}
 		self.drawn = {}
 		self.lastTick = monotonic()
 		self.gameTimer = eTimer()
@@ -185,11 +165,6 @@ class E2Billiards(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.tableScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
@@ -216,7 +191,7 @@ class E2Billiards(Screen, HelpableScreen):
 
 	def store(self):
 		game = self.game
-		saveSettings({"level": game.level, "two": game.two_players, "wins": game.wins})
+		saveSettings(SAVE_FILE, {"level": game.level, "two": game.two_players, "wins": game.wins})
 
 	def startTurn(self):
 		"""A new shot begins: aim at something sensible, reset the meter."""
@@ -377,30 +352,6 @@ class E2Billiards(Screen, HelpableScreen):
 				self.shoot(self.angle, power)
 
 	# ---- drawing --------------------------------------------------------
-	def place(self, name, key, x=None, y=None):
-		pos = None if x is None else (self.px(x), self.px(y))
-		# a hidden widget has no place: it must be moved again when it is shown
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] != key:
-			widget.instance.setPixmap(self.pic(key))
-		if old is None or old[0] is None:
-			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
 	def draw(self):
 		game = self.game
 		t = game.table

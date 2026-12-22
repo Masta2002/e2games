@@ -1,14 +1,8 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Arrow Escape screen (Enigma2 front end for arrows_engine).
-import json
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+from time import monotonic
 
-from enigma import ePoint, eTimer, gRGB
+from enigma import eTimer, gRGB
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -17,13 +11,16 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import arrows_engine as ae
 from . import gamesave
+from . import guard
+from .storage import loadSettings, saveSettings
 
-BOARD = 640                   # tools/make_arrows.py
+BOARD = 640                   # the size the pictures are made for
 BOARD_X, BOARD_Y = 140, 40
 SIDE_X, SIDE_W = 900, 360
 BG = "#1c2433"
@@ -35,35 +32,19 @@ FLASH_TIME = 0.8
 SAVE_FILE = "/etc/enigma2/e2games_arrows.json"
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
 def openArrows(session):
 	"""Open the game; a bigger board needs a new screen, so the screen closes
 	with True when it needs one and is opened again (the game is saved)."""
 	def closed(*result):
 		if result and result[0]:
-			openArrows(session)
+			guard.startGame(session, openArrows, "arrows")
 	session.openWithCallback(closed, E2Arrows)
 
 
-class E2Arrows(Screen, HelpableScreen):
+class E2Arrows(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"green": _("GREEN: hint"), "yellow": _("YELLOW: start the level again"), "blue": _("BLUE: choose the level")}
-		data = loadSettings()
+		data = loadSettings(SAVE_FILE)
 		self.bestLevel = int(data.get("best", 0))
 		saved, extra = gamesave.restore("arrows", ae, ae.Game)
 		if saved is not None and saved.state in (saved.PLAY, saved.CLEARED, saved.OVER):
@@ -164,7 +145,6 @@ class E2Arrows(Screen, HelpableScreen):
 		self.moving = None           # (cells it goes through, step, start time)
 		self.flash = None            # (arrow, until)
 		self.hinted = None
-		self.pixmaps = {}
 		self.drawn = {}
 		self.timer = eTimer()
 		self.timer.callback.append(self.tick)
@@ -173,11 +153,6 @@ class E2Arrows(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.arrowScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
@@ -192,7 +167,7 @@ class E2Arrows(Screen, HelpableScreen):
 	def store(self):
 		game = self.game
 		self.bestLevel = max(self.bestLevel, game.best)
-		saveSettings({"best": self.bestLevel})
+		saveSettings(SAVE_FILE, {"best": self.bestLevel})
 		gamesave.store("arrows", game, ae)
 
 	# ---- keys -----------------------------------------------------------
@@ -284,25 +259,6 @@ class E2Arrows(Screen, HelpableScreen):
 		self.draw()
 
 	# ---- drawing --------------------------------------------------------
-	def place(self, name, key, x=None, y=None):
-		pos = None if x is None else (self.px(x), self.px(y))
-		# a hidden widget has no place: it must be moved again when it is shown
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] != key:
-			widget.instance.setPixmap(self.pic(key))
-		if old is None or old[0] is None:
-			widget.show()
-
 	def paint(self, name, colour):
 		"""Show a line box in a colour (None hides it)."""
 		old = self.drawn.get(name)
@@ -316,11 +272,6 @@ class E2Arrows(Screen, HelpableScreen):
 		widget.instance.setBackgroundColor(gRGB(COLOURS[colour]))
 		if old is None:
 			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
 
 	def cellXY(self, cell):
 		return self.left + cell[0] * self.cell, self.top + cell[1] * self.cell
@@ -336,7 +287,7 @@ class E2Arrows(Screen, HelpableScreen):
 		if self.moving is not None:
 			heading, path, length, start = self.moving
 			k = min(int((monotonic() - start) / STEP_TIME), len(path) - length)
-			cells = [c for c in path[k:k + length]]
+			cells = list(path[k:k + length])
 			if cells and cells[-1] is not None:
 				lines.append(([c for c in cells if c is not None], heading, "h"))
 			else:

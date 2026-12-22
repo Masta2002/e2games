@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - chess rules and computer player.
 # Pure Python, no Enigma2 imports, so it can be tested on any machine.
@@ -112,7 +111,7 @@ def is_white(p):
 	return p.isupper()
 
 
-class Position(object):
+class Position:
 	def __init__(self, fen=START_FEN):
 		self.set_fen(fen)
 
@@ -448,7 +447,7 @@ class TimeUp(Exception):
 	pass
 
 
-class Searcher(object):
+class Searcher:
 	def __init__(self, pos, deadline, rng, noise=0):
 		self.pos = pos
 		self.deadline = deadline
@@ -476,7 +475,7 @@ class Searcher(object):
 
 	def tick(self):
 		self.nodes += 1
-		if self.nodes & 511 == 0 and time.time() > self.deadline:
+		if self.nodes & 511 == 0 and time.monotonic() > self.deadline:
 			raise TimeUp()
 
 	def quiesce(self, alpha, beta, depth=0):
@@ -560,7 +559,7 @@ def best_move(pos, level=1, rng=None, think_time=None):
 		return moves[0]
 	conf = LEVELS[max(0, min(level, len(LEVELS) - 1))]
 	limit = conf["time"] if think_time is None else think_time
-	searcher = Searcher(pos, time.time() + limit, rng, conf["noise"])
+	searcher = Searcher(pos, time.monotonic() + limit, rng, conf["noise"])
 	best = rng.choice(moves)
 	saved = (list(pos.board), pos.white, pos.castling, pos.ep, pos.halfmove, pos.fullmove, len(pos.history), dict(pos.seen))
 	for depth in range(1, conf["depth"] + 1):

@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - mahjong solitaire screen (Enigma2 front end for mahjong_engine).
-import json
 
-from enigma import ePoint, eTimer
+from enigma import eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -12,11 +10,14 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import mahjong_engine as mj
 from . import gamesave
+from . import guard
+from .storage import loadSettings, saveSettings
 
 TW, TH, DEPTH = 50, 64, 6     # tile face and thickness (tools/make_mahjong.py)
 LIFT = 6                      # each layer lies this much up and to the left
@@ -27,29 +28,13 @@ HINT_TIME = 3
 SAVE_FILE = "/etc/enigma2/e2games_mahjong.json"
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
 def openMahjong(session, layout=None):
 	"""Open the game; a new layout needs a new screen (the drawing order of
 	the tiles is fixed in the skin), so the screen closes with the layout
 	and is opened again."""
 	def closed(*result):
 		if result and result[0] is not None:
-			openMahjong(session, result[0])
+			guard.startGame(session, lambda session: openMahjong(session, result[0]), "mahjong")
 	session.openWithCallback(closed, E2Mahjong, layout)
 
 
@@ -58,11 +43,11 @@ def timeText(seconds):
 	return "%d:%02d" % (seconds // 60, seconds % 60)
 
 
-class E2Mahjong(Screen, HelpableScreen):
+class E2Mahjong(Drawing, Screen, HelpableScreen):
 	def __init__(self, session, layout=None):
 		self.colorKeys = {"red": _("RED: undo"), "green": _("GREEN: hint"),
 			"yellow": _("YELLOW: new game"), "blue": _("BLUE: next layout (new game)")}
-		data = loadSettings()
+		data = loadSettings(SAVE_FILE)
 		self.best = dict(data.get("best", {}))
 		saved = extra = None
 		if layout is None:
@@ -76,11 +61,11 @@ class E2Mahjong(Screen, HelpableScreen):
 		v = self.px
 		positions = mj.LAYOUTS[layout][1]
 		# the board in the middle of its area
-		top = max(l for l, x, y in positions)
-		x0 = min(x * TW / 2.0 - l * LIFT for l, x, y in positions)
-		y0 = min(y * TH / 2.0 - l * LIFT for l, x, y in positions)
-		x1 = max(x * TW / 2.0 + TW + DEPTH for l, x, y in positions)
-		y1 = max(y * TH / 2.0 + TH + DEPTH for l, x, y in positions)
+		top = max(lv for lv, x, y in positions)
+		x0 = min(x * TW / 2.0 - lv * LIFT for lv, x, y in positions)
+		y0 = min(y * TH / 2.0 - lv * LIFT for lv, x, y in positions)
+		x1 = max(x * TW / 2.0 + TW + DEPTH for lv, x, y in positions)
+		y1 = max(y * TH / 2.0 + TH + DEPTH for lv, x, y in positions)
 		self.offX = AREA_X + (AREA_W - (x1 - x0)) / 2.0 - x0
 		self.offY = AREA_Y + (AREA_H - (y1 - y0)) / 2.0 - y0
 		parts = ['<screen name="E2Mahjong" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="%s">' % (v(1280), v(720), BG)]
@@ -163,7 +148,6 @@ class E2Mahjong(Screen, HelpableScreen):
 		self.hint = None
 		self.hintTime = 0
 		self.newBest = False
-		self.pixmaps = {}
 		self.drawn = {}
 		self.timer = eTimer()
 		self.timer.callback.append(self.second)
@@ -174,13 +158,8 @@ class E2Mahjong(Screen, HelpableScreen):
 		return int(round(x * self.tileScale))
 
 	def tileXY(self, pos):
-		l, x, y = pos
-		return self.offX + x * TW / 2.0 - l * LIFT, self.offY + y * TH / 2.0 - l * LIFT
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
+		lv, x, y = pos
+		return self.offX + x * TW / 2.0 - lv * LIFT, self.offY + y * TH / 2.0 - lv * LIFT
 
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
@@ -194,7 +173,7 @@ class E2Mahjong(Screen, HelpableScreen):
 		self.store()
 
 	def store(self):
-		saveSettings({"layout": self.game.layout, "best": self.best})
+		saveSettings(SAVE_FILE, {"layout": self.game.layout, "best": self.best})
 		game = self.game
 		if game.state in (game.PLAY, game.STUCK) and game.tiles_left() < len(game.present):
 			gamesave.store("mahjong", game, mj, {"cursor": self.cursor})
@@ -256,7 +235,7 @@ class E2Mahjong(Screen, HelpableScreen):
 		if self.cursor is None:
 			self.cursor = game.first_free()
 			return
-		l, x, y = game.board.positions[self.cursor]
+		lv, x, y = game.board.positions[self.cursor]
 		self.cursor = min(free, key=lambda j: (game.board.positions[j][1] - x) ** 2 + (game.board.positions[j][2] - y) ** 2)
 
 	def keyUndo(self):
@@ -292,30 +271,6 @@ class E2Mahjong(Screen, HelpableScreen):
 		self.store()
 
 	# ---- drawing --------------------------------------------------------
-	def place(self, name, key, x=None, y=None):
-		pos = None if x is None else (self.px(x), self.px(y))
-		# a hidden widget has no place: it must be moved again when it is shown
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] != key:
-			widget.instance.setPixmap(self.pic(key))
-		if old is None or old[0] is None:
-			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
 	def layoutName(self, n):
 		return (_("Turtle"), _("Pyramid"), _("Wall"), _("Fortress"))[n]
 

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - keep a game in progress when the player leaves, and give it back
 # next time.  The game object is written as JSON: lists, tuples, sets,
@@ -14,10 +13,19 @@ import zlib
 
 SAVE_DIR = "/etc/enigma2"
 FORMAT = 1
+broken = False                # set after an error: that game is not kept (guard.py)
+_restored = None              # the saved game used by the game that is being opened
 
 
 def savePath(name):
 	return os.path.join(SAVE_DIR, "e2games_%s.save" % name)
+
+
+def newStart():
+	"""A game is about to be opened (guard.py)."""
+	global broken, _restored
+	broken = False
+	_restored = None
 
 
 def engineVersion(engine):
@@ -28,7 +36,10 @@ def engineVersion(engine):
 		if path.endswith(".pyc") and os.path.exists(path[:-1]):
 			path = path[:-1]
 		with open(path, "rb") as f:
-			return "%08x" % (zlib.crc32(f.read()) & 0xffffffff)
+			code = f.read()
+		if path.endswith(".pyc"):
+			code = code[16:]             # without the head: it may tell when the file was made
+		return "%08x" % (zlib.crc32(code) & 0xffffffff)
 	except Exception:
 		return "?"
 
@@ -86,9 +97,9 @@ def decode(value, modules):
 	if "__tuple" in value:
 		return tuple(decode(v, modules) for v in value["__tuple"])
 	if "__set" in value:
-		return set(decode(v, modules) for v in value["__set"])
+		return {decode(v, modules) for v in value["__set"]}
 	if "__dict" in value:
-		return dict((decode(k, modules), decode(v, modules)) for k, v in value["__dict"])
+		return {decode(k, modules): decode(v, modules) for k, v in value["__dict"]}
 	if "__float" in value:
 		return float(value["__float"])
 	if "__rng" in value:
@@ -111,6 +122,9 @@ def decode(value, modules):
 def store(name, game, engine, extra=None):
 	"""Write the game; engine is its engine module, extra any small data of
 	the screen (JSON)."""
+	if broken:
+		forget(name)
+		return False
 	modules = {engine.__name__: engine}
 	try:
 		data = {"format": FORMAT, "version": engineVersion(engine), "game": encode(game, modules), "extra": extra}
@@ -128,6 +142,7 @@ def store(name, game, engine, extra=None):
 def restore(name, engine, cls):
 	"""(the saved game, an instance of cls, and the screen's extra data),
 	or (None, None)."""
+	global _restored
 	if not os.path.exists(savePath(name)):
 		return None, None
 	try:
@@ -137,10 +152,19 @@ def restore(name, engine, cls):
 			return None, None
 		game = decode(data["game"], {engine.__name__: engine})
 		if isinstance(game, cls):
+			_restored = name
 			return game, data.get("extra")
 	except Exception as err:
 		print("[E2games] saved %s not used: %s" % (name, err))
 	return None, None
+
+
+def dropRestored():
+	"""The game that was just restored could not be opened: do not try again."""
+	global _restored
+	if _restored:
+		forget(_restored)
+		_restored = None
 
 
 def forget(name):

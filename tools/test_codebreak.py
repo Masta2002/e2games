@@ -2,7 +2,11 @@
 # Code Breaker rules: the score of a guess, levels, hints, winning and losing;
 # a player who keeps to the answers so far always finds the code in time on
 # the first two levels.
-import itertools, os, random, sys, time
+import itertools
+import os
+import random
+import sys
+import time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import codebreak_engine as ce
 
@@ -42,8 +46,12 @@ for level in range(3):
 g = ce.Game(1, random.Random(4))
 i = g.hint()
 assert g.current[i] == g.secret[i] and i in g.known
-g.slot = i; g.step(1); assert g.current[i] == g.secret[i]     # a hint stays
-g.move(1); g.step(1); assert g.current[g.slot] == 0
+g.slot = i
+g.step(1)
+assert g.current[i] == g.secret[i]     # a hint stays
+g.move(1)
+g.step(1)
+assert g.current[g.slot] == 0
 for k in range(2):
 	g.hint()
 assert g.hint() is None                                        # one place is always left to find

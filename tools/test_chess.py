@@ -7,7 +7,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
-import chess_engine as ce  # noqa: E402
+import chess_engine as ce
 
 
 def perft(pos, depth):
@@ -53,7 +53,9 @@ assert P.result() == ("draw", "repetition")
 P = ce.Position("4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1")
 assert P.san(P.from_uci("e1g1")) == "O-O" and P.san(P.from_uci("e1c1")) == "O-O-O"
 P = ce.Position("4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1")
-m = P.from_uci("e5d6"); assert P.san(m) == "exd6"; P.push(m)
+m = P.from_uci("e5d6")
+assert P.san(m) == "exd6"
+P.push(m)
 assert P.piece_at(3, 4) == "." and P.piece_at(3, 5) == "P"
 P = ce.Position("4k3/1P6/8/8/8/8/8/4K3 w - - 0 1")
 assert P.san(P.from_uci("b7b8q")) == "b8=Q+" and P.from_uci("b7b8n")
@@ -73,7 +75,9 @@ assert P.fen() == fen and not P.history
 
 # time limit
 P = ce.Position(KIWI)
-t = time.time(); m = ce.best_move(P, 2, think_time=0.5); assert time.time() - t < 1.5 and m in P.legal_moves()
+t = time.time()
+m = ce.best_move(P, 2, think_time=0.5)
+assert time.time() - t < 1.5 and m in P.legal_moves()
 
 # the computer beats a random player
 wins = 0

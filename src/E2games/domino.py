@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Domino screen (Enigma2 front end for domino_engine).
-import json
 
-from enigma import ePoint, eTimer
+from enigma import eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -12,11 +10,14 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
+from .registry import groupName
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import domino_engine as de
 from . import gamesave
+from .storage import loadSettings, saveSettings
 
 U = 30                        # table unit (tools/make_domino.py): a tile is 2 x 1 units
 TX, TY = 640, 325             # the middle of the table
@@ -34,23 +35,7 @@ BG = "#0f4d3c"
 SAVE_FILE = "/etc/enigma2/e2games_domino.json"
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
-class E2Domino(Screen, HelpableScreen):
+class E2Domino(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: computer level (new match)"), "green": _("GREEN: number of computer players (new match)"),
 			"yellow": _("YELLOW: new match")}
@@ -106,8 +91,8 @@ class E2Domino(Screen, HelpableScreen):
 			self[name] = Pixmap()
 		for p in range(1, 4):
 			self["oname%d" % p] = Label("")
-		self["title"] = Label("E2games")
-		self["game"] = Label(_("Domino"))
+		self["title"] = Label(_("Domino"))
+		self["game"] = Label(groupName("domino"))
 		self["scores"] = Label("")
 		self["status"] = Label("")
 		self["hint"] = Label(_("LEFT / RIGHT: choose a tile, UP / DOWN: the other end, OK: play / draw. Match an end of the line. First to %d points wins.") % de.TARGET)
@@ -131,7 +116,7 @@ class E2Domino(Screen, HelpableScreen):
 			"yellow": (self.keyNewMatch, _("New match")),
 		}, -1)
 
-		data = loadSettings()
+		data = loadSettings(SAVE_FILE)
 		saved, extra = gamesave.restore("domino", de, de.Game)
 		if saved is not None and saved.state != saved.MATCH:
 			self.game = saved            # the match you left last time
@@ -140,7 +125,6 @@ class E2Domino(Screen, HelpableScreen):
 		self.cursor = 0
 		self.side = "R"
 		self.note = ""
-		self.pixmaps = {}
 		self.drawn = {}
 		self.timer = eTimer()
 		self.timer.callback.append(self.computerPlays)
@@ -149,11 +133,6 @@ class E2Domino(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.dominoScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
@@ -164,7 +143,7 @@ class E2Domino(Screen, HelpableScreen):
 	def gameStop(self):
 		self.timer.stop()
 		game = self.game
-		saveSettings({"players": game.players, "level": game.level})
+		saveSettings(SAVE_FILE, {"players": game.players, "level": game.level})
 		if game.state != game.MATCH:
 			gamesave.store("domino", game, de)
 		else:
@@ -252,36 +231,6 @@ class E2Domino(Screen, HelpableScreen):
 		self.keyNewMatch()
 
 	# ---- drawing --------------------------------------------------------
-	def place(self, name, key, x=None, y=None):
-		pos = None if x is None else (self.px(x), self.px(y))
-		# a hidden widget has no place: it must be moved again when it is shown
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] != key:
-			widget.instance.setPixmap(self.pic(key))
-		if old is None or old[0] is None:
-			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
-	def moveLabel(self, name, x, y):
-		pos = (self.px(x), self.px(y))
-		if self.drawn.get(name + "@") != pos:
-			self.drawn[name + "@"] = pos
-			self[name].instance.move(ePoint(*pos))
-
 	def playerName(self, p):
 		return _("You") if p == 0 else _("Computer %d") % p
 
@@ -398,7 +347,3 @@ class E2Domino(Screen, HelpableScreen):
 				self["messageBack"].show()
 			else:
 				self["messageBack"].hide()
-
-
-def openDomino(session):
-	session.open(E2Domino)

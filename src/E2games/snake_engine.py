@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - snake rules.
 # Pure Python, no Enigma2 imports, so it can be tested on any machine.
@@ -19,13 +18,15 @@ BONUS_EVERY = 5               # a bonus appears after every fifth apple
 BONUS_TIME = 7.0              # seconds the bonus stays
 BONUS_POINTS = 50             # most points for the bonus, less the longer it waits
 GROW = 1                      # cells the snake grows per apple
+STONES = 14                   # stones on the field in the game with obstacles
 MAX_TURNS = 2                 # turns that can wait for the next step
 
 
-class Snake(object):
+class Snake:
 	READY, PLAY, PAUSE, OVER = "ready", "play", "pause", "over"
 
-	def __init__(self, walls=True, speed=1, highscores=None, rng=None):
+	def __init__(self, walls=True, speed=1, highscores=None, rng=None, obstacles=False):
+		self.obstacles = obstacles  # stones on the field
 		self.walls = walls          # False: the snake goes through the edge to the other side
 		self.speed = speed
 		self.highscores = dict(highscores or {})
@@ -34,8 +35,8 @@ class Snake(object):
 
 	# ---- setup -------------------------------------------------------------
 	def mode(self):
-		"""Key for the high score table: walls on/off and speed."""
-		return "%s%d" % ("w" if self.walls else "o", self.speed)
+		"""Key for the high score table: walls on/off, obstacles and speed."""
+		return "%s%d" % ("s" if self.obstacles else "w" if self.walls else "o", self.speed)
 
 	@property
 	def highscore(self):
@@ -46,6 +47,7 @@ class Snake(object):
 		col = COLS // 3
 		self.body = [(col - i, row) for i in range(START_LEN)]
 		self.direction = "right"
+		self.stones = self.make_stones() if self.obstacles else set()
 		self.turns = []
 		self.grow = 0
 		self.score = 0
@@ -59,7 +61,25 @@ class Snake(object):
 		self.crash_at = None        # cell shown as the crash when the game ends
 		self.apple = self.free_cell()
 
-	def set_mode(self, walls=None, speed=None):
+	def make_stones(self):
+		"""Stones in pairs, away from the start and never closing off a place."""
+		stones = set()
+		for k in range(400):
+			if len(stones) >= STONES:
+				break
+			c, r = self.rng.randint(1, COLS - 3), self.rng.randint(1, ROWS - 3)
+			dc, dr = self.rng.choice(((1, 0), (0, 1)))
+			pair = {(c, r), (c + dc, r + dr)}
+			if any(abs(y - ROWS // 2) <= 1 for x, y in pair):
+				continue                 # the row the snake starts in stays free
+			around = [(x + i, y + j) for x, y in pair for i in (-2, -1, 0, 1, 2) for j in (-2, -1, 0, 1, 2)]
+			if not stones & set(around) and all(1 < x < COLS - 2 and 1 < y < ROWS - 2 for x, y in pair):
+				stones |= pair
+		return stones
+
+	def set_mode(self, walls=None, speed=None, obstacles=None):
+		if obstacles is not None:
+			self.obstacles = obstacles
 		if walls is not None:
 			self.walls = walls
 		if speed is not None:
@@ -67,7 +87,7 @@ class Snake(object):
 		self.new_game()
 
 	def free_cell(self):
-		taken = set(self.body)
+		taken = set(self.body) | self.stones
 		if getattr(self, "bonus", None):
 			taken.add(self.bonus)
 		if getattr(self, "apple", None):
@@ -140,7 +160,7 @@ class Snake(object):
 		head = (c, r)
 		# the tail moves away this step unless the snake is growing
 		body = self.body if self.grow else self.body[:-1]
-		if not (0 <= c < COLS and 0 <= r < ROWS) or head in body:
+		if not (0 <= c < COLS and 0 <= r < ROWS) or head in body or head in self.stones:
 			self.crash_at = head if (0 <= c < COLS and 0 <= r < ROWS) else self.body[0]
 			self.crash()
 			return

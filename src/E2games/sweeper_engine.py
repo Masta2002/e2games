@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Minefield: open every safe square, mark the mines.
 # Original rules code.  Pure Python, no Enigma2 imports.
@@ -7,7 +6,7 @@ import random
 LEVELS = ((9, 9, 10), (16, 16, 40), (24, 14, 66))      # width, height, mines
 
 
-class Game(object):
+class Game:
 	READY, PLAY, WON, LOST = "ready", "play", "won", "lost"
 
 	def __init__(self, level=0, rng=None):

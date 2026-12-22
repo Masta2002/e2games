@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - "Arrow Escape": clear the board of arrows.  An arrow can leave
 # when nothing lies in front of its head all the way to the edge; then it
@@ -27,7 +26,7 @@ def direction(a, b):
 	raise ValueError("cells do not touch")
 
 
-class Arrow(object):
+class Arrow:
 	"""cells from the tail to the head; the head points the way of its last step."""
 
 	def __init__(self, cells):
@@ -101,7 +100,7 @@ def make_puzzle(n, seed, fill=0.9):
 	return arrows
 
 
-class Game(object):
+class Game:
 	PLAY, CLEARED, OVER = "play", "cleared", "over"
 
 	def __init__(self, level=1):

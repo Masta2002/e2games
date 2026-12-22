@@ -6,7 +6,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
-from solitaire_engine import Klondike, is_red  # noqa: E402
+from solitaire_engine import Klondike, is_red
 
 
 def all_cards(g):
@@ -22,7 +22,7 @@ def check(g):
 	cards = all_cards(g)
 	assert len(cards) == 52 and len(set(cards)) == 52
 	for f in g.foundations:
-		assert [c[0] for c in f] == list(range(1, len(f) + 1)) and len(set(c[1] for c in f)) <= 1
+		assert [c[0] for c in f] == list(range(1, len(f) + 1)) and len({c[1] for c in f}) <= 1
 	for col in g.tableau:
 		ups = [up for c, up in col]
 		assert ups == sorted(ups), "face-down card above a face-up one"

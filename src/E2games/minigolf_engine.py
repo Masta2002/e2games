@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - minigolf: 18 holes seen from above.  Original rules code and
 # courses.  Pure Python, no Enigma2 imports, so it can be tested anywhere.
@@ -120,7 +119,7 @@ def nearest(ax, ay, bx, by, px, py):
 	return ax + dx * t, ay + dy * t
 
 
-class Course(object):
+class Course:
 	"""One hole, ready for the physics."""
 
 	def __init__(self, number):
@@ -178,8 +177,8 @@ class Course(object):
 				ay += sy
 		return ax, ay
 
-	def free(self, x, y, clock=None):
-		"""Can the ball lie here (still obstacles only, unless clock is given)?"""
+	def free(self, x, y):
+		"""Can the ball lie here (still obstacles only)?"""
 		if not inside(self.outline, x, y):
 			return False
 		for (a, b) in self.segments:
@@ -192,7 +191,7 @@ class Course(object):
 		return True
 
 
-class Ball(object):
+class Ball:
 	def __init__(self, x, y):
 		self.x, self.y = float(x), float(y)
 		self.vx = self.vy = 0.0
@@ -311,7 +310,7 @@ def shot_speed(power):
 	return MIN_SPEED + (MAX_SPEED - MIN_SPEED) * max(0.0, min(1.0, power)) ** 1.6
 
 
-class Game(object):
+class Game:
 	AIM, MOVING, HOLED, OVER = "aim", "moving", "holed", "over"
 
 	def __init__(self, players=1):

@@ -291,12 +291,13 @@ EXIT = back to the menu.
     python3 tools/test_rings.py  # Turning Rings levels can be solved; links and undo
     python3 tools/test_hexsort.py  # Hex Stacks: tiles kept, slides and clears
     python3 tools/test_gamesave.py  # games in progress are saved and read back
-    python3 tools/make_pot.py  # collect the texts into src/E2games/locale/E2games.pot
+    cd src/E2games/locale && ./updatepot.sh  # collect the texts into E2games.pot
+    python3 tools/check_all.py  # all tests, and every screen in three sizes on a computer
     python3 tools/check_po.py  # every language has every text
 
 ## Translations
 
-`src/E2games/locale/E2games.pot` has every text of the plugin (`python3 tools/make_pot.py` collects them).
+`src/E2games/locale/E2games.pot` has every text of the plugin (`./updatepot.sh` in that folder collects them).
 To add a language, copy it to `src/E2games/locale/<language code>.po` and fill in the `msgstr` lines;
 `python3 tools/check_po.py` tells what is still missing. `src/setup.py` compiles every `.po`
 when the package is built.

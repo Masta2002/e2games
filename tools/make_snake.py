@@ -119,6 +119,18 @@ def star():
 	return img
 
 
+def stone():
+	img = cell()
+	k = img.size[0] / 36.0
+	d = ImageDraw.Draw(img)
+	d.rounded_rectangle([3 * k, 5 * k, 34 * k, 34 * k], radius=10 * k, fill=(20, 30, 24, 110))
+	d.rounded_rectangle([2 * k, 2 * k, 33 * k, 32 * k], radius=10 * k, fill=(92, 98, 112, 255))
+	d.rounded_rectangle([4 * k, 3 * k, 30 * k, 27 * k], radius=9 * k, fill=(142, 150, 166, 255))
+	d.line([(12 * k, 9 * k), (17 * k, 15 * k), (14 * k, 22 * k)], fill=(104, 110, 126, 255), width=int(1.6 * k))
+	d.ellipse([19 * k, 7 * k, 25 * k, 11 * k], fill=(176, 184, 198, 255))
+	return img
+
+
 def board(walls):
 	w = se.COLS * CELL * SS + 2 * BORDER * SS
 	h = se.ROWS * CELL * SS + 2 * BORDER * SS
@@ -174,6 +186,7 @@ def pictures():
 	pics["apple"] = apple()
 	pics["bonus"] = star()
 	pics["crash"] = crash()
+	pics["stone"] = stone()
 	return pics
 
 

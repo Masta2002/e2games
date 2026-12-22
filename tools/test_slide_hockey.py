@@ -6,8 +6,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
-import hockey_engine as he  # noqa: E402
-import slide_engine as se  # noqa: E402
+import hockey_engine as he
+import slide_engine as se
 
 
 def slide_tests():

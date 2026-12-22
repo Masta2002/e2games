@@ -1,7 +1,5 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Code Breaker screen (Enigma2 front end for codebreak_engine).
-import json
+# E2games - Mastermind screen (Enigma2 front end for codebreak_engine).
 
 from enigma import ePoint
 
@@ -12,11 +10,14 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import codebreak_engine as ce
 from . import gamesave
+from . import guard
+from .storage import loadSettings, saveSettings
 
 PEG, PITCH, ROW_H = 40, 48, 48       # tools/make_codebreak.py
 SMALL, SMALL_PITCH = 16, 19
@@ -27,35 +28,19 @@ WOOD = "#7a5a3c"
 SAVE_FILE = "/etc/enigma2/e2games_codebreak.json"
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
 def openCodeBreaker(session, level=None):
 	"""Open the game; another level has another board, so the screen closes
 	with the level and is opened again."""
 	def closed(*result):
 		if result and result[0] is not None:
-			openCodeBreaker(session, result[0])
+			guard.startGame(session, lambda session: openCodeBreaker(session, result[0]), "codebreak")
 	session.openWithCallback(closed, E2CodeBreaker, level)
 
 
-class E2CodeBreaker(Screen, HelpableScreen):
+class E2CodeBreaker(Drawing, Screen, HelpableScreen):
 	def __init__(self, session, level=None):
 		self.colorKeys = {"red": _("RED: level (new game)"), "green": _("GREEN: hint"), "yellow": _("YELLOW: new game")}
-		self.settings = loadSettings()
+		self.settings = loadSettings(SAVE_FILE)
 		if level is None:
 			level = int(self.settings.get("level", 1)) % len(ce.LEVELS)
 		self.settings["level"] = level
@@ -88,7 +73,6 @@ class E2CodeBreaker(Screen, HelpableScreen):
 		box("board", BOARD_X, self.boardY, width, height, WOOD)
 		box("line", BOARD_X + 10, self.boardY + 64, width - 20, 3, "#5a412a", z=2)
 		box("rowMark", BOARD_X + 6, 0, width - 12, ROW_H, "#9a7652", z=2)
-		self.pegNames = []
 		for i in range(game.pegs):
 			pix("secret%d" % i, self.pegX + i * PITCH, self.secretY, PEG, PEG)
 		for r in range(game.rows):
@@ -120,7 +104,7 @@ class E2CodeBreaker(Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Code Breaker"))
+		self.setTitle("E2games - " + _("Mastermind"))
 
 		self.pixNames = ["cursor"] + ["secret%d" % i for i in range(game.pegs)] + ["legend%d" % i for i in range(8)]
 		self.pixNames += ["p%d_%d" % (r, i) for r in range(game.rows) for i in range(game.pegs)]
@@ -135,7 +119,7 @@ class E2CodeBreaker(Screen, HelpableScreen):
 			self["n%d" % r].setText(str(r + 1))
 		for i in range(8):
 			self["legendNo%d" % i].setText(str(i + 1) if i < game.colours else "")
-		self["title"].setText(_("Code Breaker"))
+		self["title"].setText(_("Mastermind"))
 		self["helpCaption"].setText(_("Controls"))
 		self["help"] = Label("\n".join((
 			_("LEFT / RIGHT: choose a place, UP / DOWN or 1-%d: colour") % game.colours,
@@ -165,7 +149,6 @@ class E2CodeBreaker(Screen, HelpableScreen):
 			"yellow": (self.keyNewGame, _("New game")),
 		}, -1)
 
-		self.pixmaps = {}
 		self.drawn = {}
 		self.onLayoutFinish.append(self.gameStart)
 		self.onClose.append(self.gameStop)
@@ -181,11 +164,6 @@ class E2CodeBreaker(Screen, HelpableScreen):
 		per = (self.game.pegs + 1) // 2
 		return self.feedX + (i % per) * SMALL_PITCH, 2 + (i // per) * SMALL_PITCH
 
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
-
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
 		for name in self.pixNames + ["message", "messageBack"]:
@@ -194,7 +172,7 @@ class E2CodeBreaker(Screen, HelpableScreen):
 
 	def gameStop(self):
 		game = self.game
-		saveSettings(self.settings)
+		saveSettings(SAVE_FILE, self.settings)
 		name = "codebreak%d" % game.level
 		if game.state == game.PLAY:
 			gamesave.store(name, game, ce)
@@ -235,7 +213,7 @@ class E2CodeBreaker(Screen, HelpableScreen):
 				best = self.settings.get("best" + key)
 				if best is None or len(game.guesses) < best:
 					self.settings["best" + key] = len(game.guesses)
-			saveSettings(self.settings)
+			saveSettings(SAVE_FILE, self.settings)
 		self.draw()
 
 	def keyHint(self):
@@ -251,38 +229,6 @@ class E2CodeBreaker(Screen, HelpableScreen):
 		self.close((self.game.level + 1) % len(ce.LEVELS))
 
 	# ---- drawing --------------------------------------------------------
-	def place(self, name, key, x=None, y=None):
-		pos = None if x is None else (self.px(x), self.px(y))
-		# a hidden widget has no place: it must be moved again when it is shown
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] != key:
-			widget.instance.setPixmap(self.pic(key))
-		if old is None or old[0] is None:
-			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
-	def setShown(self, name, on):
-		if self.drawn.get("vis_" + name) != on:
-			self.drawn["vis_" + name] = on
-			if on:
-				self[name].show()
-			else:
-				self[name].hide()
-
 	def draw(self):
 		game = self.game
 		playing = game.state == game.PLAY

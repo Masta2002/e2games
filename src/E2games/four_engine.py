@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - four in a row rules and computer player.
 # Pure Python, no Enigma2 imports, so it can be tested on any machine.
@@ -36,7 +35,7 @@ def lines():
 LINES = lines()
 
 
-class Board(object):
+class Board:
 	def __init__(self):
 		self.cols = [[] for i in range(COLS)]
 		self.moves = []
@@ -132,7 +131,7 @@ def best_move(board, disc, level=1, rng=None, think_time=THINK_TIME):
 	conf = LEVELS[max(0, min(level, len(LEVELS) - 1))]
 	if conf["blunder"] and rng.random() < conf["blunder"]:
 		return rng.choice(options)
-	deadline = time.time() + think_time
+	deadline = time.monotonic() + think_time
 	best = options[0]
 	# iterative deepening: keep the result of the deepest search that finished
 	for depth in range(1, conf["depth"] + 1):
@@ -148,7 +147,7 @@ def best_move(board, disc, level=1, rng=None, think_time=THINK_TIME):
 
 
 def _search(board, disc, depth, alpha, beta, deadline, rng):
-	if time.time() > deadline:
+	if time.monotonic() > deadline:
 		raise TimeUp()
 	options = [c for c in CENTRE_ORDER if board.can_drop(c)]
 	for c in options:
@@ -171,7 +170,7 @@ def _search(board, disc, depth, alpha, beta, deadline, rng):
 	return best_value, best_move_
 
 
-class Game(object):
+class Game:
 	"""One match: the player is RED; YELLOW is the computer or player two."""
 	PLAY, OVER = "play", "over"
 

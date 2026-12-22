@@ -11,8 +11,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import blocks_engine as be  # noqa: E402
+import theme  # noqa: E402
 
 SS = 4
+BACK = tuple(int(theme.BG[i:i + 2], 16) for i in (1, 3, 5))        # the colour of the screens
 CELL = 32
 BORDER = 8
 BOX_W, HOLD_H, NEXT_H = 150, 110, 330
@@ -55,7 +57,8 @@ def flash(k):
 
 
 def frame(w, h, k, grid=False):
-	img = Image.new("RGB", (int((w + 2 * BORDER) * k), int((h + 2 * BORDER) * k)), (0, 0, 0))
+	# outside the round corners the picture has the colour of the screen
+	img = Image.new("RGB", (int((w + 2 * BORDER) * k), int((h + 2 * BORDER) * k)), BACK)
 	d = ImageDraw.Draw(img)
 	d.rounded_rectangle((0, 0, img.size[0] - 1, img.size[1] - 1), radius=8 * k, fill=(70, 90, 140))
 	d.rectangle((BORDER * k, BORDER * k, (w + BORDER) * k - 1, (h + BORDER) * k - 1), fill=(10, 14, 30))

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - "Connect Dots": join each pair of dots of one colour with a line.
 # Lines go from square to square (not diagonally) and may not cross; a
@@ -34,7 +33,7 @@ def hamiltonian(n, rng, steps=None):
 			path.reverse()
 		# backbite at the end: join the end to a neighbour and reverse the tail
 		end = path[-1]
-		pos = dict((p, i) for i, p in enumerate(path))
+		pos = {p: i for i, p in enumerate(path)}
 		nbrs = [(end[0] + dx, end[1] + dy) for dx, dy in DIRS]
 		nbrs = [q for q in nbrs if q in pos and pos[q] != len(path) - 2]
 		if not nbrs:
@@ -82,7 +81,7 @@ def make_puzzle(n, number):
 	return pieces, dots
 
 
-class Game(object):
+class Game:
 	PLAY, SOLVED = "play", "solved"
 
 	def __init__(self, size=5, number=0):
@@ -115,7 +114,7 @@ class Game(object):
 	def connected(self, c):
 		p = self.paths[c]
 		a, b = self.dots[c]
-		return len(p) >= 2 and set((p[0], p[-1])) == set((a, b))
+		return len(p) >= 2 and {p[0], p[-1]} == {a, b}
 
 	def connected_count(self):
 		return sum(1 for c in range(self.colours) if self.connected(c))

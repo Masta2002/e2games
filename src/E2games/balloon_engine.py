@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - "Balloon Flight": a hot air balloon side-scroller.
 # Original rules code, graphics and courses.  Pure Python, no Enigma2
@@ -112,7 +111,7 @@ HITS = {
 }
 
 
-class Thing(object):
+class Thing:
 	"""An obstacle or decoration in the world."""
 	__slots__ = ("kind", "x", "y", "vx", "amp", "freq", "phase", "base", "anim", "hits", "id")
 
@@ -170,7 +169,7 @@ def touches(thing, bx, by):
 	return False
 
 
-class Level(object):
+class Level:
 	"""The obstacles, coins and clouds of one level, made from a seed."""
 
 	def __init__(self, number, seed=None):
@@ -363,7 +362,7 @@ class Level(object):
 		return len(self.coins)
 
 
-class Game(object):
+class Game:
 	TITLE, PLAY, DYING, CLEARED, OVER, WON = "title", "play", "dying", "cleared", "over", "won"
 
 	def __init__(self, highscore=0, reached=0, speed=DEFAULT_SPEED):

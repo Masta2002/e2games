@@ -3,10 +3,24 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: E2games\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 14:50+0100\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#, python-format
+msgid "%d colours, %d places"
+msgstr "%d färger, %d platser"
+
+#, python-format
+msgid "%d games"
+msgstr ""
+
+#, python-format
+msgid "%d of %d home (%d needed)"
+msgstr "%d av %d hemma (%d behövdes)"
 
 #, python-format
 msgid "%d pins"
@@ -15,6 +29,10 @@ msgstr "%d käglor"
 #, python-format
 msgid "%d places, %d colours"
 msgstr "%d platser, %d färger"
+
+#, python-format
+msgid "%d rings, %d beads, %d colours"
+msgstr "%d ringar, %d pärlor, %d färger"
 
 #, python-format
 msgid "%d strokes - the hole is over"
@@ -93,6 +111,10 @@ msgstr "(backgammon, 3 poäng)"
 msgid "(gammon, 2 points)"
 msgstr "(gammon, 2 poäng)"
 
+#, python-format
+msgid "(scrambled with %d)"
+msgstr "(blandat med %d)"
+
 msgid "(the tile moves the way of the arrow)"
 msgstr "(brickan flyttas åt pilens håll)"
 
@@ -102,6 +124,12 @@ msgstr "+%d poäng"
 
 msgid "0: clear the cell"
 msgstr "0: töm rutan"
+
+msgid "1 / 2 / 3: choose a stack"
+msgstr "1 / 2 / 3: välj en stapel"
+
+msgid "1 / 2 / 3: jump left / up / right"
+msgstr "1 / 2 / 3: hopp vänster / upp / höger"
 
 msgid "1 pin"
 msgstr "1 kägla"
@@ -133,6 +161,12 @@ msgstr "50 drag utan slag eller bondedrag"
 msgid "A hit gives another shot."
 msgstr "En träff ger ett nytt skott."
 
+msgid "A hit takes your armour, a second hit a life. Find new weapons and armour; the demon at the end of each level has the key."
+msgstr "En träff tar rustningen, en andra träff ett liv. Hitta nya vapen och rustningar; demonen i slutet av varje nivå har nyckeln."
+
+msgid "A new puzzle"
+msgstr "Ett nytt pussel"
+
 msgid "A number tells how many mines lie around the square. Mark the mines with RED; OK on a number whose mines are all marked opens the squares around it. Open every safe square to win."
 msgstr "En siffra visar hur många minor som ligger runt rutan. Markera minor med RÖD; OK på en siffra vars minor alla är markerade öppnar rutorna runt den. Öppna alla säkra rutor för att vinna."
 
@@ -147,6 +181,18 @@ msgstr "Oavgjort!"
 
 msgid "A tile is free when nothing lies"
 msgstr "En bricka är fri när inget ligger"
+
+msgid "A wall in the way"
+msgstr "En vägg i vägen"
+
+msgid "Action"
+msgstr ""
+
+msgid "Add favourite"
+msgstr ""
+
+msgid "Add to or remove from the favourites"
+msgstr ""
 
 msgid "Against the computer"
 msgstr "Mot datorn"
@@ -194,6 +240,9 @@ msgstr "Airhockey"
 msgid "Albatross!"
 msgstr "Albatross!"
 
+msgid "All"
+msgstr ""
+
 msgid "All caves cleared!"
 msgstr "Alla grottor klara!"
 
@@ -207,11 +256,17 @@ msgstr "Alla minor hittade på %s!"
 msgid "All tiles cleared!"
 msgstr "Alla brickor borta!"
 
+msgid "All together"
+msgstr "Alla tillsammans"
+
 msgid "An arrow can leave when nothing lies in front of its head, all the way to the edge. A blocked arrow costs a heart. Clear the board!"
 msgstr "En pil kan ta sig ut när inget ligger framför spetsen ända till kanten. En blockerad pil kostar ett hjärta. Töm brädet!"
 
 msgid "An unfinished game is saved and continues next time."
 msgstr "Ett ofärdigt spel sparas och fortsätter nästa gång."
+
+msgid "Armour"
+msgstr "Rustning"
 
 msgid "Arrow Escape"
 msgstr "Pilflykt"
@@ -232,8 +287,14 @@ msgstr "Pilar: flytta (håll för att fortsätta gå)"
 msgid "Arrows: move between free tiles"
 msgstr "Pilar: flytta mellan fria brickor"
 
+msgid "Arrows: move on the board"
+msgstr "Pilar: flytta på brädet"
+
 msgid "Arrows: move the cursor"
 msgstr "Pilar: flytta markören"
+
+msgid "Arrows: move the pointer, OK: give the job, 1-8 or CH+ / CH-: choose the job"
+msgstr "Pilar: flytta pekaren, OK: ge jobbet, 1-8 eller CH+ / CH-: välj jobb"
 
 msgid "Arrows: move the ship / the aim"
 msgstr "Pilar: flytta skeppet / siktet"
@@ -250,6 +311,15 @@ msgstr "Pilar: skjut brickorna"
 msgid "Arrows: turn"
 msgstr "Pilar: sväng"
 
+msgid "BLUE: a new puzzle"
+msgstr "BLÅ: ett nytt pussel"
+
+msgid "BLUE: blow them all up (press twice)"
+msgstr "BLÅ: spräng alla (tryck två gånger)"
+
+msgid "BLUE: choose the level"
+msgstr "BLÅ: välj nivå"
+
 msgid "BLUE: computer level (new game)"
 msgstr "BLÅ: datorns nivå (nytt spel)"
 
@@ -258,15 +328,6 @@ msgstr "BLÅ: svårighet för nästa spel"
 
 msgid "BLUE: hint"
 msgstr "BLÅ: ledtråd"
-
-msgid "BLUE: in main menu: no"
-msgstr "BLÅ: i huvudmenyn: nej"
-
-msgid "BLUE: in main menu: yes"
-msgstr "BLÅ: i huvudmenyn: ja"
-
-msgid "BLUE: new game from level 1"
-msgstr "BLÅ: nytt spel från nivå 1"
 
 msgid "BLUE: next layout (new game)"
 msgstr "BLÅ: nästa uppställning (nytt spel)"
@@ -315,6 +376,12 @@ msgstr "Ballongfärd"
 
 msgid "Balls"
 msgstr "Bollar"
+
+msgid "Basher"
+msgstr "Bankare"
+
+msgid "Battleship"
+msgstr "Sänka skepp"
 
 msgid "Beat the clock!"
 msgstr "Slå klockan!"
@@ -369,14 +436,26 @@ msgstr "Svart vinner!"
 msgid "Blocked!"
 msgstr "Blockerad!"
 
-msgid "Blocks"
-msgstr "Block"
+msgid "Blocker"
+msgstr "Stoppare"
+
+msgid "Blow them all up (press twice)"
+msgstr "Spräng alla (tryck två gånger)"
+
+msgid "Board"
+msgstr ""
 
 msgid "Board size"
 msgstr "Spelplanens storlek"
 
 msgid "Bogey"
 msgstr "Bogey"
+
+msgid "Bomb the ledge"
+msgstr "Spräng avsatsen"
+
+msgid "Bomber"
+msgstr "Bombare"
 
 #, python-format
 msgid "Boneyard: %d"
@@ -398,6 +477,9 @@ msgstr "Båda flipprarna"
 msgid "Both players use the same remote"
 msgstr "Båda spelarna använder samma fjärrkontroll"
 
+msgid "Boulder Dash"
+msgstr "Diamantgruvan"
+
 msgid "Bowl"
 msgstr "Skål"
 
@@ -410,8 +492,15 @@ msgstr "Utslag!"
 msgid "Bridge"
 msgstr "Bro"
 
+#, python-format
+msgid "Bring %d of %d home"
+msgstr "Ta hem %d av %d"
+
 msgid "Bubble Shooter"
 msgstr "Bubbelskjutare"
+
+msgid "Builder"
+msgstr "Byggare"
 
 msgid "Bumpers"
 msgstr "Studsare"
@@ -427,6 +516,9 @@ msgstr "Avbryt valet / tillbaka till menyn"
 
 msgid "Card to the foundation"
 msgstr "Kort till grundhögen"
+
+msgid "Cards & dice"
+msgstr ""
 
 msgid "Cave"
 msgstr "Grotta"
@@ -455,17 +547,27 @@ msgstr "Välj en grotta / nytt spel"
 msgid "Choose a colour: LEFT / RIGHT, OK"
 msgstr "Välj en färg: VÄNSTER / HÖGER, OK"
 
+msgid "Choose a stack"
+msgstr "Välj en stapel"
+
+msgid "Choose the level"
+msgstr "Välj nivå"
+
 msgid "Classic"
 msgstr "Klassiskt"
 
 msgid "Clear the cell"
 msgstr "Töm rutan"
 
+#, python-format
+msgid "Cleared: %d / %d"
+msgstr "Rensade: %d / %d"
+
+msgid "Climber"
+msgstr "Klättrare"
+
 msgid "Close"
 msgstr "Stäng"
-
-msgid "Code Breaker"
-msgstr "Kodknäckare"
 
 #, python-format
 msgid "Coins: %d / %d"
@@ -519,8 +621,8 @@ msgstr "Datorn: %s"
 msgid "Computer: %s - %s"
 msgstr "Datorn: %s - %s"
 
-msgid "Connect Dots"
-msgstr "Förena prickarna"
+msgid "Connect Four"
+msgstr "Fyra i rad"
 
 msgid "Continue / new game"
 msgstr "Fortsätt / nytt spel"
@@ -533,6 +635,9 @@ msgstr "Hörn"
 
 msgid "Countryside"
 msgstr "Landsbygd"
+
+msgid "Crouch / climb down"
+msgstr "Huka / klättra ner"
 
 msgid "Cursor down"
 msgstr "Markören ner"
@@ -549,6 +654,9 @@ msgstr "Markören upp"
 msgid "Cursor up / select more cards"
 msgstr "Markören upp / välj fler kort"
 
+msgid "DOWN: crouch / climb down"
+msgstr "NER: huka / klättra ner"
+
 msgid "DOWN: drop faster (hold)"
 msgstr "NER: släpp snabbare (håll)"
 
@@ -562,20 +670,29 @@ msgstr "NER: byt med nästa bubbla"
 msgid "Deck: %d cards"
 msgstr "Hög: %d kort"
 
-msgid "Diamond Mine"
-msgstr "Diamantgruvan"
-
 msgid "Difficulty"
 msgstr "Svårighet"
 
+msgid "Difficulty (new game)"
+msgstr ""
+
 msgid "Difficulty of the next game"
 msgstr "Svårighet för nästa spel"
+
+msgid "Dig down"
+msgstr "Gräv neråt"
+
+msgid "Digger"
+msgstr "Grävare"
 
 msgid "Domino"
 msgstr "Domino"
 
 msgid "Down"
 msgstr "Ner"
+
+msgid "Down the hill"
+msgstr "Nerför backen"
 
 msgid "Draw"
 msgstr "Remi"
@@ -637,6 +754,12 @@ msgstr "Fabrikshall"
 msgid "Fast"
 msgstr "Snabb"
 
+msgid "Fast forward"
+msgstr "Snabbspolning"
+
+msgid "Favourites"
+msgstr ""
+
 msgid "Fill every row, column and 3x3 box with the numbers 1-9. Numbers that clash are shown in red."
 msgstr "Fyll varje rad, kolumn och 3x3-ruta med siffrorna 1-9. Siffror som krockar visas i rött."
 
@@ -656,6 +779,12 @@ msgstr "Avslutar..."
 msgid "First to %d goals"
 msgstr "Först till %d mål"
 
+msgid "Floater"
+msgstr "Svävare"
+
+msgid "Flow Free"
+msgstr "Förena prickarna"
+
 msgid "Fortress"
 msgstr "Fästning"
 
@@ -667,9 +796,6 @@ msgstr "Foul: den vita bollen gick i. Boll i hand."
 
 msgid "Foul: wrong ball hit first. Ball in hand."
 msgstr "Foul: fel boll träffades först. Boll i hand."
-
-msgid "Four in a Row"
-msgstr "Fyra i rad"
 
 #, python-format
 msgid "Frame %d, ball %d"
@@ -695,6 +821,9 @@ msgstr "GRÖN: ändra siktets fart"
 
 msgid "GREEN: computer level (new game)"
 msgstr "GRÖN: datorns nivå (nytt spel)"
+
+msgid "GREEN: fast forward"
+msgstr "GRÖN: snabbspolning"
 
 msgid "GREEN: game speed"
 msgstr "GRÖN: spelets fart"
@@ -732,8 +861,11 @@ msgstr "GRÖN: fart"
 msgid "GREEN: spin (none / follow / draw)"
 msgstr "GRÖN: skruv (ingen / framåt / bakåt)"
 
-msgid "GREEN: walls on / off (starts a new game)"
-msgstr "GRÖN: väggar på / av (startar ett nytt spel)"
+msgid "GREEN: the next stack"
+msgstr "GRÖN: nästa stapel"
+
+msgid "GREEN: walls / obstacles (starts a new game)"
+msgstr ""
 
 msgid "Game above"
 msgstr "Spelet ovanför"
@@ -760,6 +892,12 @@ msgstr "Grind"
 msgid "Get four of your discs in a row - across, up and down or diagonally - before your opponent does. The players take turns to start."
 msgstr "Få fyra av dina brickor i rad - vågrätt, lodrätt eller diagonalt - innan motståndaren. Spelarna turas om att börja."
 
+msgid "Ghosts 'n Goblins"
+msgstr "Kyrkogårdsriddaren"
+
+msgid "Give the job to the wanderer under the pointer / start"
+msgstr "Ge jobbet till vandraren under pekaren / starta"
+
 msgid "Give up the cave (costs a life)"
 msgstr "Ge upp grottan (kostar ett liv)"
 
@@ -780,6 +918,9 @@ msgstr "Hårnål"
 
 msgid "Hard"
 msgstr "Svår"
+
+msgid "Hex Stacks"
+msgstr "Hexagonstaplar"
 
 msgid "High score"
 msgstr "Rekord"
@@ -820,6 +961,12 @@ msgstr "Hål %d / %d"
 msgid "Hole in one!"
 msgstr "Hole in one!"
 
+msgid "In main menu: no"
+msgstr ""
+
+msgid "In main menu: yes"
+msgstr ""
+
 #, python-format
 msgid "In with %d strokes"
 msgstr "I hål på %d slag"
@@ -835,6 +982,9 @@ msgstr "Förena de två prickarna av varje färg."
 
 msgid "Join three or more bubbles of the same colour to pop them. Bubbles left hanging fall down for extra points."
 msgstr "Sätt ihop tre eller fler bubblor av samma färg för att spräcka dem. Bubblor som blir hängande faller ner och ger extra poäng."
+
+msgid "Jump / climb up"
+msgstr "Hoppa / klättra upp"
 
 msgid "Jump forward / start"
 msgstr "Hoppa framåt / starta"
@@ -881,6 +1031,10 @@ msgstr "VÄNSTER / HÖGER: välj plats, UPP / NER eller 1-%d: färg"
 msgid "LEFT / RIGHT: choose a tile, UP / DOWN: the other end, OK: play / draw. Match an end of the line. First to %d points wins."
 msgstr "VÄNSTER / HÖGER: välj bricka, UPP / NER: andra änden, OK: lägg / dra. Matcha en ände av raden. Först till %d poäng vinner."
 
+#, python-format
+msgid "LEFT / RIGHT: choose the level (1-%d)"
+msgstr "VÄNSTER / HÖGER: välj nivå (1-%d)"
+
 msgid "LEFT / RIGHT: choose where it goes, OK: move"
 msgstr "VÄNSTER / HÖGER: välj vart den ska, OK: flytta"
 
@@ -893,14 +1047,14 @@ msgstr "VÄNSTER / HÖGER: flytta (håll)"
 msgid "LEFT / RIGHT: start level"
 msgstr "VÄNSTER / HÖGER: startnivå"
 
+msgid "LEFT / RIGHT: turn it"
+msgstr "VÄNSTER / HÖGER: vrid den"
+
 msgid "LEFT / RIGHT: walk"
 msgstr "VÄNSTER / HÖGER: gå"
 
 msgid "LEFT: left flipper"
 msgstr "VÄNSTER: vänster flipper"
-
-msgid "Last Card"
-msgstr "Sista kortet"
 
 msgid "Last card!"
 msgstr "Sista kortet!"
@@ -913,6 +1067,9 @@ msgstr "Vänster"
 
 msgid "Left flipper"
 msgstr "Vänster flipper"
+
+msgid "Lemmings"
+msgstr "Små vandrare"
 
 msgid "Let hot air out (hold down)"
 msgstr "Släpp ut varmluft (håll nere)"
@@ -957,11 +1114,17 @@ msgstr "Liv"
 msgid "Lost:"
 msgstr "Förlorade:"
 
+msgid "MENU: choose the level"
+msgstr "MENU: välj nivå"
+
 msgid "Mahjong"
 msgstr "Mahjong"
 
 msgid "Mark a mine / take the mark away"
 msgstr "Markera en mina / ta bort markering"
+
+msgid "Mastermind"
+msgstr "Kodknäckare"
 
 msgid "Maze"
 msgstr "Labyrint"
@@ -969,18 +1132,21 @@ msgstr "Labyrint"
 msgid "Medium"
 msgstr "Medel"
 
-msgid "Minefield"
-msgstr "Minröjning"
+msgid "Mind the gap"
+msgstr "Se upp för gapet"
+
+msgid "Miner"
+msgstr "Gruvarbetare"
 
 #, python-format
 msgid "Mines left: %d"
 msgstr "Minor kvar: %d"
 
+msgid "Minesweeper"
+msgstr "Minröjning"
+
 msgid "Minigolf"
 msgstr "Minigolf"
-
-msgid "Mouse Maze"
-msgstr "Muslabyrinten"
 
 msgid "Move / turn left"
 msgstr "Flytta / sväng vänster"
@@ -1018,6 +1184,9 @@ msgstr "Flytta höger (håll nere)"
 msgid "Move right (hold)"
 msgstr "Flytta höger (håll)"
 
+msgid "Move the pointer (hold down)"
+msgstr "Flytta pekaren (håll in)"
+
 msgid "Move up"
 msgstr "Flytta upp"
 
@@ -1042,9 +1211,6 @@ msgstr "Nytt rekord!"
 
 msgid "New game"
 msgstr "Nytt spel"
-
-msgid "New game from level 1"
-msgstr "Nytt spel från nivå 1"
 
 msgid "New game when solved"
 msgstr "Nytt spel när det är löst"
@@ -1084,6 +1250,9 @@ msgstr "Nästa spel"
 msgid "Next game: %s"
 msgstr "Nästa spel: %s"
 
+msgid "Next group"
+msgstr ""
+
 msgid "Next layout (new game)"
 msgstr "Nästa uppställning (nytt spel)"
 
@@ -1096,17 +1265,32 @@ msgstr "Nästa plats"
 msgid "Next puzzle"
 msgstr "Nästa uppgift"
 
+msgid "Next ring inwards"
+msgstr "Nästa ring inåt"
+
+msgid "Next ring outwards"
+msgstr "Nästa ring utåt"
+
 msgid "Next step / throw"
 msgstr "Nästa steg / kasta"
 
 msgid "Next tile"
 msgstr "Nästa bricka"
 
+msgid "No armour"
+msgstr "Ingen rustning"
+
 msgid "No ball potted - turn changes"
 msgstr "Ingen boll sänkt - turen går över"
 
 msgid "No card fits - choose the deck to draw"
 msgstr "Inget kort passar - välj högen för att dra"
+
+msgid "No favourites yet - YELLOW adds the selected game."
+msgstr ""
+
+msgid "No games played yet."
+msgstr ""
 
 msgid "No hearts left"
 msgstr "Inga hjärtan kvar"
@@ -1131,6 +1315,9 @@ msgstr "Normal"
 
 msgid "Not enough pieces to mate"
 msgstr "Inte nog pjäser för matt"
+
+msgid "Not enough this time."
+msgstr "Inte tillräckligt den här gången."
 
 msgid "Number of computer players (new match)"
 msgstr "Antal datorspelare (ny match)"
@@ -1198,6 +1385,9 @@ msgstr "OK: nästa hål"
 msgid "OK: next number in the cell"
 msgstr "OK: nästa siffra i rutan"
 
+msgid "OK: next puzzle when solved"
+msgstr "OK: nästa pussel när det är löst"
+
 msgid "OK: open the square"
 msgstr "OK: öppna rutan"
 
@@ -1210,14 +1400,17 @@ msgstr "OK: ta upp en pjäs, OK igen på en markerad ruta: flytta den"
 msgid "OK: pick up cards / place them"
 msgstr "OK: ta upp kort / lägg dem"
 
-msgid "OK: play    EXIT: close"
-msgstr "OK: spela    EXIT: stäng"
+msgid "OK: play    EXIT: close    CH- / CH+: group"
+msgstr ""
 
 msgid "OK: power meter, OK again: putt"
 msgstr "OK: kraftmätare, OK igen: putta"
 
 msgid "OK: put the ship down / fire"
 msgstr "OK: lägg ner skeppet / skjut"
+
+msgid "OK: put the stack down"
+msgstr "OK: lägg ner stapeln"
 
 msgid "OK: roll the dice"
 msgstr "OK: slå tärningarna"
@@ -1237,6 +1430,9 @@ msgstr "OK: starta / nytt spel"
 msgid "OK: then the power meter, OK again to shoot"
 msgstr "OK: sedan kraftmätaren, OK igen för att stöta"
 
+msgid "OK: throw (hold down to keep throwing)"
+msgstr "OK: kasta (håll in för att fortsätta)"
+
 msgid "OK: try the row"
 msgstr "OK: pröva raden"
 
@@ -1254,6 +1450,13 @@ msgstr "Motståndare (datorns nivå / två spelare), nytt spel"
 
 msgid "Out of time!"
 msgstr "Tiden är slut!"
+
+#, python-format
+msgid "Out: %d   Home: %d / %d"
+msgstr "Ute: %d   Hemma: %d / %d"
+
+msgid "Pac-Man"
+msgstr "Muslabyrinten"
 
 #, python-format
 msgid "Pairs to take now: %d"
@@ -1348,6 +1551,9 @@ msgstr "Kraftmätare / putta / fortsätt"
 msgid "Power meter / shoot / put the ball down"
 msgstr "Kraftmätare / stöt / lägg ner bollen"
 
+msgid "Press BLUE again to blow them all up"
+msgstr "Tryck BLÅ igen för att spränga alla"
+
 msgid "Press BLUE to continue"
 msgstr "Tryck BLÅ för att fortsätta"
 
@@ -1375,8 +1581,14 @@ msgstr "Tryck OK för att välja en grotta"
 msgid "Press OK to continue"
 msgstr "Tryck OK för att fortsätta"
 
+msgid "Press OK to go on"
+msgstr "Tryck OK för att fortsätta"
+
 msgid "Press OK to keep playing"
 msgstr "Tryck OK för att spela vidare"
+
+msgid "Press OK to play it again"
+msgstr "Tryck OK för att spela igen"
 
 msgid "Press OK to putt"
 msgstr "Tryck OK för att putta"
@@ -1389,6 +1601,9 @@ msgstr "Tryck OK för att blanda brickorna"
 
 msgid "Press OK to start"
 msgstr "Tryck OK för att starta"
+
+msgid "Press OK to try again"
+msgstr "Tryck OK för att försöka igen"
 
 msgid "Press OK to try the level again"
 msgstr "Tryck OK för att försöka igen"
@@ -1414,6 +1629,9 @@ msgstr "Föregående färg"
 msgid "Previous game"
 msgstr "Föregående spel"
 
+msgid "Previous group"
+msgstr ""
+
 msgid "Previous place"
 msgstr "Föregående plats"
 
@@ -1423,8 +1641,17 @@ msgstr "Föregående bricka"
 msgid "Put the ship down / fire"
 msgstr "Lägg ner skeppet / skjut"
 
+msgid "Put the stack down / start"
+msgstr "Lägg ner stapeln / starta"
+
+msgid "Put the stacks on empty places. Stacks side by side with the same colour on top slide together, and ten tiles of one colour on top are cleared. Clear enough tiles before the board is full."
+msgstr "Lägg staplarna på tomma platser. Staplar bredvid varandra med samma färg överst glider ihop, och tio brickor av en färg överst försvinner. Rensa tillräckligt många brickor innan brädet är fullt."
+
 msgid "Put the tiles in order: 1 at the top left,"
 msgstr "Ordna brickorna: 1 uppe till vänster,"
+
+msgid "Puzzle"
+msgstr ""
 
 msgid "Pyramid"
 msgstr "Pyramid"
@@ -1443,6 +1670,9 @@ msgstr "RÖD: datorns nivå (ny match)"
 
 msgid "RED: computer level (starts a new game)"
 msgstr "RÖD: datorns nivå (startar ett nytt spel)"
+
+msgid "RED: difficulty (new game)"
+msgstr ""
 
 msgid "RED: give up the cave (costs a life)"
 msgstr "RÖD: ge upp grottan (kostar ett liv)"
@@ -1492,11 +1722,17 @@ msgstr "HÖGER: höger flipper"
 msgid "Ready!"
 msgstr "Redo!"
 
+msgid "Recent"
+msgstr ""
+
 msgid "Red"
 msgstr "Röd"
 
 msgid "Red wins!"
 msgstr "Röd vinner!"
+
+msgid "Remove favourite"
+msgstr ""
 
 msgid "Results on this level"
 msgstr "Resultat"
@@ -1561,9 +1797,6 @@ msgstr "Poäng: %d"
 
 msgid "Scorecard"
 msgstr "Scorekort"
-
-msgid "Sea Battle"
-msgstr "Sänka skepp"
 
 msgid "Send the arrow out / go on"
 msgstr "Skicka ut pilen / fortsätt"
@@ -1631,8 +1864,15 @@ msgstr "Patiens"
 msgid "Solved at this size: %d"
 msgstr "Lösta i den här storleken: %d"
 
+#, python-format
+msgid "Solved in %d moves!"
+msgstr "Löst på %d drag!"
+
 msgid "Solved!"
 msgstr "Löst!"
+
+msgid "Space Invaders"
+msgstr "Stjärnförsvar"
 
 msgid "Speed"
 msgstr "Fart"
@@ -1655,15 +1895,15 @@ msgstr "Skruv (ingen / framåt / bakåt)"
 msgid "Spin: %s"
 msgstr "Skruv: %s"
 
+msgid "Sport"
+msgstr ""
+
 #, python-format
 msgid "Squares filled: %d %%"
 msgstr "Fyllda rutor: %d %%"
 
 msgid "Stalemate"
 msgstr "Patt"
-
-msgid "Star Defense"
-msgstr "Stjärnförsvar"
 
 msgid "Star Lanes"
 msgstr "Stjärnbanor"
@@ -1692,6 +1932,18 @@ msgstr "Starta grottan / håll med en pil för att gräva utan att flytta"
 
 msgid "Start the level again"
 msgstr "Börja om nivån"
+
+msgid "Start the puzzle again"
+msgstr "Börja om pusslet"
+
+msgid "Steel and bricks"
+msgstr "Stål och tegel"
+
+msgid "Steel steps"
+msgstr "Stålsteg"
+
+msgid "Stop right there"
+msgstr "Stanna där"
 
 msgid "Stop the creatures before they land. Hide behind the shields; they wear away from both sides. Hit the saucer for bonus points. An extra life every 1500 points."
 msgstr "Stoppa varelserna innan de landar. Göm dig bakom sköldarna; de nöts bort från båda håll. Träffa tefatet för bonuspoäng. Ett extra liv var 1500:e poäng."
@@ -1723,6 +1975,9 @@ msgstr "Ta tillbaka ett drag"
 msgid "Target Bank"
 msgstr "Målrad"
 
+msgid "Tetris"
+msgstr "Block"
+
 msgid "The black went in"
 msgstr "Den svarta gick i"
 
@@ -1731,6 +1986,12 @@ msgstr "Den svarta gick i för tidigt"
 
 msgid "The black went in with a foul"
 msgstr "Den svarta gick i med en foul"
+
+msgid "The board is full."
+msgstr "Brädet är fullt."
+
+msgid "The castle"
+msgstr "Slottet"
 
 msgid "The computer is aiming..."
 msgstr "Datorn siktar..."
@@ -1747,11 +2008,29 @@ msgstr "Datorn vinner"
 msgid "The computer's sea"
 msgstr "Datorns hav"
 
+msgid "The demon guards the key!"
+msgstr "Demonen vaktar nyckeln!"
+
+msgid "The game had to be closed because of an error:"
+msgstr ""
+
 msgid "The game is blocked"
 msgstr "Spelet är låst"
 
 msgid "The game is saved when you leave and continues next time."
 msgstr "Spelet sparas när du går ur och fortsätter nästa gång."
+
+msgid "The graveyard"
+msgstr "Kyrkogården"
+
+msgid "The haunted forest"
+msgstr "Spökskogen"
+
+msgid "The long way home"
+msgstr "Den långa vägen hem"
+
+msgid "The next stack"
+msgstr "Nästa stapel"
 
 msgid "The other end of the line"
 msgstr "Radens andra ände"
@@ -1761,6 +2040,12 @@ msgstr "Brickorna som är kvar kan inte tas bort."
 
 msgid "The water round a sunk ship"
 msgstr "Vattnet runt ett sänkt skepp"
+
+msgid "Through and down"
+msgstr "Igenom och ner"
+
+msgid "Throw / start"
+msgstr "Kasta / starta"
 
 #, python-format
 msgid "Tiles in place: %d / %d"
@@ -1782,6 +2067,10 @@ msgstr "Tid: %s"
 
 msgid "Tip: hit the pins just to one side of the front pin, and curve the ball in with a little spin."
 msgstr "Tips: träffa käglorna precis vid sidan av den främsta käglan, och svänga in klotet med lite skruv."
+
+#, python-format
+msgid "To come: %d"
+msgstr "Kommer: %d"
 
 msgid "Total"
 msgstr "Totalt"
@@ -1811,6 +2100,15 @@ msgstr "Sväng höger"
 msgid "Turn the other way"
 msgstr "Vrid åt andra hållet"
 
+msgid "Turn the ring anticlockwise"
+msgstr "Vrid ringen moturs"
+
+msgid "Turn the ring clockwise"
+msgstr "Vrid ringen medurs"
+
+msgid "Turn the rings until every spoke from the middle outwards is one colour. A sign between two rings means they are linked: turning the ring the arrow comes from turns the other one too, green the same way, orange the other way."
+msgstr "Vrid ringarna tills varje eker från mitten och utåt har en färg. Ett tecken mellan två ringar betyder att de är kopplade: vrider du ringen som pilen kommer från vrids den andra också, grönt åt samma håll, orange åt andra hållet."
+
 msgid "Turn the ship"
 msgstr "Vrid skeppet"
 
@@ -1821,17 +2119,29 @@ msgstr "Sväng upp"
 msgid "Turn: %s"
 msgstr "Tur: %s"
 
+msgid "Turning Rings"
+msgstr "Snurrande ringar"
+
 msgid "Turtle"
 msgstr "Sköldpadda"
 
 msgid "Two players"
 msgstr "Två spelare"
 
+msgid "UNO"
+msgstr "Sista kortet"
+
 msgid "UP / DOWN: aim finely"
 msgstr "UPP / NER: sikta fint"
 
+msgid "UP / DOWN: choose a ring"
+msgstr "UPP / NER: välj en ring"
+
 msgid "UP: both flippers"
 msgstr "UPP: båda flipprarna"
+
+msgid "UP: jump (on a ladder: climb)"
+msgstr "UPP: hoppa (vid stege: klättra)"
 
 msgid "UP: jump up and hit the block above"
 msgstr "UPP: hoppa upp och slå i blocket ovanför"
@@ -1848,6 +2158,9 @@ msgstr "Ångra senaste draget"
 msgid "Up"
 msgstr "Upp"
 
+msgid "Up and over"
+msgstr "Upp och över"
+
 msgid "Uphill"
 msgstr "Uppförsbacke"
 
@@ -1857,14 +2170,23 @@ msgstr "Mycket snabb"
 msgid "Walk left"
 msgstr "Gå vänster"
 
+msgid "Walk left (hold down)"
+msgstr "Gå åt vänster (håll in)"
+
 msgid "Walk right"
 msgstr "Gå höger"
+
+msgid "Walk right (hold down)"
+msgstr "Gå åt höger (håll in)"
 
 msgid "Wall"
 msgstr "Mur"
 
-msgid "Walls on / off (starts a new game)"
-msgstr "Väggar på / av (startar ett nytt spel)"
+msgid "Walls / obstacles (starts a new game)"
+msgstr ""
+
+msgid "Walls and obstacles"
+msgstr ""
 
 msgid "Walls: off (go through the edge)"
 msgstr "Väggar: av (gå genom kanten)"
@@ -1933,6 +2255,9 @@ msgstr "GUL: nästa uppgift"
 msgid "YELLOW: start the level again"
 msgstr "GUL: börja om nivån"
 
+msgid "YELLOW: start the puzzle again"
+msgstr "GUL: börja om pusslet"
+
 msgid "Yellow"
 msgstr "Gul"
 
@@ -1944,6 +2269,12 @@ msgstr "Du"
 
 msgid "You (red)"
 msgstr "Du (röd)"
+
+msgid "You brought back all three keys!"
+msgstr "Du tog tillbaka alla tre nycklarna!"
+
+msgid "You finished every level!"
+msgstr "Du klarade alla nivåer!"
 
 msgid "You flew through every level!"
 msgstr "Du flög genom alla nivåer!"
@@ -2110,277 +2441,3 @@ msgstr "gul"
 #, python-format
 msgid "you %d, computer %d"
 msgstr "du %d, datorn %d"
-
-msgid "1 / 2 / 3: jump left / up / right"
-msgstr "1 / 2 / 3: hopp vänster / upp / höger"
-
-msgid "A hit takes your armour, a second hit a life. Find new weapons and armour; the demon at the end of each level has the key."
-msgstr "En träff tar rustningen, en andra träff ett liv. Hitta nya vapen och rustningar; demonen i slutet av varje nivå har nyckeln."
-
-msgid "Armour"
-msgstr "Rustning"
-
-msgid "Crouch / climb down"
-msgstr "Huka / klättra ner"
-
-msgid "DOWN: crouch / climb down"
-msgstr "NER: huka / klättra ner"
-
-msgid "Graveyard Knight"
-msgstr "Kyrkogårdsriddaren"
-
-msgid "Jump / climb up"
-msgstr "Hoppa / klättra upp"
-
-msgid "No armour"
-msgstr "Ingen rustning"
-
-msgid "OK: throw (hold down to keep throwing)"
-msgstr "OK: kasta (håll in för att fortsätta)"
-
-msgid "The castle"
-msgstr "Slottet"
-
-msgid "The demon guards the key!"
-msgstr "Demonen vaktar nyckeln!"
-
-msgid "The graveyard"
-msgstr "Kyrkogården"
-
-msgid "The haunted forest"
-msgstr "Spökskogen"
-
-msgid "Throw / start"
-msgstr "Kasta / starta"
-
-msgid "UP: jump (on a ladder: climb)"
-msgstr "UPP: hoppa (vid stege: klättra)"
-
-msgid "Walk left (hold down)"
-msgstr "Gå åt vänster (håll in)"
-
-msgid "Walk right (hold down)"
-msgstr "Gå åt höger (håll in)"
-
-msgid "You brought back all three keys!"
-msgstr "Du tog tillbaka alla tre nycklarna!"
-
-#, python-format
-msgid "%d of %d home (%d needed)"
-msgstr "%d av %d hemma (%d behövdes)"
-
-msgid "A wall in the way"
-msgstr "En vägg i vägen"
-
-msgid "All together"
-msgstr "Alla tillsammans"
-
-msgid "Arrows: move the pointer, OK: give the job, 1-8 or CH+ / CH-: choose the job"
-msgstr "Pilar: flytta pekaren, OK: ge jobbet, 1-8 eller CH+ / CH-: välj jobb"
-
-msgid "BLUE: blow them all up (press twice)"
-msgstr "BLÅ: spräng alla (tryck två gånger)"
-
-msgid "Basher"
-msgstr "Bankare"
-
-msgid "Blocker"
-msgstr "Stoppare"
-
-msgid "Blow them all up (press twice)"
-msgstr "Spräng alla (tryck två gånger)"
-
-msgid "Bomb the ledge"
-msgstr "Spräng avsatsen"
-
-msgid "Bomber"
-msgstr "Bombare"
-
-#, python-format
-msgid "Bring %d of %d home"
-msgstr "Ta hem %d av %d"
-
-msgid "Builder"
-msgstr "Byggare"
-
-msgid "Climber"
-msgstr "Klättrare"
-
-msgid "Dig down"
-msgstr "Gräv neråt"
-
-msgid "Digger"
-msgstr "Grävare"
-
-msgid "Down the hill"
-msgstr "Nerför backen"
-
-msgid "Fast forward"
-msgstr "Snabbspolning"
-
-msgid "Floater"
-msgstr "Svävare"
-
-msgid "GREEN: fast forward"
-msgstr "GRÖN: snabbspolning"
-
-msgid "Give the job to the wanderer under the pointer / start"
-msgstr "Ge jobbet till vandraren under pekaren / starta"
-
-msgid "Little Wanderers"
-msgstr "Små vandrare"
-
-msgid "Mind the gap"
-msgstr "Se upp för gapet"
-
-msgid "Miner"
-msgstr "Gruvarbetare"
-
-msgid "Move the pointer (hold down)"
-msgstr "Flytta pekaren (håll in)"
-
-msgid "Not enough this time."
-msgstr "Inte tillräckligt den här gången."
-
-#, python-format
-msgid "Out: %d   Home: %d / %d"
-msgstr "Ute: %d   Hemma: %d / %d"
-
-msgid "Press BLUE again to blow them all up"
-msgstr "Tryck BLÅ igen för att spränga alla"
-
-msgid "Press OK to play it again"
-msgstr "Tryck OK för att spela igen"
-
-msgid "Press OK to try again"
-msgstr "Tryck OK för att försöka igen"
-
-msgid "Steel and bricks"
-msgstr "Stål och tegel"
-
-msgid "Steel steps"
-msgstr "Stålsteg"
-
-msgid "Stop right there"
-msgstr "Stanna där"
-
-msgid "The long way home"
-msgstr "Den långa vägen hem"
-
-msgid "Through and down"
-msgstr "Igenom och ner"
-
-#, python-format
-msgid "To come: %d"
-msgstr "Kommer: %d"
-
-msgid "Up and over"
-msgstr "Upp och över"
-
-msgid "You finished every level!"
-msgstr "Du klarade alla nivåer!"
-
-#, python-format
-msgid "%d rings, %d beads, %d colours"
-msgstr "%d ringar, %d pärlor, %d färger"
-
-#, python-format
-msgid "(scrambled with %d)"
-msgstr "(blandat med %d)"
-
-msgid "A new puzzle"
-msgstr "Ett nytt pussel"
-
-msgid "BLUE: a new puzzle"
-msgstr "BLÅ: ett nytt pussel"
-
-msgid "LEFT / RIGHT: turn it"
-msgstr "VÄNSTER / HÖGER: vrid den"
-
-msgid "Next ring inwards"
-msgstr "Nästa ring inåt"
-
-msgid "Next ring outwards"
-msgstr "Nästa ring utåt"
-
-msgid "OK: next puzzle when solved"
-msgstr "OK: nästa pussel när det är löst"
-
-#, python-format
-msgid "Solved in %d moves!"
-msgstr "Löst på %d drag!"
-
-msgid "Start the puzzle again"
-msgstr "Börja om pusslet"
-
-msgid "Turn the ring anticlockwise"
-msgstr "Vrid ringen moturs"
-
-msgid "Turn the ring clockwise"
-msgstr "Vrid ringen medurs"
-
-msgid "Turn the rings until every spoke from the middle outwards is one colour. A sign between two rings means they are linked: turning the ring the arrow comes from turns the other one too, green the same way, orange the other way."
-msgstr "Vrid ringarna tills varje eker från mitten och utåt har en färg. Ett tecken mellan två ringar betyder att de är kopplade: vrider du ringen som pilen kommer från vrids den andra också, grönt åt samma håll, orange åt andra hållet."
-
-msgid "Turning Rings"
-msgstr "Snurrande ringar"
-
-msgid "UP / DOWN: choose a ring"
-msgstr "UPP / NER: välj en ring"
-
-msgid "YELLOW: start the puzzle again"
-msgstr "GUL: börja om pusslet"
-
-msgid "BLUE: choose the level"
-msgstr "BLÅ: välj nivå"
-
-msgid "Choose the level"
-msgstr "Välj nivå"
-
-#, python-format
-msgid "LEFT / RIGHT: choose the level (1-%d)"
-msgstr "VÄNSTER / HÖGER: välj nivå (1-%d)"
-
-msgid "MENU: choose the level"
-msgstr "MENU: välj nivå"
-
-msgid "Press OK to go on"
-msgstr "Tryck OK för att fortsätta"
-
-#, python-format
-msgid "%d colours, %d places"
-msgstr "%d färger, %d platser"
-
-msgid "1 / 2 / 3: choose a stack"
-msgstr "1 / 2 / 3: välj en stapel"
-
-msgid "Arrows: move on the board"
-msgstr "Pilar: flytta på brädet"
-
-msgid "Choose a stack"
-msgstr "Välj en stapel"
-
-#, python-format
-msgid "Cleared: %d / %d"
-msgstr "Rensade: %d / %d"
-
-msgid "GREEN: the next stack"
-msgstr "GRÖN: nästa stapel"
-
-msgid "Hex Stacks"
-msgstr "Hexagonstaplar"
-
-msgid "OK: put the stack down"
-msgstr "OK: lägg ner stapeln"
-
-msgid "Put the stack down / start"
-msgstr "Lägg ner stapeln / starta"
-
-msgid "Put the stacks on empty places. Stacks side by side with the same colour on top slide together, and ten tiles of one colour on top are cleared. Clear enough tiles before the board is full."
-msgstr "Lägg staplarna på tomma platser. Staplar bredvid varandra med samma färg överst glider ihop, och tio brickor av en färg överst försvinner. Rensa tillräckligt många brickor innan brädet är fullt."
-
-msgid "The board is full."
-msgstr "Brädet är fullt."
-
-msgid "The next stack"
-msgstr "Nästa stapel"

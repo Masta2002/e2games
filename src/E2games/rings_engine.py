@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Turning Rings: rings inside rings, each with a circle of coloured
 # beads.  Turn the rings until every spoke from the middle outwards is one
@@ -19,7 +18,7 @@ def level_setup(level):
 	return rings, segments, colours, links, moves
 
 
-class Game(object):
+class Game:
 	PLAY, SOLVED = "play", "solved"
 
 	def __init__(self, level=1, seed=None):

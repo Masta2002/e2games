@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Last Card: a shedding card game with colours and numbers.
 # Get rid of all your cards first; match the top card by colour or by symbol.
@@ -32,7 +31,7 @@ def value(card):
 	return POINTS.get(k, int(k) if k.isdigit() else 0)
 
 
-class Game(object):
+class Game:
 	"""Player 0 is the person; players 1.. are the computer."""
 	PLAY, COLOUR, ROUND_OVER, MATCH_OVER = "play", "colour", "round", "match"
 
@@ -208,7 +207,7 @@ class Game(object):
 
 	# ---- computer ---------------------------------------------------------
 	def best_colour(self, hand):
-		counts = dict((c, 0) for c in COLOURS)
+		counts = dict.fromkeys(COLOURS, 0)
 		for c in hand:
 			if c[0] in counts:
 				counts[c[0]] += 1 + (1 if c[1] in ACTIONS else 0)

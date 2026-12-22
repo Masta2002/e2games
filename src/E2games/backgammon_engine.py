@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - backgammon rules and computer player.
 # Pure Python, no Enigma2 imports, so it can be tested on any machine.
@@ -27,7 +26,7 @@ def rel_point(p, side):
 	return p if side == WHITE else 25 - p
 
 
-class Position(object):
+class Position:
 	def __init__(self):
 		self.points = [0] * 26
 		for p, n in START.items():
@@ -247,7 +246,7 @@ def best_sequence(pos, side, dice, level=1, rng=None):
 	return best
 
 
-class Game(object):
+class Game:
 	"""A match: the player is WHITE; BLACK is the computer or player two."""
 	OPENING, ROLL, MOVE, OVER = "opening", "roll", "move", "over"
 
@@ -267,7 +266,6 @@ class Game(object):
 		self.state = self.OPENING
 		self.winner = None
 		self.points_won = 0
-		self.opening_dice = None
 
 	def computer_turn(self):
 		return not self.two_players and self.turn == BLACK and self.state in (self.ROLL, self.MOVE)
@@ -278,7 +276,6 @@ class Game(object):
 			a, b = self.rng.randint(1, 6), self.rng.randint(1, 6)
 			if a != b:
 				break
-		self.opening_dice = (a, b)
 		self.turn = WHITE if a > b else BLACK
 		self.start_turn((a, b))
 

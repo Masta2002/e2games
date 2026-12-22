@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Connect Dots screen (Enigma2 front end for dots_engine).
-import json
+# E2games - Flow Free screen (Enigma2 front end for dots_engine).
 
-from enigma import ePoint, gRGB
+from enigma import gRGB
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -12,11 +10,14 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import dots_engine as de
 from . import gamesave
+from . import guard
+from .storage import loadSettings, saveSettings
 
 BOARD = 640                   # tools/make_dots.py
 BOARD_X, BOARD_Y = 140, 40
@@ -26,36 +27,20 @@ LINE = 0.34                   # line thickness, part of a square
 SAVE_FILE = "/etc/enigma2/e2games_dots.json"
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
 def openDots(session, size=None):
 	"""Open the game; another grid size needs a new screen, so the screen
 	closes with the size and is opened again."""
 	def closed(*result):
 		if result and result[0] is not None:
-			openDots(session, result[0])
+			guard.startGame(session, lambda session: openDots(session, result[0]), "dots")
 	session.openWithCallback(closed, E2Dots, size)
 
 
-class E2Dots(Screen, HelpableScreen):
+class E2Dots(Drawing, Screen, HelpableScreen):
 	def __init__(self, session, size=None):
 		self.colorKeys = {"red": _("RED: take a line away"), "green": _("GREEN: grid size"),
 			"yellow": _("YELLOW: next puzzle"), "blue": _("BLUE: hint")}
-		data = loadSettings()
+		data = loadSettings(SAVE_FILE)
 		self.progress = dict(data.get("progress", {}))   # size -> next puzzle number
 		self.solvedCount = dict(data.get("solved", {}))
 		if size is None:
@@ -122,13 +107,13 @@ class E2Dots(Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Connect Dots"))
+		self.setTitle("E2games - " + _("Flow Free"))
 
 		for name in self.boxNames + ["message", "messageBack", "title", "puzzle", "info", "helpCaption"]:
 			self[name] = Label("")
 		for name in self.dotNames + ["cursor"]:
 			self[name] = Pixmap()
-		self["title"].setText(_("Connect Dots"))
+		self["title"].setText(_("Flow Free"))
 		self["helpCaption"].setText(_("Controls"))
 		self["help"] = Label("\n".join((
 			_("Arrows: move"),
@@ -166,7 +151,6 @@ class E2Dots(Screen, HelpableScreen):
 		else:
 			self.game = de.Game(size, int(self.progress.get(str(size), 0)))
 		self.counted = False
-		self.pixmaps = {}
 		self.drawn = {}
 		self.onLayoutFinish.append(self.gameStart)
 		self.onClose.append(self.store)
@@ -174,18 +158,13 @@ class E2Dots(Screen, HelpableScreen):
 	def px(self, x):
 		return int(round(x * self.dotScale))
 
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
-
 	def gameStart(self):
 		for name in self.boxNames + self.dotNames + ["cursor", "message", "messageBack"]:
 			self[name].hide()
 		self.draw()
 
 	def store(self):
-		saveSettings({"size": self.size, "progress": self.progress, "solved": self.solvedCount})
+		saveSettings(SAVE_FILE, {"size": self.size, "progress": self.progress, "solved": self.solvedCount})
 		game = self.game
 		name = "dots%d" % self.size
 		if game.state == game.PLAY and (any(game.paths) or game.hints):
@@ -241,25 +220,6 @@ class E2Dots(Screen, HelpableScreen):
 			self.store()
 
 	# ---- drawing --------------------------------------------------------
-	def place(self, name, key, x=None, y=None):
-		pos = None if x is None else (self.px(x), self.px(y))
-		# a hidden widget has no place: it must be moved again when it is shown
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] != key:
-			widget.instance.setPixmap(self.pic(key))
-		if old is None or old[0] is None:
-			widget.show()
-
 	def paint(self, name, colour):
 		"""Show a line box in a colour (None hides it)."""
 		old = self.drawn.get(name)
@@ -273,11 +233,6 @@ class E2Dots(Screen, HelpableScreen):
 		widget.instance.setBackgroundColor(gRGB(int(de.COLOURS[colour][1:], 16)))
 		if old is None:
 			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
 
 	def draw(self):
 		game = self.game

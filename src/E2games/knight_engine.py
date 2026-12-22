@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Graveyard Knight: a knight in armour fights his way through a
 # graveyard, a haunted forest and a castle.  Original rules, levels and
@@ -120,7 +119,7 @@ def solids(rm):
 	return out
 
 
-class Shot(object):
+class Shot:
 	"""A thrown weapon or a fireball."""
 	__slots__ = ("kind", "x", "y", "vx", "vy", "life", "spin", "id")
 
@@ -141,7 +140,7 @@ class Shot(object):
 		return "%s_%s" % (self.kind, "r" if self.vx > 0 else "l")
 
 
-class Enemy(object):
+class Enemy:
 	__slots__ = ("kind", "x", "y", "vx", "vy", "hp", "t", "state", "base", "id", "face", "cool", "hit")
 
 	def __init__(self, kind, x, y, ident, hp=1):
@@ -189,7 +188,7 @@ class Enemy(object):
 		return self.x - w / 2.0, self.y - h
 
 
-class Item(object):
+class Item:
 	__slots__ = ("kind", "x", "y", "vy", "life", "id")
 
 	def __init__(self, kind, x, y, ident):
@@ -198,7 +197,7 @@ class Item(object):
 		self.life = 9.0 if kind != "key" else 1e9
 
 
-class Puff(object):
+class Puff:
 	__slots__ = ("x", "y", "t", "id")
 
 	def __init__(self, x, y, ident):
@@ -209,7 +208,7 @@ def overlap(a, b):
 	return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
-class Game(object):
+class Game:
 	TITLE, PLAY, DYING, CLEARED, OVER, WON = "title", "play", "dying", "cleared", "over", "won"
 
 	def __init__(self, highscore=0, reached=0, rng=None):
@@ -304,7 +303,6 @@ class Game(object):
 			self.boss.state = "hover"
 			self.boss.cool = 2.0
 			self.enemies.append(self.boss)
-			self.boss_hp = hp
 
 	def theme(self):
 		return LEVELS[self.level]["theme"]

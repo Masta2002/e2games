@@ -8,7 +8,7 @@ import sys
 from collections import deque
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
-import maze_engine as me  # noqa: E402
+import maze_engine as me
 
 WALK = ".o PE"
 
@@ -26,7 +26,8 @@ for layout in me.MAZES:
 		for dc, dr in me.DIRS.values():
 			t = ((c + dc) % me.COLS, r + dr)
 			if 0 <= t[1] < me.ROWS and layout[t[1]][t[0]] in WALK and t not in seen:
-				seen.add(t); todo.append(t)
+				seen.add(t)
+				todo.append(t)
 	assert len(seen) == len(cells)
 	assert sum(r.count("P") for r in layout) == 1 and sum(r.count("E") for r in layout) == 1
 	assert sum(r.count("o") for r in layout) == 4
@@ -37,19 +38,25 @@ for layout in me.MAZES:
 # ---- basic rules -----------------------------------------------------------
 G = me.Maze(rng=random.Random(1))
 assert G.state == G.READY and G.lives == me.LIVES and G.total == len(G.crumbs)
-G.update(me.READY_TIME + 0.01); assert G.state == G.PLAY
+G.update(me.READY_TIME + 0.01)
+assert G.state == G.PLAY
 start = G.mouse.tile
 G.update(0.5)
 assert G.mouse.pos[0] < start[0] and G.score > 0, (G.mouse.pos, G.score)
 # reversing is immediate
-x0 = G.mouse.pos[0]; G.steer("right"); G.update(0.1); assert G.mouse.pos[0] > x0
+x0 = G.mouse.pos[0]
+G.steer("right")
+G.update(0.1)
+assert G.mouse.pos[0] > x0
 # a wall stops the mouse at a tile centre
-G.steer("down"); G.update(3.0)
+G.steer("down")
+G.update(3.0)
 assert G.mouse.dir is None or G.open_for_mouse(G.mouse.next_tile())
 assert abs(G.mouse.pos[0] - round(G.mouse.pos[0])) < 1e-6 or abs(G.mouse.pos[1] - round(G.mouse.pos[1])) < 1e-6
 
 # big cheese frightens the cats, catching them scores 200, 400, ...
-G = me.Maze(rng=random.Random(2)); G.state = G.PLAY
+G = me.Maze(rng=random.Random(2))
+G.state = G.PLAY
 for cat in G.cats:
 	cat.state, cat.free_pos, cat.p = "out", None, 0.0
 G.frighten()
@@ -61,13 +68,22 @@ for i, cat in enumerate(G.cats[:2]):
 	assert cat.state == "eyes"
 assert G.score == 600, G.score
 # an unfrightened cat catches the mouse; a life is lost after the animation
-G.cats[2].frightened = False; G.cats[2].tile = m.tile; G.cats[2].p = 0.0; G.collide()
+G.cats[2].frightened = False
+G.cats[2].tile = m.tile
+G.cats[2].p = 0.0
+G.collide()
 assert G.state == G.DYING
-G.update(me.DYING_TIME + 0.01); assert G.lives == me.LIVES - 1 and G.state == G.READY
+G.update(me.DYING_TIME + 0.01)
+assert G.lives == me.LIVES - 1 and G.state == G.READY
 
 # eyes go home and come out again
-G = me.Maze(rng=random.Random(3)); G.state = G.PLAY
-cat = G.cats[0]; cat.state = "eyes"; cat.tile = (1, 1); cat.dir = "right"; cat.p = 0.0
+G = me.Maze(rng=random.Random(3))
+G.state = G.PLAY
+cat = G.cats[0]
+cat.state = "eyes"
+cat.tile = (1, 1)
+cat.dir = "right"
+cat.p = 0.0
 G.mouse.tile = (1, 20)
 for i in range(400):
 	G.move_cat(cat, 0.03)
@@ -76,7 +92,9 @@ for i in range(400):
 assert cat.state == "out" and not cat.frightened and cat.tile == G.exit, cat.state
 
 # extra life
-G = me.Maze(); G.add(me.EXTRA_LIFE); assert G.lives == me.LIVES + 1
+G = me.Maze()
+G.add(me.EXTRA_LIFE)
+assert G.lives == me.LIVES + 1
 
 # ---- bot: walk to the nearest crumb away from cats --------------------------
 

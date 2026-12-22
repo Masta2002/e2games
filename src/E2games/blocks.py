@@ -1,11 +1,6 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - falling blocks screen (Enigma2 front end for blocks_engine).
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+from time import monotonic
 
 from enigma import eActionMap, ePoint, eTimer
 
@@ -16,11 +11,14 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
+from .registry import groupName
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import blocks_engine as be
 from . import gamesave
+from .storage import readNumber, writeNumber
 
 CELL = 32
 BORDER = 8                    # see tools/make_blocks.py
@@ -41,22 +39,6 @@ KEYS_DROP = (352, 28)         # OK, ENTER
 KEY_RED, KEY_GREEN = 398, 399
 
 
-def readNumber(path, default=0):
-	try:
-		with open(path) as f:
-			return int(f.read().strip())
-	except Exception:
-		return default
-
-
-def writeNumber(path, value):
-	try:
-		with open(path, "w") as f:
-			f.write("%d\n" % value)
-	except Exception:
-		pass
-
-
 def previewCells(piece):
 	"""Cells of a piece in spawn orientation, centred in a box (x, y offsets)."""
 	cells = be.cells_of(piece, 0)
@@ -69,7 +51,7 @@ def previewCells(piece):
 	return [(ox + c * CELL, oy + r * CELL) for r, c in cells]
 
 
-class E2Blocks(Screen, HelpableScreen):
+class E2Blocks(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: turn the other way"), "green": _("GREEN: hold the piece for later"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: pause")}
 		scale, res = screenScale()
@@ -127,12 +109,12 @@ class E2Blocks(Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Blocks"))
+		self.setTitle("E2games - " + _("Tetris"))
 
 		for name in self.cellNames:
 			self[name] = Pixmap()
-		self["title"] = Label("E2games")
-		self["game"] = Label(_("Blocks"))
+		self["title"] = Label(_("Tetris"))
+		self["game"] = Label(groupName("blocks"))
 		self["scoreCaption"] = Label(_("Score"))
 		self["score"] = Label("0")
 		self["highCaption"] = Label(_("High score"))
@@ -332,11 +314,6 @@ class E2Blocks(Screen, HelpableScreen):
 			widget.instance.setPixmap(self.pixmaps[key])
 		if old is None or old[0] is None:
 			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
 
 	def draw(self):
 		game = self.game

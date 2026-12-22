@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - bubble shooter rules.
 # Pure Python, no Enigma2 imports, so it can be tested on any machine.
@@ -36,7 +35,7 @@ def level_setup(level):
 	return min(4 + level, 9), min(3 + level, COLORS), max(3, 8 - level)
 
 
-class BubbleShooter(object):
+class BubbleShooter:
 	PLAY, CLEARED, OVER = 0, 1, 2
 
 	def __init__(self, rng=None, highscore=0):
@@ -199,7 +198,7 @@ class BubbleShooter(object):
 				if best_d is None or d < best_d:
 					best, best_d = (r, c), d
 		if best is None:          # should not happen; fall back to any free cell nearby
-			for r in range(0, row + 3):
+			for r in range(row + 3):
 				for c in range(COLS):
 					if self.valid(r, c) and (r, c) not in self.grid:
 						cx, cy = self.cell_xy(r, c)
@@ -249,7 +248,7 @@ class BubbleShooter(object):
 			self.next = self.rng.choice(colors)
 
 	def _push_row(self):
-		self.grid = dict(((r + 1, c), v) for (r, c), v in self.grid.items())
+		self.grid = {(r + 1, c): v for (r, c), v in self.grid.items()}
 		self.parity ^= 1
 		colors = self.present_colors() or list(range(self.colors))
 		for c in range(COLS):
@@ -259,7 +258,7 @@ class BubbleShooter(object):
 
 	def _group(self, cell):
 		color = self.grid[cell]
-		seen = set([cell])
+		seen = {cell}
 		todo = [cell]
 		while todo:
 			for n in self.neighbours(*todo.pop()):
@@ -269,7 +268,7 @@ class BubbleShooter(object):
 		return seen
 
 	def _floating(self):
-		seen = set(c for c in self.grid if c[0] == 0)
+		seen = {c for c in self.grid if c[0] == 0}
 		todo = list(seen)
 		while todo:
 			for n in self.neighbours(*todo.pop()):

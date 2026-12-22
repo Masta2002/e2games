@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Minefield rules: a safe first square, flood opening, marking, opening around
 # a number, winning and losing; a simple solver plays many games.
-import os, random, sys, time
+import os
+import random
+import sys
+import time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import sweeper_engine as se
 
@@ -52,6 +55,8 @@ c = [x for x in [(x, y) for y in range(9) for x in range(9)] if x not in g.opene
 assert g.flag(c) and c in g.flags and g.mines_left() == 9
 assert g.open(c) == []                # a marked square is not opened
 assert g.flag(c) and c not in g.flags
-g.tick(5); assert g.seconds == 5
-g.new_game(2); assert (g.w, g.h) == (24, 14) and g.state == g.READY and g.seconds == 0
+g.tick(5)
+assert g.seconds == 5
+g.new_game(2)
+assert (g.w, g.h) == (24, 14) and g.state == g.READY and g.seconds == 0
 print("minefield engine ok (%d won, %d lost, %.1f s)" % (wins, losses, time.time() - start))

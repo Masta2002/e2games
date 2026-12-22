@@ -19,7 +19,6 @@ SS = 3
 GAP = 6
 TILE = {3: 190, 4: 142, 5: 112}          # src/E2games/slide.py uses the same numbers
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-PICTURES = ("lake", "balloons")
 
 
 def inner(n):

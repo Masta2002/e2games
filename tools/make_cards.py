@@ -9,6 +9,9 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+if not os.path.exists(FONT):
+	import matplotlib             # brings the same fonts on any computer
+	FONT = os.path.join(matplotlib.get_data_path(), "fonts", "ttf", "DejaVuSans-Bold.ttf")
 SS = 4
 CW, CH = 100, 140            # card size on a 1280x720 screen
 SUITS = "♠♥♦♣"   # spades, hearts, diamonds, clubs

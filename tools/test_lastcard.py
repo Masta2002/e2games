@@ -6,7 +6,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
-import lastcard_engine as le  # noqa: E402
+import lastcard_engine as le
 
 D = le.deck()
 assert len(D) == 108 and D.count(("w", "wild")) == 4 and D.count(("r", "0")) == 1 and D.count(("b", "7")) == 2
@@ -50,13 +50,15 @@ assert g.play(0) and g.turn == 2 and len(g.hands[1]) == 5
 # wild: choose the colour, then the next player
 setup(g, ("r", "5"), hands=[[("w", "wild4"), ("g", "1")], [("b", "1")] * 3, [("b", "1")] * 3, [("b", "1")] * 3])
 assert g.play(0) and g.state == g.COLOUR and g.turn == 0
-g.choose_colour("y"); assert g.colour == "y" and g.turn == 2 and len(g.hands[1]) == 7
+g.choose_colour("y")
+assert g.colour == "y" and g.turn == 2 and len(g.hands[1]) == 7
 # drawing: a playable card may be played or kept
 setup(g, ("r", "5"), hands=[[("b", "1")], [("b", "1")] * 3, [("b", "1")] * 3, [("b", "1")] * 3])
 g.pile.append(("r", "9"))
 assert g.draw() and g.options() == [1]
 assert not g.play(0)
-g.pass_turn(); assert g.turn == 1 and len(g.hands[0]) == 2
+g.pass_turn()
+assert g.turn == 1 and len(g.hands[0]) == 2
 setup(g, ("r", "5"), hands=[[("b", "1")], [("b", "1")] * 3, [("b", "1")] * 3, [("b", "1")] * 3])
 g.pile.append(("g", "8"))
 assert not g.draw() and g.turn == 1

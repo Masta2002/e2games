@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - 2048 rules.
 # Pure Python, no Enigma2 imports, so it can be tested on any machine.
@@ -19,6 +18,7 @@ BOARD = SIZE * TILE + (SIZE + 1) * GAP
 def cell_origin(i):
 	"""Top-left corner of cell i inside the board image."""
 	return (GAP + (i % SIZE) * (TILE + GAP), GAP + (i // SIZE) * (TILE + GAP))
+
 
 # for each direction: the lines of cell indices, first index = the wall the tiles move to
 LINES = {
@@ -62,7 +62,7 @@ def slide(board, direction):
 	return new, points, moves, merged
 
 
-class Game2048(object):
+class Game2048:
 	def __init__(self, rng=None, best=0):
 		self.rng = rng or random.Random()
 		self.best = best
@@ -72,7 +72,6 @@ class Game2048(object):
 		self.reached = False      # the goal tile has been made
 		self.keep_going = False   # the player chose to continue after the goal
 		self.undo_state = None
-		self.last_spawn = None
 
 	def new_game(self):
 		self.board = [0] * CELLS
@@ -87,11 +86,9 @@ class Game2048(object):
 	def spawn(self):
 		empty = [i for i in range(CELLS) if not self.board[i]]
 		if not empty:
-			self.last_spawn = None
 			return None
 		i = self.rng.choice(empty)
 		self.board[i] = 4 if self.rng.random() < FOUR_CHANCE else 2
-		self.last_spawn = i
 		return i
 
 	def can_move(self):
@@ -144,7 +141,6 @@ class Game2048(object):
 		self.board, self.score, self.moves, self.reached = self.undo_state
 		self.board = list(self.board)
 		self.undo_state = None
-		self.last_spawn = None
 		return True
 
 	# ---- saving -----------------------------------------------------------
@@ -162,6 +158,5 @@ class Game2048(object):
 		self.reached = bool(data.get("reached", False))
 		self.keep_going = bool(data.get("keep_going", False))
 		self.undo_state = None
-		self.last_spawn = None
 		if self.score > self.best:
 			self.best = self.score

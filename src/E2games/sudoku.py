@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - sudoku screen (Enigma2 front end for sudoku_engine).
 import json
@@ -13,10 +12,13 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
+from .registry import groupName
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import sudoku_engine as se
+from .storage import saveSettings, write
 
 BOARD_X = (1280 - se.BOARD) // 2
 BOARD_Y = (720 - se.BOARD) // 2
@@ -47,14 +49,10 @@ def loadBest():
 
 
 def saveBest(best):
-	try:
-		with open(BEST_FILE, "w") as f:
-			f.write("%d %d %d\n" % tuple(best))
-	except Exception:
-		pass
+	write(BEST_FILE, "%d %d %d\n" % tuple(best))
 
 
-class E2Sudoku(Screen, HelpableScreen):
+class E2Sudoku(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: undo"), "green": _("GREEN: hint"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: difficulty of the next game")}
 		scale, res = screenScale()
@@ -103,8 +101,8 @@ class E2Sudoku(Screen, HelpableScreen):
 		for i in range(81):
 			self["n%d" % i] = Pixmap()
 		self["cursor"] = Pixmap()
-		self["title"] = Label("E2games")
-		self["game"] = Label(_("Sudoku"))
+		self["title"] = Label(_("Sudoku"))
+		self["game"] = Label(groupName("sudoku"))
 		self["levelCaption"] = Label(_("Difficulty"))
 		self["level"] = Label("")
 		self["timeCaption"] = Label(_("Time"))
@@ -129,8 +127,6 @@ class E2Sudoku(Screen, HelpableScreen):
 			"",
 			_("An unfinished game is saved and continues next time."))))
 		keyLabels(self, self.colorKeys)
-
-
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {
 			"ok": (self.keyOk, _("Next number in the cell")),
@@ -202,8 +198,7 @@ class E2Sudoku(Screen, HelpableScreen):
 				if os.path.exists(SAVE_FILE):
 					os.remove(SAVE_FILE)
 			else:
-				with open(SAVE_FILE, "w") as f:
-					json.dump(self.puzzle.to_dict(), f)
+				saveSettings(SAVE_FILE, self.puzzle.to_dict())
 		except Exception as err:
 			print("[E2games] sudoku save error: %s" % err)
 
@@ -286,11 +281,6 @@ class E2Sudoku(Screen, HelpableScreen):
 		self.draw()
 
 	# ---- drawing --------------------------------------------------------
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
 	def draw(self):
 		puzzle = self.puzzle
 		values = puzzle.values

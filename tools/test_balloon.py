@@ -4,9 +4,10 @@
 # automatic pilot gets through them all.
 import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
-import balloon_engine as be  # noqa: E402
+import balloon_engine as be
 
 
 def blocked(level, x, y):
@@ -29,7 +30,7 @@ def check_passable(n):
 	heights = range(int(theme["top"]), int(theme["floor"] - be.BALLOON_H) + 1, 4)
 	prev = None
 	for x in range(0, level.length + 100, 8):
-		free = set(y for y in heights if not blocked(level, x, y))
+		free = {y for y in heights if not blocked(level, x, y)}
 		assert free, (n, x)
 		if prev is not None:
 			# moving 8 pixels on, the balloon climbs or sinks at most ~20 pixels
@@ -38,8 +39,9 @@ def check_passable(n):
 	return level
 
 
-class Ghost(object):
+class Ghost:
 	"""Where a thing will be after tau seconds."""
+
 	def __init__(self, t, game, tau):
 		self.hits = t.hits
 		self.x = t.x - t.vx * tau
@@ -144,8 +146,10 @@ def main():
 			break
 	assert g.state == g.PLAY and g.safe > 0
 	results = []
-	for speed in range(len(be.SPEEDS)):
-		game, crashes, coins = fly_all(speed)
+	speeds = range(len(be.SPEEDS))
+	with ProcessPoolExecutor(len(speeds)) as pool:
+		flights = list(pool.map(fly_all, speeds))
+	for speed, (game, crashes, coins) in enumerate(flights):
 		assert game.state == game.WON, (speed, game.number, crashes)
 		results.append("%d: %d crashes, %d/%d coins, score %d" % (speed, crashes, coins, total, game.score))
 	print("balloon engine ok - " + "; ".join(results))

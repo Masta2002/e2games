@@ -7,7 +7,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
-import bowling_engine as be  # noqa: E402
+import bowling_engine as be
 
 # ---- scoring -------------------------------------------------------------------
 assert be.scores([10] * 12)[-1] == 300
@@ -18,7 +18,7 @@ assert be.scores([10, 3]) == [None, None]    # a strike waits for two more balls
 assert be.scores([10, 3, 4]) == [17, 24]
 assert be.scores([7, 3]) == [None]
 assert be.marks([10, 7, 3, 0, 5]) == [["", "X"], ["7", "/"], ["-", "5"]]
-assert be.marks([0] * 18 + [10, 7, 3]) [-1] == ["X", "7", "/"]
+assert be.marks([0] * 18 + [10, 7, 3])[-1] == ["X", "7", "/"]
 assert be.marks([0] * 18 + [10, 10, 10])[-1] == ["X", "X", "X"]
 assert be.marks([0] * 18 + [6, 4, 10])[-1] == ["6", "/", "X"]
 
@@ -46,20 +46,29 @@ def roll(G, n):
 
 
 for i in range(9):
-	roll(G, 3); roll(G, 4)
+	roll(G, 3)
+	roll(G, 4)
 assert G.frame == 9 and G.state == G.AIM
-roll(G, 3); roll(G, 4); assert G.state == G.OVER and G.total() == 70
+roll(G, 3)
+roll(G, 4)
+assert G.state == G.OVER and G.total() == 70
 G = be.Game()
 for i in range(18):
 	roll(G, 0)
-roll(G, 4); roll(G, 6); assert G.state == G.AIM and len(G.standing) == 10
-roll(G, 5); assert G.state == G.OVER and G.total() == 15
+roll(G, 4)
+roll(G, 6)
+assert G.state == G.AIM and len(G.standing) == 10
+roll(G, 5)
+assert G.state == G.OVER and G.total() == 15
 G = be.Game()
 for i in range(18):
 	roll(G, 0)
-roll(G, 10); assert len(G.standing) == 10
-roll(G, 7); assert len(G.standing) == 3
-roll(G, 3); assert G.state == G.OVER and G.total() == 20
+roll(G, 10)
+assert len(G.standing) == 10
+roll(G, 7)
+assert len(G.standing) == 3
+roll(G, 3)
+assert G.state == G.OVER and G.total() == 20
 
 # ---- physics ------------------------------------------------------------------
 assert len(be.PIN_SPOTS) == 10 and be.PIN_SPOTS[0] == (0.0, be.HEAD_PIN)
@@ -100,6 +109,7 @@ assert abs(x_oil - 0.3) < 0.02 and L.ball["x"] < x_oil - 0.1
 L = throw(-0.15, standing=[3, 6])
 assert all(L.pins[i].gone for i in (0, 1, 2, 4, 5, 7, 8, 9))
 # angles and power are limited
-L = be.Lane(); L.throw(9, 30, 0, 5)
+L = be.Lane()
+L.throw(9, 30, 0, 5)
 assert abs(L.ball["x"]) < be.LANE_HALF and math.hypot(L.ball["vx"], L.ball["vy"]) <= be.MAX_SPEED + 1e-9
 print("bowling engine ok, pocket %.1f edge %.1f strikes %d/20" % (pocket, edge, strikes))

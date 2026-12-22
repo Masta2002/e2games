@@ -8,7 +8,7 @@ import sys
 from collections import deque
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
-import minigolf_engine as mg  # noqa: E402
+import minigolf_engine as mg
 
 CELL = 8
 

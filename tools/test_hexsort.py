@@ -2,7 +2,10 @@
 # Hex Stacks: tiles are never lost or made, after every move no two
 # neighbouring stacks have the same colour on top and no stack has ten of a
 # colour on top; levels, clearing and the end of the game.
-import os, random, sys, time
+import os
+import random
+import sys
+import time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import hexsort_engine as he
 
@@ -10,11 +13,12 @@ start = time.time()
 for b in he.BOARDS:
 	cells = he.cells_of(b)
 	# every board is one piece
-	seen, todo = set([cells[0]]), [cells[0]]
+	seen, todo = {cells[0]}, [cells[0]]
 	while todo:
 		for n in he.neighbours(todo.pop()):
 			if n in cells and n not in seen:
-				seen.add(n); todo.append(n)
+				seen.add(n)
+				todo.append(n)
 	assert len(seen) == len(cells)
 assert sorted(he.neighbours((2, 3))) == sorted([(2, 2), (2, 4), (1, 2), (1, 3), (3, 2), (3, 3)])
 assert sorted(he.neighbours((1, 3))) == sorted([(1, 2), (1, 4), (0, 3), (0, 4), (2, 3), (2, 4)])
@@ -65,6 +69,8 @@ steps = g.place(b)
 assert [w for w, d, s in steps] == ["move", "clear"] and g.stacks[a] == [1] and g.stacks[b] == [2] and g.cleared == 10
 # the cursor goes round the board
 g.cursor = (2, 1)
-g.move(0, -1); assert g.cursor == (2, 5)
-g.move(-1, 0); assert g.cursor[0] == 1
+g.move(0, -1)
+assert g.cursor == (2, 5)
+g.move(-1, 0)
+assert g.cursor[0] == 1
 print("hex stacks engine ok (%d games, %d levels cleared, %.1f s)" % (games, cleared_levels, time.time() - start))

@@ -31,7 +31,7 @@ def font(size, cjk=True):
 	raise SystemExit("no font found")
 
 
-class Pic(object):
+class Pic:
 	def __init__(self, w, h):
 		self.w, self.h = w, h
 		self.img = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
@@ -103,25 +103,25 @@ def bamboo(p, n):
 			p.line([(x - 3.5, (y0 + y1) / 2.0), (x + 3.5, (y0 + y1) / 2.0)], (250, 250, 240), 1.2)
 
 
-NUMERALS = u"一二三四五六七八九"
+NUMERALS = "一二三四五六七八九"
 
 
 def characters(p, n):
 	p.text(TW / 2.0, 19, NUMERALS[n - 1], 22, DARK)
-	p.text(TW / 2.0, 45, u"萬", 24, RED)
+	p.text(TW / 2.0, 45, "萬", 24, RED)
 
 
 def wind(p, k):
-	ch = u"東南西北"[k]
+	ch = "東南西北"[k]
 	p.text(TW / 2.0, TH / 2.0 + 2, ch, 32, BLUE)
 	p.text(9, 9, "ESWN"[k], 9, (120, 120, 130), cjk=False)
 
 
 def dragon(p, k):
 	if k == 0:
-		p.text(TW / 2.0, TH / 2.0, u"中", 34, RED)
+		p.text(TW / 2.0, TH / 2.0, "中", 34, RED)
 	elif k == 1:
-		p.text(TW / 2.0, TH / 2.0, u"發", 32, GREEN)
+		p.text(TW / 2.0, TH / 2.0, "發", 32, GREEN)
 	else:
 		p.rect(9, 9, TW - 9, TH - 9, None, BLUE, 3, radius=3)
 		p.rect(14, 14, TW - 14, TH - 14, None, BLUE, 1.5, radius=2)

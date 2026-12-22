@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Star Defense rules: a formation of space creatures marches side
 # to side and down; the player's ship shoots them from below, hiding behind
@@ -51,7 +50,7 @@ def hit(ax, ay, aw, ah, bx, by, bw, bh):
 	return ax < bx + bw and bx < ax + aw and ay < by + bh and by < ay + ah
 
 
-class Invaders(object):
+class Invaders:
 	READY, PLAY, DEAD, WAVE, PAUSE, OVER = "ready", "play", "dead", "wave", "pause", "over"
 
 	def __init__(self, highscore=0, rng=None):
@@ -85,7 +84,6 @@ class Invaders(object):
 					if ch == "1":
 						self.blocks[n] = [int(bx + c * BLOCK_W), BUNKER_Y + r * BLOCK_H, BLOCK_HP]
 					n += 1
-		self.block_slots = n
 
 	def start_wave(self):
 		self.aliens = {}             # (col, row) -> alive

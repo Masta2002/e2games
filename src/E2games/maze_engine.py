@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Mouse Maze rules: a mouse eats cheese crumbs in a maze while
 # cats chase it. A big piece of cheese makes the cats run, and then the mouse
@@ -99,7 +98,7 @@ def wrap(c):
 	return c % COLS
 
 
-class Mover(object):
+class Mover:
 	"""Something that walks from tile centre to tile centre."""
 
 	def __init__(self, tile, direction=None):
@@ -119,6 +118,10 @@ class Mover(object):
 		return wrap(self.tile[0] + dc), self.tile[1] + dr
 
 
+# easy, normal, hard: speed of the cats, how long they are scared, lives
+DIFFICULTY = ((0.86, 1.4, 5), (1.0, 1.0, LIVES), (1.07, 0.7, 2))
+
+
 class Cat(Mover):
 	def __init__(self, index, home, outside):
 		Mover.__init__(self, outside if index == 0 else home, "left")
@@ -132,10 +135,11 @@ class Cat(Mover):
 			self.dir = "up"
 
 
-class Maze(object):
+class Maze:
 	READY, PLAY, DYING, CLEAR, PAUSE, OVER = "ready", "play", "dying", "clear", "pause", "over"
 
-	def __init__(self, highscore=0, rng=None):
+	def __init__(self, highscore=0, rng=None, difficulty=1):
+		self.difficulty = difficulty
 		self.highscore = highscore
 		self.rng = rng or random.Random()
 		self.new_game()
@@ -143,7 +147,7 @@ class Maze(object):
 	# ---- setup -------------------------------------------------------------
 	def new_game(self):
 		self.score = 0
-		self.lives = LIVES
+		self.lives = DIFFICULTY[self.difficulty][2]
 		self.level = 1
 		self.next_extra = EXTRA_LIFE
 		self.new_highscore = False
@@ -343,7 +347,7 @@ class Maze(object):
 			self.events.append("bonus")
 
 	def frighten(self):
-		self.fright_left = max(FRIGHT_MIN, FRIGHT_TIME - 0.5 * (self.level - 1))
+		self.fright_left = max(FRIGHT_MIN, FRIGHT_TIME - 0.5 * (self.level - 1)) * DIFFICULTY[self.difficulty][1]
 		self.cat_chain = 0
 		for cat in self.cats:
 			if cat.state in ("out", "home", "leave"):
@@ -371,7 +375,7 @@ class Maze(object):
 			return TUNNEL_SPEED
 		if cat.frightened:
 			return FRIGHT_SPEED
-		return min(CAT_SPEED_MAX, CAT_SPEED + CAT_SPEED_UP * (self.level - 1))
+		return min(CAT_SPEED_MAX, CAT_SPEED + CAT_SPEED_UP * (self.level - 1)) * DIFFICULTY[self.difficulty][0]
 
 	def move_cat(self, cat, dt):
 		dist = self.cat_speed(cat) * dt

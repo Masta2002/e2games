@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - chess screen (Enigma2 front end for chess_engine).
-import json
 
-from enigma import ePoint, eTimer
+from enigma import eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -12,10 +10,13 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
+from .registry import groupName
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import chess_engine as ce
+from .storage import loadSettings, saveSettings
 
 SQ = 76
 BOARD_X, BOARD_Y = 336, 56    # board on a 1280x720 screen
@@ -27,23 +28,7 @@ SAVE_FILE = "/etc/enigma2/e2games_chess.json"
 PROMOTIONS = "QRBN"
 
 
-def loadGame():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveGame(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
-class E2Chess(Screen, HelpableScreen):
+class E2Chess(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: take back a move"), "green": _("GREEN: opponent (computer level / two players)"),
 			"yellow": _("YELLOW: new game"), "blue": _("BLUE: play with white / black (new game)")}
@@ -102,8 +87,8 @@ class E2Chess(Screen, HelpableScreen):
 		for i in range(8):
 			self["file%d" % i] = Label("")
 			self["rank%d" % i] = Label("")
-		self["title"] = Label("E2games")
-		self["game"] = Label(_("Chess"))
+		self["title"] = Label(_("Chess"))
+		self["game"] = Label(groupName("chess"))
 		self["opponent"] = Label("")
 		self["status"] = Label("")
 		self["movesCaption"] = Label(_("Moves"))
@@ -136,7 +121,7 @@ class E2Chess(Screen, HelpableScreen):
 			"blue": (self.keySide, _("Play with white / black (new game)")),
 		}, -1)
 
-		data = loadGame()
+		data = loadSettings(SAVE_FILE)
 		self.level = int(data.get("level", 1)) % len(ce.LEVELS)
 		self.twoPlayers = bool(data.get("two", False))
 		self.playBlack = bool(data.get("black", False))
@@ -157,7 +142,6 @@ class E2Chess(Screen, HelpableScreen):
 		self.targets = []           # legal moves of the picked-up piece
 		self.promoting = None       # list of promotion moves while choosing
 		self.promoIndex = 0
-		self.pixmaps = {}
 		self.drawn = {}
 		self.thinkTimer = eTimer()
 		self.thinkTimer.callback.append(self.computerPlays)
@@ -166,11 +150,6 @@ class E2Chess(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.boardScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	# ---- board orientation ---------------------------------------------
 	def flipped(self):
@@ -214,7 +193,7 @@ class E2Chess(Screen, HelpableScreen):
 
 	def store(self):
 		moves = [self.chess.uci(u[0]) for u in self.chess.history]
-		saveGame({"moves": moves if not self.over else [], "level": self.level, "two": self.twoPlayers, "black": self.playBlack})
+		saveSettings(SAVE_FILE, {"moves": moves if not self.over else [], "level": self.level, "two": self.twoPlayers, "black": self.playBlack})
 
 	def keyExit(self):
 		self.close()
@@ -342,28 +321,9 @@ class E2Chess(Screen, HelpableScreen):
 
 	# ---- drawing --------------------------------------------------------
 	def place(self, name, key, col=None, row=None):
-		pos = None if col is None else self.screenXY(col, row)
-		# a hidden widget has no place: it must be moved again when it is shown
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(self.px(pos[0]), self.px(pos[1])))
-		if old is None or old[0] != key:
-			widget.instance.setPixmap(self.pic(key))
-		if old is None or old[0] is None:
-			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
+		"""Like Drawing.place(), on a square of the board."""
+		x, y = (None, None) if col is None else self.screenXY(col, row)
+		Drawing.place(self, name, key, x, y)
 
 	def draw(self):
 		pos = self.chess
@@ -397,7 +357,7 @@ class E2Chess(Screen, HelpableScreen):
 			self.place("selected", "selected", *ce.col_row(self.selected))
 		else:
 			self.place("selected", None)
-		targets = sorted(set(m[1] for m in self.targets)) if not self.promoting else []
+		targets = sorted({m[1] for m in self.targets}) if not self.promoting else []
 		for i in range(DOTS):
 			if i < len(targets):
 				t = targets[i]

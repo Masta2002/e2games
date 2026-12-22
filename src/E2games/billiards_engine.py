@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - eight-ball pool: table physics (seen from above), rules and a
 # computer player.
@@ -27,7 +26,7 @@ SOLIDS, STRIPES = tuple(range(1, 8)), tuple(range(9, 16))
 LEVELS = ({"aim": 2.2, "power": 0.18}, {"aim": 0.55, "power": 0.06})
 
 
-class Ball(object):
+class Ball:
 	def __init__(self, n, x, y):
 		self.n = n                  # 0 = cue ball, 8 = black
 		self.x, self.y = x, y
@@ -62,7 +61,7 @@ def rack(rng):
 	return [Ball(numbers[i], x, y) for i, (x, y) in enumerate(spots)]
 
 
-class Table(object):
+class Table:
 	def __init__(self, rng=None):
 		self.rng = rng or random.Random()
 		self.balls = [Ball(0, HEAD_X, H / 2.0)] + rack(self.rng)
@@ -71,7 +70,6 @@ class Table(object):
 	def reset_shot(self):
 		self.first_hit = None       # number of the first ball the cue ball touched
 		self.potted = []            # numbers potted during this shot, in order
-		self.cushion_after = False
 		self.events = []            # "ball", "cushion", "pocket" for sounds
 
 	def cue(self):
@@ -188,8 +186,6 @@ class Table(object):
 			b.y, b.vy, hit = (H - R) - (b.y - (H - R)), -b.vy * CUSHION, True
 		if hit:
 			self.events.append("cushion")
-			if self.first_hit is not None:
-				self.cushion_after = True
 
 	def pockets(self, b):
 		for i, (px, py) in enumerate(POCKETS):
@@ -272,7 +268,7 @@ class Table(object):
 
 # ---- the game ----------------------------------------------------------------
 
-class Game(object):
+class Game:
 	"""Eight-ball for two players (0 and 1); player 1 can be the computer."""
 	PLACE, AIM, MOVING, OVER = "place", "aim", "moving", "over"
 
@@ -425,7 +421,6 @@ class Game(object):
 			# the break: hard at the front ball
 			ang = math.degrees(math.atan2(FOOT[1] - c.y, FOOT[0] - c.x))
 			return ang, 1.0, 1.0
-		balls = [b for b in t.on_table() if b.n != 0]
 		best = None
 		for n in self.targets(self.turn):
 			b = t.ball(n)
@@ -486,4 +481,3 @@ class Game(object):
 			if (b.x - px) ** 2 + (b.y - py) ** 2 < (2 * R) ** 2:
 				return False
 		return True
-

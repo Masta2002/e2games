@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - pinball physics engine.
 # Pure Python, no Enigma2 imports, so it can be tested on any machine.
@@ -142,7 +141,7 @@ def _seg(p1, p2, rest, kind, idx=0):
 	return (p1[0], p1[1], dx, dy, 1.0 / (dx * dx + dy * dy), rest, kind, idx)
 
 
-class Flipper(object):
+class Flipper:
 	def __init__(self, pivot, sign):
 		self.px, self.py = pivot
 		self.sign = sign          # +1 = left flipper, -1 = right flipper
@@ -168,7 +167,7 @@ class Flipper(object):
 		return int(f + 0.5)
 
 
-class Pinball(object):
+class Pinball:
 	READY, PLAY, OVER = 0, 1, 2
 
 	def __init__(self, highscore=0, table=0):

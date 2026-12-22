@@ -1,15 +1,9 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Turning Rings screen (Enigma2 front end for rings_engine).
-import json
 import math
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+from time import monotonic
 
-from enigma import ePoint, eTimer
+from enigma import eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -18,11 +12,13 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import rings_engine as re_
 from . import gamesave
+from .storage import loadSettings, saveSettings
 
 BOARD = 640                   # tools/make_rings.py
 BX, BY = 140, 40
@@ -41,23 +37,7 @@ def radii(rings):
 	return [INNER + k * (OUTER - INNER) / float(rings - 1) for k in range(rings)]
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
-class E2Rings(Screen, HelpableScreen):
+class E2Rings(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: undo"), "yellow": _("YELLOW: start the puzzle again"), "blue": _("BLUE: a new puzzle")}
 		scale, res = screenScale()
@@ -138,7 +118,7 @@ class E2Rings(Screen, HelpableScreen):
 			"blue": (self.keyNew, _("A new puzzle")),
 		}, -1)
 
-		self.settings = loadSettings()
+		self.settings = loadSettings(SAVE_FILE)
 		self.saved = None            # a puzzle left unfinished last time
 		saved, extra = gamesave.restore("rings", re_, re_.Game)
 		if saved is not None and saved.state == saved.PLAY:
@@ -150,7 +130,6 @@ class E2Rings(Screen, HelpableScreen):
 		self.choosing = True
 		self.ringsShown = list(self.game.offsets)   # what is on screen (moves towards the offsets)
 		self.anim = None
-		self.pixmaps = {}
 		self.drawn = {}
 		self.timer = eTimer()
 		self.timer.callback.append(self.tick)
@@ -159,11 +138,6 @@ class E2Rings(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.ringScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
@@ -176,7 +150,7 @@ class E2Rings(Screen, HelpableScreen):
 		game = self.saved if self.choosing and self.saved is not None else self.game
 		self.settings["level"] = game.level + (1 if game.state == game.SOLVED else 0)
 		self.settings["best"] = game.best
-		saveSettings(self.settings)
+		saveSettings(SAVE_FILE, self.settings)
 		if game.state == game.PLAY:
 			gamesave.store("rings", game, re_)
 		else:
@@ -232,7 +206,7 @@ class E2Rings(Screen, HelpableScreen):
 			self.startAnim()
 			if game.state == game.SOLVED:
 				self.settings["best"] = game.best
-				saveSettings(self.settings)
+				saveSettings(SAVE_FILE, self.settings)
 
 	def keyUndo(self):
 		if self.choosing:
@@ -261,7 +235,7 @@ class E2Rings(Screen, HelpableScreen):
 		if game.state == game.SOLVED:
 			game.next_level()
 			self.settings["level"] = game.level
-			saveSettings(self.settings)
+			saveSettings(SAVE_FILE, self.settings)
 			self.jump()
 
 	def jump(self):
@@ -306,37 +280,6 @@ class E2Rings(Screen, HelpableScreen):
 		self.draw()
 
 	# ---- drawing --------------------------------------------------------
-	def place(self, name, key, x=None, y=None):
-		pos = None if x is None else (self.px(x), self.px(y))
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if old is None or old[0] != key:
-			widget.instance.setPixmap(self.pic(key))
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] is None:
-			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
-	def setShown(self, name, on):
-		if self.drawn.get("vis_" + name) != on:
-			self.drawn["vis_" + name] = on
-			if on:
-				self[name].show()
-			else:
-				self[name].hide()
-
 	def draw(self):
 		game = self.game
 		n = game.segments

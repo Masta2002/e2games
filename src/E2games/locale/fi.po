@@ -3,10 +3,24 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: E2games\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 14:50+0100\n"
 "Language: fi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#, python-format
+msgid "%d colours, %d places"
+msgstr "%d väriä, %d paikkaa"
+
+#, python-format
+msgid "%d games"
+msgstr ""
+
+#, python-format
+msgid "%d of %d home (%d needed)"
+msgstr "%d / %d kotona (tarvittiin %d)"
 
 #, python-format
 msgid "%d pins"
@@ -15,6 +29,10 @@ msgstr "%d keilaa"
 #, python-format
 msgid "%d places, %d colours"
 msgstr "%d paikkaa, %d väriä"
+
+#, python-format
+msgid "%d rings, %d beads, %d colours"
+msgstr "%d rengasta, %d helmeä, %d väriä"
 
 #, python-format
 msgid "%d strokes - the hole is over"
@@ -93,6 +111,10 @@ msgstr "(backgammon, 3 pistettä)"
 msgid "(gammon, 2 points)"
 msgstr "(gammon, 2 pistettä)"
 
+#, python-format
+msgid "(scrambled with %d)"
+msgstr "(sekoitettu %d siirrolla)"
+
 msgid "(the tile moves the way of the arrow)"
 msgstr "(laatta liikkuu nuolen suuntaan)"
 
@@ -102,6 +124,12 @@ msgstr "+%d pistettä"
 
 msgid "0: clear the cell"
 msgstr "0: tyhjennä ruutu"
+
+msgid "1 / 2 / 3: choose a stack"
+msgstr "1 / 2 / 3: valitse pino"
+
+msgid "1 / 2 / 3: jump left / up / right"
+msgstr "1 / 2 / 3: hyppy vasemmalle / ylös / oikealle"
 
 msgid "1 pin"
 msgstr "1 keila"
@@ -133,6 +161,12 @@ msgstr "50 siirtoa ilman lyöntiä tai sotilaan siirtoa"
 msgid "A hit gives another shot."
 msgstr "Osuma antaa uuden laukauksen."
 
+msgid "A hit takes your armour, a second hit a life. Find new weapons and armour; the demon at the end of each level has the key."
+msgstr "Osuma vie haarniskan, toinen osuma hengen. Etsi uusia aseita ja haarniskoja; jokaisen tason lopussa olevalla demonilla on avain."
+
+msgid "A new puzzle"
+msgstr "Uusi tehtävä"
+
 msgid "A number tells how many mines lie around the square. Mark the mines with RED; OK on a number whose mines are all marked opens the squares around it. Open every safe square to win."
 msgstr "Numero kertoo, montako miinaa ruudun ympärillä on. Merkitse miinat PUNAISELLA; OK numerossa, jonka kaikki miinat on merkitty, avaa sen ympärillä olevat ruudut. Avaa kaikki turvalliset ruudut voittaaksesi."
 
@@ -147,6 +181,18 @@ msgstr "Tasapeli!"
 
 msgid "A tile is free when nothing lies"
 msgstr "Laatta on vapaa, jos sen päällä"
+
+msgid "A wall in the way"
+msgstr "Seinä tiellä"
+
+msgid "Action"
+msgstr ""
+
+msgid "Add favourite"
+msgstr ""
+
+msgid "Add to or remove from the favourites"
+msgstr ""
 
 msgid "Against the computer"
 msgstr "Tietokonetta vastaan"
@@ -194,6 +240,9 @@ msgstr "Ilmakiekko"
 msgid "Albatross!"
 msgstr "Albatrossi!"
 
+msgid "All"
+msgstr ""
+
 msgid "All caves cleared!"
 msgstr "Kaikki luolat läpäisty!"
 
@@ -207,11 +256,17 @@ msgstr "Kaikki miinat löydetty ajassa %s!"
 msgid "All tiles cleared!"
 msgstr "Kaikki laatat poistettu!"
 
+msgid "All together"
+msgstr "Kaikki yhdessä"
+
 msgid "An arrow can leave when nothing lies in front of its head, all the way to the edge. A blocked arrow costs a heart. Clear the board!"
 msgstr "Nuoli pääsee pois, kun sen kärjen edessä ei ole mitään reunaan asti. Estetty nuoli vie sydämen. Tyhjennä lauta!"
 
 msgid "An unfinished game is saved and continues next time."
 msgstr "Kesken jäänyt peli tallentuu ja jatkuu seuraavalla kerralla."
+
+msgid "Armour"
+msgstr "Haarniska"
 
 msgid "Arrow Escape"
 msgstr "Nuolipako"
@@ -232,8 +287,14 @@ msgstr "Nuolet: liiku (pidä pohjassa, niin jatkat kävelyä)"
 msgid "Arrows: move between free tiles"
 msgstr "Nuolet: liiku vapaiden laattojen välillä"
 
+msgid "Arrows: move on the board"
+msgstr "Nuolet: liiku laudalla"
+
 msgid "Arrows: move the cursor"
 msgstr "Nuolet: siirrä kohdistinta"
+
+msgid "Arrows: move the pointer, OK: give the job, 1-8 or CH+ / CH-: choose the job"
+msgstr "Nuolet: siirrä osoitinta, OK: anna työ, 1-8 tai CH+ / CH-: valitse työ"
 
 msgid "Arrows: move the ship / the aim"
 msgstr "Nuolet: siirrä laivaa / tähtäintä"
@@ -250,6 +311,15 @@ msgstr "Nuolet: liu'uta laattoja"
 msgid "Arrows: turn"
 msgstr "Nuolet: käänny"
 
+msgid "BLUE: a new puzzle"
+msgstr "SININEN: uusi tehtävä"
+
+msgid "BLUE: blow them all up (press twice)"
+msgstr "SININEN: räjäytä kaikki (paina kahdesti)"
+
+msgid "BLUE: choose the level"
+msgstr "SININEN: valitse taso"
+
 msgid "BLUE: computer level (new game)"
 msgstr "SININEN: tietokoneen taso (uusi peli)"
 
@@ -258,15 +328,6 @@ msgstr "SININEN: seuraavan pelin vaikeustaso"
 
 msgid "BLUE: hint"
 msgstr "SININEN: vihje"
-
-msgid "BLUE: in main menu: no"
-msgstr "SININEN: päävalikossa: ei"
-
-msgid "BLUE: in main menu: yes"
-msgstr "SININEN: päävalikossa: kyllä"
-
-msgid "BLUE: new game from level 1"
-msgstr "SININEN: uusi peli tasolta 1"
 
 msgid "BLUE: next layout (new game)"
 msgstr "SININEN: seuraava asetelma (uusi peli)"
@@ -315,6 +376,12 @@ msgstr "Kuumailmapallo"
 
 msgid "Balls"
 msgstr "Pallot"
+
+msgid "Basher"
+msgstr "Murtaja"
+
+msgid "Battleship"
+msgstr "Laivanupotus"
 
 msgid "Beat the clock!"
 msgstr "Ehdi ennen ajan loppumista!"
@@ -369,14 +436,26 @@ msgstr "Musta voitti!"
 msgid "Blocked!"
 msgstr "Estetty!"
 
-msgid "Blocks"
-msgstr "Palikat"
+msgid "Blocker"
+msgstr "Pysäyttäjä"
+
+msgid "Blow them all up (press twice)"
+msgstr "Räjäytä kaikki (paina kahdesti)"
+
+msgid "Board"
+msgstr ""
 
 msgid "Board size"
 msgstr "Pelilaudan koko"
 
 msgid "Bogey"
 msgstr "Bogi"
+
+msgid "Bomb the ledge"
+msgstr "Räjäytä reunus"
+
+msgid "Bomber"
+msgstr "Pommittaja"
 
 #, python-format
 msgid "Boneyard: %d"
@@ -398,6 +477,9 @@ msgstr "Molemmat mailat"
 msgid "Both players use the same remote"
 msgstr "Molemmat pelaavat samalla kaukosäätimellä"
 
+msgid "Boulder Dash"
+msgstr "Timanttikaivos"
+
 msgid "Bowl"
 msgstr "Kulho"
 
@@ -410,8 +492,15 @@ msgstr "Aloituslyönti!"
 msgid "Bridge"
 msgstr "Silta"
 
+#, python-format
+msgid "Bring %d of %d home"
+msgstr "Vie kotiin %d / %d"
+
 msgid "Bubble Shooter"
 msgstr "Kuplapeli"
+
+msgid "Builder"
+msgstr "Rakentaja"
 
 msgid "Bumpers"
 msgstr "Puskurit"
@@ -427,6 +516,9 @@ msgstr "Peru valinta / takaisin valikkoon"
 
 msgid "Card to the foundation"
 msgstr "Kortti loppupinoon"
+
+msgid "Cards & dice"
+msgstr ""
 
 msgid "Cave"
 msgstr "Luola"
@@ -455,17 +547,27 @@ msgstr "Valitse luola / uusi peli"
 msgid "Choose a colour: LEFT / RIGHT, OK"
 msgstr "Valitse väri: VASEN / OIKEA, OK"
 
+msgid "Choose a stack"
+msgstr "Valitse pino"
+
+msgid "Choose the level"
+msgstr "Valitse taso"
+
 msgid "Classic"
 msgstr "Klassikko"
 
 msgid "Clear the cell"
 msgstr "Tyhjennä ruutu"
 
+#, python-format
+msgid "Cleared: %d / %d"
+msgstr "Poistettu: %d / %d"
+
+msgid "Climber"
+msgstr "Kiipeilijä"
+
 msgid "Close"
 msgstr "Sulje"
-
-msgid "Code Breaker"
-msgstr "Koodinmurtaja"
 
 #, python-format
 msgid "Coins: %d / %d"
@@ -519,8 +621,8 @@ msgstr "Tietokone: %s"
 msgid "Computer: %s - %s"
 msgstr "Tietokone: %s - %s"
 
-msgid "Connect Dots"
-msgstr "Yhdistä pisteet"
+msgid "Connect Four"
+msgstr "Neljän suora"
 
 msgid "Continue / new game"
 msgstr "Jatka / uusi peli"
@@ -533,6 +635,9 @@ msgstr "Kulma"
 
 msgid "Countryside"
 msgstr "Maaseutu"
+
+msgid "Crouch / climb down"
+msgstr "Kyykisty / kiipeä alas"
 
 msgid "Cursor down"
 msgstr "Kohdistin alas"
@@ -549,6 +654,9 @@ msgstr "Kohdistin ylös"
 msgid "Cursor up / select more cards"
 msgstr "Kohdistin ylös / valitse lisää kortteja"
 
+msgid "DOWN: crouch / climb down"
+msgstr "ALAS: kyykisty / kiipeä alas"
+
 msgid "DOWN: drop faster (hold)"
 msgstr "ALAS: pudota nopeammin (pidä pohjassa)"
 
@@ -562,20 +670,29 @@ msgstr "ALAS: vaihda seuraavaan kuplaan"
 msgid "Deck: %d cards"
 msgstr "Pakka: %d korttia"
 
-msgid "Diamond Mine"
-msgstr "Timanttikaivos"
-
 msgid "Difficulty"
 msgstr "Vaikeustaso"
 
+msgid "Difficulty (new game)"
+msgstr ""
+
 msgid "Difficulty of the next game"
 msgstr "Seuraavan pelin vaikeustaso"
+
+msgid "Dig down"
+msgstr "Kaiva alas"
+
+msgid "Digger"
+msgstr "Kaivaja"
 
 msgid "Domino"
 msgstr "Domino"
 
 msgid "Down"
 msgstr "Alas"
+
+msgid "Down the hill"
+msgstr "Mäkeä alas"
 
 msgid "Draw"
 msgstr "Tasapeli"
@@ -637,6 +754,12 @@ msgstr "Tehdashalli"
 msgid "Fast"
 msgstr "Nopea"
 
+msgid "Fast forward"
+msgstr "Pikakelaus"
+
+msgid "Favourites"
+msgstr ""
+
 msgid "Fill every row, column and 3x3 box with the numbers 1-9. Numbers that clash are shown in red."
 msgstr "Täytä jokainen rivi, sarake ja 3x3-ruutu numeroilla 1-9. Ristiriidassa olevat numerot näkyvät punaisina."
 
@@ -656,6 +779,12 @@ msgstr "Viimeistellään..."
 msgid "First to %d goals"
 msgstr "Ensimmäinen %d maaliin voittaa"
 
+msgid "Floater"
+msgstr "Leijuja"
+
+msgid "Flow Free"
+msgstr "Yhdistä pisteet"
+
 msgid "Fortress"
 msgstr "Linnoitus"
 
@@ -667,9 +796,6 @@ msgstr "Virhe: valkoinen pallo meni pussiin. Pallo kädessä."
 
 msgid "Foul: wrong ball hit first. Ball in hand."
 msgstr "Virhe: ensin osui väärä pallo. Pallo kädessä."
-
-msgid "Four in a Row"
-msgstr "Neljän suora"
 
 #, python-format
 msgid "Frame %d, ball %d"
@@ -695,6 +821,9 @@ msgstr "VIHREÄ: vaihda tähtäysnopeutta"
 
 msgid "GREEN: computer level (new game)"
 msgstr "VIHREÄ: tietokoneen taso (uusi peli)"
+
+msgid "GREEN: fast forward"
+msgstr "VIHREÄ: pikakelaus"
 
 msgid "GREEN: game speed"
 msgstr "VIHREÄ: pelin nopeus"
@@ -732,8 +861,11 @@ msgstr "VIHREÄ: nopeus"
 msgid "GREEN: spin (none / follow / draw)"
 msgstr "VIHREÄ: kierre (ei / seuraava / veto)"
 
-msgid "GREEN: walls on / off (starts a new game)"
-msgstr "VIHREÄ: seinät päälle / pois (aloittaa uuden pelin)"
+msgid "GREEN: the next stack"
+msgstr "VIHREÄ: seuraava pino"
+
+msgid "GREEN: walls / obstacles (starts a new game)"
+msgstr ""
 
 msgid "Game above"
 msgstr "Yläpuolinen peli"
@@ -760,6 +892,12 @@ msgstr "Portti"
 msgid "Get four of your discs in a row - across, up and down or diagonally - before your opponent does. The players take turns to start."
 msgstr "Saa neljä omaa nappulaasi riviin – vaakaan, pystyyn tai vinoon – ennen vastustajaa. Pelaajat aloittavat vuorotellen."
 
+msgid "Ghosts 'n Goblins"
+msgstr "Hautausmaan ritari"
+
+msgid "Give the job to the wanderer under the pointer / start"
+msgstr "Anna työ osoittimen alla olevalle / aloita"
+
 msgid "Give up the cave (costs a life)"
 msgstr "Luovuta luola (maksaa elämän)"
 
@@ -780,6 +918,9 @@ msgstr "Hiusneulamutka"
 
 msgid "Hard"
 msgstr "Vaikea"
+
+msgid "Hex Stacks"
+msgstr "Kuusikulmiopinot"
 
 msgid "High score"
 msgstr "Ennätys"
@@ -820,6 +961,12 @@ msgstr "Väylä %d / %d"
 msgid "Hole in one!"
 msgstr "Hole in one!"
 
+msgid "In main menu: no"
+msgstr ""
+
+msgid "In main menu: yes"
+msgstr ""
+
 #, python-format
 msgid "In with %d strokes"
 msgstr "Reiässä %d lyönnillä"
@@ -835,6 +982,9 @@ msgstr "Yhdistä saman väriset pisteet."
 
 msgid "Join three or more bubbles of the same colour to pop them. Bubbles left hanging fall down for extra points."
 msgstr "Yhdistä kolme tai useampi samanvärinen kupla, niin ne puhkeavat. Irti jäävät kuplat putoavat ja antavat lisäpisteitä."
+
+msgid "Jump / climb up"
+msgstr "Hyppää / kiipeä ylös"
 
 msgid "Jump forward / start"
 msgstr "Hyppää eteenpäin / aloita"
@@ -881,6 +1031,10 @@ msgstr "VASEN / OIKEA: valitse paikka, YLÖS / ALAS tai 1-%d: väri"
 msgid "LEFT / RIGHT: choose a tile, UP / DOWN: the other end, OK: play / draw. Match an end of the line. First to %d points wins."
 msgstr "VASEN / OIKEA: valitse laatta, YLÖS / ALAS: toinen pää, OK: pelaa / nosta. Laatan pitää sopia rivin päähän. Ensin %d pisteeseen voittaa."
 
+#, python-format
+msgid "LEFT / RIGHT: choose the level (1-%d)"
+msgstr "VASEN / OIKEA: valitse taso (1-%d)"
+
 msgid "LEFT / RIGHT: choose where it goes, OK: move"
 msgstr "VASEN / OIKEA: valitse minne, OK: siirrä"
 
@@ -893,14 +1047,14 @@ msgstr "VASEN / OIKEA: liiku (pidä pohjassa)"
 msgid "LEFT / RIGHT: start level"
 msgstr "VASEN / OIKEA: aloitustaso"
 
+msgid "LEFT / RIGHT: turn it"
+msgstr "VASEN / OIKEA: käännä sitä"
+
 msgid "LEFT / RIGHT: walk"
 msgstr "VASEN / OIKEA: kävele"
 
 msgid "LEFT: left flipper"
 msgstr "VASEN: vasen maila"
-
-msgid "Last Card"
-msgstr "Viimeinen kortti"
 
 msgid "Last card!"
 msgstr "Viimeinen kortti!"
@@ -913,6 +1067,9 @@ msgstr "Vasemmalle"
 
 msgid "Left flipper"
 msgstr "Vasen maila"
+
+msgid "Lemmings"
+msgstr "Pikkuvaeltajat"
 
 msgid "Let hot air out (hold down)"
 msgstr "Päästä kuumaa ilmaa ulos (pidä pohjassa)"
@@ -957,11 +1114,17 @@ msgstr "Elämät"
 msgid "Lost:"
 msgstr "Häviöt:"
 
+msgid "MENU: choose the level"
+msgstr "MENU: valitse taso"
+
 msgid "Mahjong"
 msgstr "Mahjong"
 
 msgid "Mark a mine / take the mark away"
 msgstr "Merkitse miina / poista merkki"
+
+msgid "Mastermind"
+msgstr "Koodinmurtaja"
 
 msgid "Maze"
 msgstr "Labyrintti"
@@ -969,18 +1132,21 @@ msgstr "Labyrintti"
 msgid "Medium"
 msgstr "Keskitaso"
 
-msgid "Minefield"
-msgstr "Miinaharava"
+msgid "Mind the gap"
+msgstr "Varo rakoa"
+
+msgid "Miner"
+msgstr "Louhija"
 
 #, python-format
 msgid "Mines left: %d"
 msgstr "Miinoja jäljellä: %d"
 
+msgid "Minesweeper"
+msgstr "Miinaharava"
+
 msgid "Minigolf"
 msgstr "Minigolf"
-
-msgid "Mouse Maze"
-msgstr "Hiirisokkelo"
 
 msgid "Move / turn left"
 msgstr "Siirrä / käännä vasemmalle"
@@ -1018,6 +1184,9 @@ msgstr "Liiku oikealle (pidä pohjassa)"
 msgid "Move right (hold)"
 msgstr "Liiku oikealle (pidä pohjassa)"
 
+msgid "Move the pointer (hold down)"
+msgstr "Siirrä osoitinta (pidä pohjassa)"
+
 msgid "Move up"
 msgstr "Siirrä ylös"
 
@@ -1042,9 +1211,6 @@ msgstr "Uusi ennätys!"
 
 msgid "New game"
 msgstr "Uusi peli"
-
-msgid "New game from level 1"
-msgstr "Uusi peli tasolta 1"
 
 msgid "New game when solved"
 msgstr "Uusi peli, kun ratkaistu"
@@ -1084,6 +1250,9 @@ msgstr "Seuraava peli"
 msgid "Next game: %s"
 msgstr "Seuraava peli: %s"
 
+msgid "Next group"
+msgstr ""
+
 msgid "Next layout (new game)"
 msgstr "Seuraava asetelma (uusi peli)"
 
@@ -1096,17 +1265,32 @@ msgstr "Seuraava paikka"
 msgid "Next puzzle"
 msgstr "Seuraava tehtävä"
 
+msgid "Next ring inwards"
+msgstr "Seuraava rengas sisäänpäin"
+
+msgid "Next ring outwards"
+msgstr "Seuraava rengas ulospäin"
+
 msgid "Next step / throw"
 msgstr "Seuraava vaihe / heitä"
 
 msgid "Next tile"
 msgstr "Seuraava laatta"
 
+msgid "No armour"
+msgstr "Ei haarniskaa"
+
 msgid "No ball potted - turn changes"
 msgstr "Ei pussitusta - vuoro vaihtuu"
 
 msgid "No card fits - choose the deck to draw"
 msgstr "Mikään kortti ei sovi - nosta pakasta"
+
+msgid "No favourites yet - YELLOW adds the selected game."
+msgstr ""
+
+msgid "No games played yet."
+msgstr ""
 
 msgid "No hearts left"
 msgstr "Sydämet loppuivat"
@@ -1131,6 +1315,9 @@ msgstr "Normaali"
 
 msgid "Not enough pieces to mate"
 msgstr "Nappulat eivät riitä mattiin"
+
+msgid "Not enough this time."
+msgstr "Ei tarpeeksi tällä kertaa."
 
 msgid "Number of computer players (new match)"
 msgstr "Tietokonepelaajien määrä (uusi ottelu)"
@@ -1198,6 +1385,9 @@ msgstr "OK: seuraava väylä"
 msgid "OK: next number in the cell"
 msgstr "OK: seuraava numero ruutuun"
 
+msgid "OK: next puzzle when solved"
+msgstr "OK: seuraava tehtävä, kun ratkaistu"
+
 msgid "OK: open the square"
 msgstr "OK: avaa ruutu"
 
@@ -1210,14 +1400,17 @@ msgstr "OK: valitse nappula, OK merkityssä ruudussa: siirrä"
 msgid "OK: pick up cards / place them"
 msgstr "OK: poimi kortit / aseta ne"
 
-msgid "OK: play    EXIT: close"
-msgstr "OK: pelaa    EXIT: sulje"
+msgid "OK: play    EXIT: close    CH- / CH+: group"
+msgstr ""
 
 msgid "OK: power meter, OK again: putt"
 msgstr "OK: voimamittari, OK uudelleen: lyö"
 
 msgid "OK: put the ship down / fire"
 msgstr "OK: aseta laiva / ammu"
+
+msgid "OK: put the stack down"
+msgstr "OK: laske pino"
 
 msgid "OK: roll the dice"
 msgstr "OK: heitä nopat"
@@ -1237,6 +1430,9 @@ msgstr "OK: aloita / uusi peli"
 msgid "OK: then the power meter, OK again to shoot"
 msgstr "OK: voimamittari, uusi OK lyö"
 
+msgid "OK: throw (hold down to keep throwing)"
+msgstr "OK: heitä (pohjassa: heittää jatkuvasti)"
+
 msgid "OK: try the row"
 msgstr "OK: kokeile riviä"
 
@@ -1254,6 +1450,13 @@ msgstr "Vastustaja (tietokoneen taso / kaksi pelaajaa), uusi peli"
 
 msgid "Out of time!"
 msgstr "Aika loppui!"
+
+#, python-format
+msgid "Out: %d   Home: %d / %d"
+msgstr "Ulkona: %d   Kotona: %d / %d"
+
+msgid "Pac-Man"
+msgstr "Hiirisokkelo"
 
 #, python-format
 msgid "Pairs to take now: %d"
@@ -1348,6 +1551,9 @@ msgstr "Voimamittari / lyö / jatka"
 msgid "Power meter / shoot / put the ball down"
 msgstr "Voimamittari / lyö / aseta pallo"
 
+msgid "Press BLUE again to blow them all up"
+msgstr "Paina SINISTÄ uudelleen räjäyttääksesi kaikki"
+
 msgid "Press BLUE to continue"
 msgstr "Jatka painamalla SINISTÄ"
 
@@ -1375,8 +1581,14 @@ msgstr "Valitse luola painamalla OK"
 msgid "Press OK to continue"
 msgstr "Jatka painamalla OK"
 
+msgid "Press OK to go on"
+msgstr "Paina OK jatkaaksesi"
+
 msgid "Press OK to keep playing"
 msgstr "Jatka pelaamista painamalla OK"
+
+msgid "Press OK to play it again"
+msgstr "Paina OK pelataksesi uudelleen"
 
 msgid "Press OK to putt"
 msgstr "Lyö painamalla OK"
@@ -1389,6 +1601,9 @@ msgstr "Sekoita laatat painamalla OK"
 
 msgid "Press OK to start"
 msgstr "Aloita painamalla OK"
+
+msgid "Press OK to try again"
+msgstr "Paina OK yrittääksesi uudelleen"
 
 msgid "Press OK to try the level again"
 msgstr "Paina OK yrittääksesi tasoa uudelleen"
@@ -1414,6 +1629,9 @@ msgstr "Edellinen väri"
 msgid "Previous game"
 msgstr "Edellinen peli"
 
+msgid "Previous group"
+msgstr ""
+
 msgid "Previous place"
 msgstr "Edellinen paikka"
 
@@ -1423,8 +1641,17 @@ msgstr "Edellinen laatta"
 msgid "Put the ship down / fire"
 msgstr "Aseta laiva / ammu"
 
+msgid "Put the stack down / start"
+msgstr "Laske pino / aloita"
+
+msgid "Put the stacks on empty places. Stacks side by side with the same colour on top slide together, and ten tiles of one colour on top are cleared. Clear enough tiles before the board is full."
+msgstr "Laske pinot tyhjiin paikkoihin. Vierekkäiset pinot, joiden päällä on sama väri, liukuvat yhteen, ja kymmenen samanväristä laattaa päällimmäisenä poistuu. Poista tarpeeksi laattoja ennen kuin lauta täyttyy."
+
 msgid "Put the tiles in order: 1 at the top left,"
 msgstr "Järjestä laatat: 1 vasempaan yläkulmaan,"
+
+msgid "Puzzle"
+msgstr ""
 
 msgid "Pyramid"
 msgstr "Pyramidi"
@@ -1443,6 +1670,9 @@ msgstr "PUNAINEN: tietokoneen taso (uusi ottelu)"
 
 msgid "RED: computer level (starts a new game)"
 msgstr "PUNAINEN: tietokoneen taso (aloittaa uuden pelin)"
+
+msgid "RED: difficulty (new game)"
+msgstr ""
 
 msgid "RED: give up the cave (costs a life)"
 msgstr "PUNAINEN: luovuta luola (maksaa elämän)"
@@ -1492,11 +1722,17 @@ msgstr "OIKEA: oikea maila"
 msgid "Ready!"
 msgstr "Valmiina!"
 
+msgid "Recent"
+msgstr ""
+
 msgid "Red"
 msgstr "Punainen"
 
 msgid "Red wins!"
 msgstr "Punainen voitti!"
+
+msgid "Remove favourite"
+msgstr ""
 
 msgid "Results on this level"
 msgstr "Tulokset tällä tasolla"
@@ -1561,9 +1797,6 @@ msgstr "Pisteet: %d"
 
 msgid "Scorecard"
 msgstr "Tuloskortti"
-
-msgid "Sea Battle"
-msgstr "Laivanupotus"
 
 msgid "Send the arrow out / go on"
 msgstr "Lähetä nuoli pois / jatka"
@@ -1631,8 +1864,15 @@ msgstr "Pasianssi"
 msgid "Solved at this size: %d"
 msgstr "Ratkaistu tässä koossa: %d"
 
+#, python-format
+msgid "Solved in %d moves!"
+msgstr "Ratkaistu %d siirrolla!"
+
 msgid "Solved!"
 msgstr "Ratkaistu!"
+
+msgid "Space Invaders"
+msgstr "Avaruuspuolustus"
 
 msgid "Speed"
 msgstr "Nopeus"
@@ -1655,15 +1895,15 @@ msgstr "Kierre (ei / seuraava / veto)"
 msgid "Spin: %s"
 msgstr "Kierre: %s"
 
+msgid "Sport"
+msgstr ""
+
 #, python-format
 msgid "Squares filled: %d %%"
 msgstr "Ruutuja täytetty: %d %%"
 
 msgid "Stalemate"
 msgstr "Patti"
-
-msgid "Star Defense"
-msgstr "Avaruuspuolustus"
 
 msgid "Star Lanes"
 msgstr "Tähtikaistat"
@@ -1692,6 +1932,18 @@ msgstr "Aloita luola / pidä pohjassa nuolen kanssa: kaiva liikkumatta"
 
 msgid "Start the level again"
 msgstr "Aloita taso alusta"
+
+msgid "Start the puzzle again"
+msgstr "Aloita tehtävä alusta"
+
+msgid "Steel and bricks"
+msgstr "Terästä ja tiiliä"
+
+msgid "Steel steps"
+msgstr "Teräsportaat"
+
+msgid "Stop right there"
+msgstr "Seis siihen"
 
 msgid "Stop the creatures before they land. Hide behind the shields; they wear away from both sides. Hit the saucer for bonus points. An extra life every 1500 points."
 msgstr "Pysäytä otukset ennen kuin ne laskeutuvat. Suojaudu suojamuurien taakse – ne kuluvat molemmilta puolilta. Osuma lautaseen antaa lisäpisteitä. Lisäelämä joka 1500 pisteellä."
@@ -1723,6 +1975,9 @@ msgstr "Peru siirto"
 msgid "Target Bank"
 msgstr "Maalirivi"
 
+msgid "Tetris"
+msgstr "Palikat"
+
 msgid "The black went in"
 msgstr "Musta meni pussiin"
 
@@ -1731,6 +1986,12 @@ msgstr "Musta meni pussiin liian aikaisin"
 
 msgid "The black went in with a foul"
 msgstr "Musta meni pussiin virheen kanssa"
+
+msgid "The board is full."
+msgstr "Lauta on täynnä."
+
+msgid "The castle"
+msgstr "Linna"
 
 msgid "The computer is aiming..."
 msgstr "Tietokone tähtää..."
@@ -1747,11 +2008,29 @@ msgstr "Tietokone voitti"
 msgid "The computer's sea"
 msgstr "Tietokoneen meri"
 
+msgid "The demon guards the key!"
+msgstr "Demoni vartioi avainta!"
+
+msgid "The game had to be closed because of an error:"
+msgstr ""
+
 msgid "The game is blocked"
 msgstr "Peli on jumissa"
 
 msgid "The game is saved when you leave and continues next time."
 msgstr "Peli tallentuu, kun poistut, ja jatkuu seuraavalla kerralla."
+
+msgid "The graveyard"
+msgstr "Hautausmaa"
+
+msgid "The haunted forest"
+msgstr "Kummitusmetsä"
+
+msgid "The long way home"
+msgstr "Pitkä kotimatka"
+
+msgid "The next stack"
+msgstr "Seuraava pino"
 
 msgid "The other end of the line"
 msgstr "Rivin toinen pää"
@@ -1761,6 +2040,12 @@ msgstr "Jäljellä olevia laattoja ei voi poistaa."
 
 msgid "The water round a sunk ship"
 msgstr "Upotetun laivan ympärillä oleva"
+
+msgid "Through and down"
+msgstr "Läpi ja alas"
+
+msgid "Throw / start"
+msgstr "Heitä / aloita"
 
 #, python-format
 msgid "Tiles in place: %d / %d"
@@ -1782,6 +2067,10 @@ msgstr "Aika: %s"
 
 msgid "Tip: hit the pins just to one side of the front pin, and curve the ball in with a little spin."
 msgstr "Vinkki: osu hieman etummaisen keilan sivuun ja kaarra palloa sisään pienellä kierteellä."
+
+#, python-format
+msgid "To come: %d"
+msgstr "Tulossa: %d"
 
 msgid "Total"
 msgstr "Yht."
@@ -1811,6 +2100,15 @@ msgstr "Käänny oikealle"
 msgid "Turn the other way"
 msgstr "Käännä toiseen suuntaan"
 
+msgid "Turn the ring anticlockwise"
+msgstr "Käännä rengasta vastapäivään"
+
+msgid "Turn the ring clockwise"
+msgstr "Käännä rengasta myötäpäivään"
+
+msgid "Turn the rings until every spoke from the middle outwards is one colour. A sign between two rings means they are linked: turning the ring the arrow comes from turns the other one too, green the same way, orange the other way."
+msgstr "Käännä renkaita, kunnes jokainen säde keskeltä ulospäin on yhtä väriä. Merkki kahden renkaan välissä tarkoittaa, että ne ovat kytketyt: kun käännät rengasta, josta nuoli lähtee, toinenkin kääntyy, vihreä samaan suuntaan, oranssi vastakkaiseen."
+
 msgid "Turn the ship"
 msgstr "Käännä laivaa"
 
@@ -1821,17 +2119,29 @@ msgstr "Käänny ylös"
 msgid "Turn: %s"
 msgstr "Vuoro: %s"
 
+msgid "Turning Rings"
+msgstr "Pyörivät renkaat"
+
 msgid "Turtle"
 msgstr "Kilpikonna"
 
 msgid "Two players"
 msgstr "Kaksi pelaajaa"
 
+msgid "UNO"
+msgstr "Viimeinen kortti"
+
 msgid "UP / DOWN: aim finely"
 msgstr "YLÖS / ALAS: tähtää tarkasti"
 
+msgid "UP / DOWN: choose a ring"
+msgstr "YLÖS / ALAS: valitse rengas"
+
 msgid "UP: both flippers"
 msgstr "YLÖS: molemmat mailat"
+
+msgid "UP: jump (on a ladder: climb)"
+msgstr "YLÖS: hyppää (tikkailla: kiipeä)"
 
 msgid "UP: jump up and hit the block above"
 msgstr "YLÖS: hyppää ylös ja lyö yllä olevaa lohkoa"
@@ -1848,6 +2158,9 @@ msgstr "Peru viimeisin siirto"
 msgid "Up"
 msgstr "Ylös"
 
+msgid "Up and over"
+msgstr "Ylös ja yli"
+
 msgid "Uphill"
 msgstr "Ylämäki"
 
@@ -1857,14 +2170,23 @@ msgstr "Hyvin nopea"
 msgid "Walk left"
 msgstr "Kävele vasemmalle"
 
+msgid "Walk left (hold down)"
+msgstr "Kävele vasemmalle (pidä pohjassa)"
+
 msgid "Walk right"
 msgstr "Kävele oikealle"
+
+msgid "Walk right (hold down)"
+msgstr "Kävele oikealle (pidä pohjassa)"
 
 msgid "Wall"
 msgstr "Muuri"
 
-msgid "Walls on / off (starts a new game)"
-msgstr "Seinät päälle / pois (aloittaa uuden pelin)"
+msgid "Walls / obstacles (starts a new game)"
+msgstr ""
+
+msgid "Walls and obstacles"
+msgstr ""
 
 msgid "Walls: off (go through the edge)"
 msgstr "Seinät: pois (reunan läpi pääsee)"
@@ -1933,6 +2255,9 @@ msgstr "KELTAINEN: seuraava tehtävä"
 msgid "YELLOW: start the level again"
 msgstr "KELTAINEN: aloita taso alusta"
 
+msgid "YELLOW: start the puzzle again"
+msgstr "KELTAINEN: aloita tehtävä alusta"
+
 msgid "Yellow"
 msgstr "Keltainen"
 
@@ -1944,6 +2269,12 @@ msgstr "Sinä"
 
 msgid "You (red)"
 msgstr "Sinä (punainen)"
+
+msgid "You brought back all three keys!"
+msgstr "Toit takaisin kaikki kolme avainta!"
+
+msgid "You finished every level!"
+msgstr "Läpäisit kaikki tasot!"
 
 msgid "You flew through every level!"
 msgstr "Lensit kaikkien tasojen läpi!"
@@ -2110,277 +2441,3 @@ msgstr "keltainen"
 #, python-format
 msgid "you %d, computer %d"
 msgstr "sinä %d, tietokone %d"
-
-msgid "1 / 2 / 3: jump left / up / right"
-msgstr "1 / 2 / 3: hyppy vasemmalle / ylös / oikealle"
-
-msgid "A hit takes your armour, a second hit a life. Find new weapons and armour; the demon at the end of each level has the key."
-msgstr "Osuma vie haarniskan, toinen osuma hengen. Etsi uusia aseita ja haarniskoja; jokaisen tason lopussa olevalla demonilla on avain."
-
-msgid "Armour"
-msgstr "Haarniska"
-
-msgid "Crouch / climb down"
-msgstr "Kyykisty / kiipeä alas"
-
-msgid "DOWN: crouch / climb down"
-msgstr "ALAS: kyykisty / kiipeä alas"
-
-msgid "Graveyard Knight"
-msgstr "Hautausmaan ritari"
-
-msgid "Jump / climb up"
-msgstr "Hyppää / kiipeä ylös"
-
-msgid "No armour"
-msgstr "Ei haarniskaa"
-
-msgid "OK: throw (hold down to keep throwing)"
-msgstr "OK: heitä (pohjassa: heittää jatkuvasti)"
-
-msgid "The castle"
-msgstr "Linna"
-
-msgid "The demon guards the key!"
-msgstr "Demoni vartioi avainta!"
-
-msgid "The graveyard"
-msgstr "Hautausmaa"
-
-msgid "The haunted forest"
-msgstr "Kummitusmetsä"
-
-msgid "Throw / start"
-msgstr "Heitä / aloita"
-
-msgid "UP: jump (on a ladder: climb)"
-msgstr "YLÖS: hyppää (tikkailla: kiipeä)"
-
-msgid "Walk left (hold down)"
-msgstr "Kävele vasemmalle (pidä pohjassa)"
-
-msgid "Walk right (hold down)"
-msgstr "Kävele oikealle (pidä pohjassa)"
-
-msgid "You brought back all three keys!"
-msgstr "Toit takaisin kaikki kolme avainta!"
-
-#, python-format
-msgid "%d of %d home (%d needed)"
-msgstr "%d / %d kotona (tarvittiin %d)"
-
-msgid "A wall in the way"
-msgstr "Seinä tiellä"
-
-msgid "All together"
-msgstr "Kaikki yhdessä"
-
-msgid "Arrows: move the pointer, OK: give the job, 1-8 or CH+ / CH-: choose the job"
-msgstr "Nuolet: siirrä osoitinta, OK: anna työ, 1-8 tai CH+ / CH-: valitse työ"
-
-msgid "BLUE: blow them all up (press twice)"
-msgstr "SININEN: räjäytä kaikki (paina kahdesti)"
-
-msgid "Basher"
-msgstr "Murtaja"
-
-msgid "Blocker"
-msgstr "Pysäyttäjä"
-
-msgid "Blow them all up (press twice)"
-msgstr "Räjäytä kaikki (paina kahdesti)"
-
-msgid "Bomb the ledge"
-msgstr "Räjäytä reunus"
-
-msgid "Bomber"
-msgstr "Pommittaja"
-
-#, python-format
-msgid "Bring %d of %d home"
-msgstr "Vie kotiin %d / %d"
-
-msgid "Builder"
-msgstr "Rakentaja"
-
-msgid "Climber"
-msgstr "Kiipeilijä"
-
-msgid "Dig down"
-msgstr "Kaiva alas"
-
-msgid "Digger"
-msgstr "Kaivaja"
-
-msgid "Down the hill"
-msgstr "Mäkeä alas"
-
-msgid "Fast forward"
-msgstr "Pikakelaus"
-
-msgid "Floater"
-msgstr "Leijuja"
-
-msgid "GREEN: fast forward"
-msgstr "VIHREÄ: pikakelaus"
-
-msgid "Give the job to the wanderer under the pointer / start"
-msgstr "Anna työ osoittimen alla olevalle / aloita"
-
-msgid "Little Wanderers"
-msgstr "Pikkuvaeltajat"
-
-msgid "Mind the gap"
-msgstr "Varo rakoa"
-
-msgid "Miner"
-msgstr "Louhija"
-
-msgid "Move the pointer (hold down)"
-msgstr "Siirrä osoitinta (pidä pohjassa)"
-
-msgid "Not enough this time."
-msgstr "Ei tarpeeksi tällä kertaa."
-
-#, python-format
-msgid "Out: %d   Home: %d / %d"
-msgstr "Ulkona: %d   Kotona: %d / %d"
-
-msgid "Press BLUE again to blow them all up"
-msgstr "Paina SINISTÄ uudelleen räjäyttääksesi kaikki"
-
-msgid "Press OK to play it again"
-msgstr "Paina OK pelataksesi uudelleen"
-
-msgid "Press OK to try again"
-msgstr "Paina OK yrittääksesi uudelleen"
-
-msgid "Steel and bricks"
-msgstr "Terästä ja tiiliä"
-
-msgid "Steel steps"
-msgstr "Teräsportaat"
-
-msgid "Stop right there"
-msgstr "Seis siihen"
-
-msgid "The long way home"
-msgstr "Pitkä kotimatka"
-
-msgid "Through and down"
-msgstr "Läpi ja alas"
-
-#, python-format
-msgid "To come: %d"
-msgstr "Tulossa: %d"
-
-msgid "Up and over"
-msgstr "Ylös ja yli"
-
-msgid "You finished every level!"
-msgstr "Läpäisit kaikki tasot!"
-
-#, python-format
-msgid "%d rings, %d beads, %d colours"
-msgstr "%d rengasta, %d helmeä, %d väriä"
-
-#, python-format
-msgid "(scrambled with %d)"
-msgstr "(sekoitettu %d siirrolla)"
-
-msgid "A new puzzle"
-msgstr "Uusi tehtävä"
-
-msgid "BLUE: a new puzzle"
-msgstr "SININEN: uusi tehtävä"
-
-msgid "LEFT / RIGHT: turn it"
-msgstr "VASEN / OIKEA: käännä sitä"
-
-msgid "Next ring inwards"
-msgstr "Seuraava rengas sisäänpäin"
-
-msgid "Next ring outwards"
-msgstr "Seuraava rengas ulospäin"
-
-msgid "OK: next puzzle when solved"
-msgstr "OK: seuraava tehtävä, kun ratkaistu"
-
-#, python-format
-msgid "Solved in %d moves!"
-msgstr "Ratkaistu %d siirrolla!"
-
-msgid "Start the puzzle again"
-msgstr "Aloita tehtävä alusta"
-
-msgid "Turn the ring anticlockwise"
-msgstr "Käännä rengasta vastapäivään"
-
-msgid "Turn the ring clockwise"
-msgstr "Käännä rengasta myötäpäivään"
-
-msgid "Turn the rings until every spoke from the middle outwards is one colour. A sign between two rings means they are linked: turning the ring the arrow comes from turns the other one too, green the same way, orange the other way."
-msgstr "Käännä renkaita, kunnes jokainen säde keskeltä ulospäin on yhtä väriä. Merkki kahden renkaan välissä tarkoittaa, että ne ovat kytketyt: kun käännät rengasta, josta nuoli lähtee, toinenkin kääntyy, vihreä samaan suuntaan, oranssi vastakkaiseen."
-
-msgid "Turning Rings"
-msgstr "Pyörivät renkaat"
-
-msgid "UP / DOWN: choose a ring"
-msgstr "YLÖS / ALAS: valitse rengas"
-
-msgid "YELLOW: start the puzzle again"
-msgstr "KELTAINEN: aloita tehtävä alusta"
-
-msgid "BLUE: choose the level"
-msgstr "SININEN: valitse taso"
-
-msgid "Choose the level"
-msgstr "Valitse taso"
-
-#, python-format
-msgid "LEFT / RIGHT: choose the level (1-%d)"
-msgstr "VASEN / OIKEA: valitse taso (1-%d)"
-
-msgid "MENU: choose the level"
-msgstr "MENU: valitse taso"
-
-msgid "Press OK to go on"
-msgstr "Paina OK jatkaaksesi"
-
-#, python-format
-msgid "%d colours, %d places"
-msgstr "%d väriä, %d paikkaa"
-
-msgid "1 / 2 / 3: choose a stack"
-msgstr "1 / 2 / 3: valitse pino"
-
-msgid "Arrows: move on the board"
-msgstr "Nuolet: liiku laudalla"
-
-msgid "Choose a stack"
-msgstr "Valitse pino"
-
-#, python-format
-msgid "Cleared: %d / %d"
-msgstr "Poistettu: %d / %d"
-
-msgid "GREEN: the next stack"
-msgstr "VIHREÄ: seuraava pino"
-
-msgid "Hex Stacks"
-msgstr "Kuusikulmiopinot"
-
-msgid "OK: put the stack down"
-msgstr "OK: laske pino"
-
-msgid "Put the stack down / start"
-msgstr "Laske pino / aloita"
-
-msgid "Put the stacks on empty places. Stacks side by side with the same colour on top slide together, and ten tiles of one colour on top are cleared. Clear enough tiles before the board is full."
-msgstr "Laske pinot tyhjiin paikkoihin. Vierekkäiset pinot, joiden päällä on sama väri, liukuvat yhteen, ja kymmenen samanväristä laattaa päällimmäisenä poistuu. Poista tarpeeksi laattoja ennen kuin lauta täyttyy."
-
-msgid "The board is full."
-msgstr "Lauta on täynnä."
-
-msgid "The next stack"
-msgstr "Seuraava pino"

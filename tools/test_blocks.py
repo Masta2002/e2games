@@ -7,7 +7,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
-import blocks_engine as be  # noqa: E402
+import blocks_engine as be
 
 # every rotation keeps 4 distinct cells inside the box; four turns = start
 for p in be.PIECES:
@@ -129,7 +129,7 @@ def play(seed, smart):
 
 for smart in (False, True):
 	res = [play(seed, smart) for seed in range(6)]
-	print("smart" if smart else "random", [(s, l) for s, l, lv, p in res])
+	print("smart" if smart else "random", [(s, n) for s, n, lv, p in res])
 	if smart:
 		assert min(r[1] for r in res) >= 30, "a careful player should clear many lines"
 print("blocks ok")

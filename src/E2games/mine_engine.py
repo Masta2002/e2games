@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - "Diamond Mine": a digging game in the style of the classic
 # rocks-and-diamonds games.  Original rules code, graphics and caves.
@@ -106,7 +105,7 @@ def build_cave(number):
 
 def _reach(rows, start):
 	"""Cells the player can reach by digging only (rocks and walls block)."""
-	seen = set([start])
+	seen = {start}
 	todo = [start]
 	while todo:
 		r, c = todo.pop()
@@ -148,7 +147,7 @@ def _make_reachable(rows, start, exit_pos, need, rng):
 		gems += 1
 
 
-class Mine(object):
+class Mine:
 	SELECT, PLAY, DYING, WON, OVER, DONE = range(6)
 
 	def __init__(self, rng=None):
@@ -339,7 +338,6 @@ class Mine(object):
 
 	def _fall(self, r, c, moved):
 		rows = self.rows
-		cell = rows[r][c]
 		pos = (r, c)
 		below = rows[r + 1][c]
 		if below == EMPTY:

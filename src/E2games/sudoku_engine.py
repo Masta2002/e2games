@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - sudoku generator, solver and game state.
 # Pure Python, no Enigma2 imports, so it can be tested on any machine.
@@ -15,7 +14,7 @@ COL = [i % 9 for i in range(81)]
 BOX = [(i // 27) * 3 + (i % 9) // 3 for i in range(81)]
 PEERS = []
 for _i in range(81):
-	PEERS.append(sorted(set(j for j in range(81) if j != _i and (ROW[j] == ROW[_i] or COL[j] == COL[_i] or BOX[j] == BOX[_i]))))
+	PEERS.append(sorted({j for j in range(81) if j != _i and (ROW[j] == ROW[_i] or COL[j] == COL[_i] or BOX[j] == BOX[_i])}))
 ALL = 0x3FE                      # bits 1..9
 
 # board graphics layout (pixels on a 1280x720 screen, see tools/make_sudoku.py)
@@ -113,7 +112,7 @@ def generate(difficulty, rng=None):
 	return puzzle, solution
 
 
-class Sudoku(object):
+class Sudoku:
 	def __init__(self, rng=None):
 		self.rng = rng or random.Random()
 		self.difficulty = EASY

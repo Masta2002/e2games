@@ -1,14 +1,8 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Balloon Flight screen (Enigma2 front end for balloon_engine).
-import json
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+from time import monotonic
 
-from enigma import eActionMap, ePoint, eSize, eTimer
+from enigma import eActionMap, eSize, eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -17,11 +11,13 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import balloon_engine as be
 from . import gamesave
+from .storage import loadSettings, saveSettings
 
 PF_X, PF_Y = 30, 40           # the playfield on a 1280x720 screen
 SIDE_X, SIDE_W = 960, 300
@@ -40,23 +36,12 @@ KEY_VENT = 108                # DOWN
 KEY_LEFT, KEY_RIGHT = 105, 106
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
+class E2Balloon(Drawing, Screen, HelpableScreen):
+	ORIGIN = (PF_X, PF_Y)         # place() uses places in the playfield
 
+	def sizeOf(self, key):
+		return be.SIZES.get(key)
 
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
-class E2Balloon(Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: pause"), "green": _("GREEN: speed"), "yellow": _("YELLOW: new game")}
 		scale, res = screenScale()
@@ -167,7 +152,7 @@ class E2Balloon(Screen, HelpableScreen):
 			"yellow": (self.keyNewGame, _("New game")),
 		}, -1)
 
-		data = loadSettings()
+		data = loadSettings(SAVE_FILE)
 		self.game = be.Game(highscore=int(data.get("high", 0)), reached=int(data.get("reached", 0)), speed=int(data.get("speed", be.DEFAULT_SPEED)))
 		self.paused = False
 		saved, extra = gamesave.restore("balloon", be, be.Game)
@@ -179,7 +164,6 @@ class E2Balloon(Screen, HelpableScreen):
 			self.paused = True
 		self.held = {}             # key -> time of its last event while held down
 		self.keysBound = False
-		self.pixmaps = {}
 		self.drawn = {}
 		self.slots = {"t": {}, "k": {}}
 		self.lastTick = monotonic()
@@ -190,11 +174,6 @@ class E2Balloon(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.ballScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	def keyHelpOnly(self):
 		# keys read directly from the remote (see rawKey) are listed in the
@@ -231,7 +210,7 @@ class E2Balloon(Screen, HelpableScreen):
 
 	def store(self):
 		g = self.game
-		saveSettings({"high": g.highscore, "reached": g.reached, "speed": g.speed})
+		saveSettings(SAVE_FILE, {"high": g.highscore, "reached": g.reached, "speed": g.speed})
 
 	# ---- keys -----------------------------------------------------------
 	def keyPause(self):
@@ -322,38 +301,10 @@ class E2Balloon(Screen, HelpableScreen):
 		self.draw()
 
 	# ---- drawing --------------------------------------------------------
-	def place(self, name, key, x=None, y=None):
-		"""Show picture `key` on a widget at playfield x, y (None hides it)."""
-		pos = None if x is None else (self.px(PF_X + x), self.px(PF_Y + y))
-		# a hidden widget has no place: it must be moved again when it is shown
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if old is None or old[0] != key:
-			size = be.SIZES.get(key)
-			if size is not None and (old is None or old[0] is None or be.SIZES.get(old[0]) != size):
-				widget.instance.resize(eSize(self.px(size[0]), self.px(size[1])))
-			widget.instance.setPixmap(self.pic(key))
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] is None:
-			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
 	def assign(self, kind, items, prefix, count):
 		"""Keep each visible thing on the same widget while it is on screen."""
 		slots = self.slots[kind]
-		keys = set(k for k, item in items)
+		keys = {k for k, item in items}
 		for k in list(slots):
 			if k not in keys:
 				del slots[k]

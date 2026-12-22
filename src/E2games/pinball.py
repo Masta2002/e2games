@@ -1,11 +1,6 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - pinball screen (Enigma2 front end for pinball_engine).
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+from time import monotonic
 
 from enigma import eActionMap, ePoint, eTimer
 
@@ -16,11 +11,15 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
+from .registry import groupName
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import pinball_engine as pe
 from . import gamesave
+from . import guard
+from .storage import readNumber, writeNumber
 
 FRAMES = 9                    # flipper animation frames (see tools/make_assets.py)
 FLIP_BOX = (80, 78)
@@ -42,22 +41,6 @@ def scoreFile(table):
 	return SCORE_FILE % ("_t%d" % (table + 1) if table else "")
 
 
-def readNumber(path, default=0):
-	try:
-		with open(path) as f:
-			return int(f.read().strip())
-	except Exception:
-		return default
-
-
-def writeNumber(path, value):
-	try:
-		with open(path, "w") as f:
-			f.write("%d\n" % value)
-	except Exception:
-		pass
-
-
 def lastTable():
 	table = readNumber(TABLE_FILE)
 	return table if 0 <= table < len(pe.TABLES) else 0
@@ -75,13 +58,13 @@ def tableHints():
 	]
 
 
-class E2Pinball(Screen, HelpableScreen):
+class E2Pinball(Drawing, Screen, HelpableScreen):
 	def __init__(self, session, table=0):
 		self.colorKeys = {"red": _("RED: left flipper"), "yellow": _("YELLOW: change table (between games)"), "blue": _("BLUE: right flipper")}
 		self.tableIndex = table if 0 <= table < len(pe.TABLES) else 0
 		spec = pe.TABLES[self.tableIndex]
 		scale, res = screenScale()
-		self.tableScale = s = scale
+		self.tableScale = scale
 		self.imgdir = imageFolder("")
 		v = self.px
 		img = self.imgdir
@@ -153,8 +136,8 @@ class E2Pinball(Screen, HelpableScreen):
 
 		for name in self.lightNames + ["plunger", "flipL", "flipR", "ball"]:
 			self[name] = Pixmap()
-		self["title"] = Label("E2games")
-		self["game"] = Label(_("Pinball"))
+		self["title"] = Label(_("Pinball"))
+		self["game"] = Label(groupName("pinball"))
 		self["table"] = Label("%s %d/%d: %s" % (_("Table"), self.tableIndex + 1, len(pe.TABLES), tableNames()[self.tableIndex]))
 		self["scoreCaption"] = Label(_("Score"))
 		self["score"] = Label("0")
@@ -411,3 +394,12 @@ class E2Pinball(Screen, HelpableScreen):
 				self[name].show()
 			else:
 				self[name].hide()
+
+
+def openPinball(session, table=None):
+	def closed(result=None):
+		# the pinball screen returns a table number when the player changes table
+		if isinstance(result, int):
+			guard.startGame(session, lambda session: openPinball(session, result), "pinball")
+
+	session.openWithCallback(closed, E2Pinball, lastTable() if table is None else table)

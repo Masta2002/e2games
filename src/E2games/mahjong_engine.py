@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - mahjong solitaire (tile matching).  Original rules code and
 # layouts.  Pure Python, no Enigma2 imports, so it can be tested anywhere.
@@ -88,24 +87,24 @@ def fortress():
 LAYOUTS = [("Turtle", turtle()), ("Pyramid", pyramid()), ("Wall", wall()), ("Fortress", fortress())]
 
 
-class Board(object):
+class Board:
 	def __init__(self, positions):
 		self.positions = list(positions)
-		self.index = dict((p, i) for i, p in enumerate(self.positions))
+		self.index = {p: i for i, p in enumerate(self.positions)}
 		n = len(self.positions)
 		# neighbours worked out once
 		self.above = [[] for i in range(n)]
 		self.left = [[] for i in range(n)]
 		self.right = [[] for i in range(n)]
-		for i, (l, x, y) in enumerate(self.positions):
+		for i, (lv, x, y) in enumerate(self.positions):
 			for j, (l2, x2, y2) in enumerate(self.positions):
 				if i == j or abs(y2 - y) >= 2:
 					continue
-				if l2 == l + 1 and abs(x2 - x) < 2:
+				if l2 == lv + 1 and abs(x2 - x) < 2:
 					self.above[i].append(j)
-				elif l2 == l and x2 - x == -2:
+				elif l2 == lv and x2 - x == -2:
 					self.left[i].append(j)
-				elif l2 == l and x2 - x == 2:
+				elif l2 == lv and x2 - x == 2:
 					self.right[i].append(j)
 
 	def free(self, i, present):
@@ -143,7 +142,7 @@ def solvable_deal(board, pairs, rng, present=None, tries=200):
 	return None
 
 
-class Game(object):
+class Game:
 	PLAY, WON, STUCK, LOST = "play", "won", "stuck", "lost"
 
 	def __init__(self, layout=0, seed=None):
@@ -256,13 +255,13 @@ class Game(object):
 
 	def nearest(self, i, dx, dy):
 		"""The free tile nearest to tile i in direction (dx, dy)."""
-		l, x, y = self.board.positions[i]
+		lv, x, y = self.board.positions[i]
 		best = None
 		for j in self.board.free_list(self.present):
 			if j == i:
 				continue
 			l2, x2, y2 = self.board.positions[j]
-			ex, ey = x2 - x - (l2 - l) * 0.2, y2 - y - (l2 - l) * 0.2
+			ex, ey = x2 - x - (l2 - lv) * 0.2, y2 - y - (l2 - lv) * 0.2
 			along = ex * dx + ey * dy
 			if along <= 0.5:
 				continue

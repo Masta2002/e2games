@@ -6,7 +6,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
-import dots_engine as de  # noqa: E402
+import dots_engine as de
 
 
 def draw(game, cells):

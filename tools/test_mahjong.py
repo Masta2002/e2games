@@ -6,7 +6,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
-import mahjong_engine as mj  # noqa: E402
+import mahjong_engine as mj
 
 
 def clear(game, rng):
@@ -30,11 +30,11 @@ def main():
 		assert n % 2 == 0 and n <= 144, (name, n)
 		assert len(set(positions)) == n, name
 		# no two tiles of one layer overlap; every upper tile rests on tiles
-		for i, (l, x, y) in enumerate(positions):
+		for i, (lv, x, y) in enumerate(positions):
 			for (l2, x2, y2) in positions[i + 1:]:
-				assert not (l == l2 and abs(x - x2) < 2 and abs(y - y2) < 2), (name, (l, x, y), (l2, x2, y2))
-			if l > 0:
-				assert any(l2 == l - 1 and abs(x - x2) < 2 and abs(y - y2) < 2 for (l2, x2, y2) in positions), (name, l, x, y)
+				assert not (lv == l2 and abs(x - x2) < 2 and abs(y - y2) < 2), (name, (lv, x, y), (l2, x2, y2))
+			if lv > 0:
+				assert any(l2 == lv - 1 and abs(x - x2) < 2 and abs(y - y2) < 2 for (l2, x2, y2) in positions), (name, lv, x, y)
 			assert 0 <= x <= 28 and 0 <= y <= 16, (name, x, y)
 	rng = random.Random(3)
 	shuffles = 0

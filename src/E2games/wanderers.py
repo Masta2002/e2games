@@ -1,12 +1,6 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Little Wanderers screen (Enigma2 front end for wanderers_engine).
-import json
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+# E2games - Lemmings screen (Enigma2 front end for wanderers_engine).
+from time import monotonic
 
 from enigma import eActionMap, ePoint, eSize, eTimer, gRGB
 
@@ -17,11 +11,13 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import wanderers_engine as we
 from . import gamesave
+from .storage import loadSettings, saveSettings
 
 PF_X, PF_Y = 30, 40           # the playfield on a 1280x720 screen
 FIELD_W, FIELD_H = we.COLS * we.CELL, we.ROWS * we.CELL
@@ -48,22 +44,6 @@ KEY_NEXT = (403, 407)         # channel -, next: down the list of jobs
 KEY_PREV = (402, 412)         # channel +, previous: up the list
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
 def levelName(number):
 	return (_("Dig down"), _("Mind the gap"), _("A wall in the way"), _("Up and over"), _("Down the hill"), _("Stop right there"),
 		_("Steel and bricks"), _("Bomb the ledge"), _("Through and down"), _("The long way home"), _("Steel steps"), _("All together"))[number]
@@ -79,7 +59,9 @@ def clock(seconds):
 	return "%d:%02d" % (seconds // 60, seconds % 60)
 
 
-class E2Wanderers(Screen, HelpableScreen):
+class E2Wanderers(Drawing, Screen, HelpableScreen):
+	ORIGIN = (PF_X, PF_Y)         # place() uses places in the playfield
+
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: pause"), "green": _("GREEN: fast forward"), "yellow": _("YELLOW: start the level again"),
 			"blue": _("BLUE: blow them all up (press twice)")}
@@ -137,7 +119,7 @@ class E2Wanderers(Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Little Wanderers"))
+		self.setTitle("E2games - " + _("Lemmings"))
 
 		self["bg"] = Pixmap()
 		for name in self.spriteNames + ["pointer", "panel"] + ["icon%d" % i for i in range(len(we.SKILLS))]:
@@ -147,7 +129,7 @@ class E2Wanderers(Screen, HelpableScreen):
 		for i, skill in enumerate(we.SKILLS):
 			self["skill%d" % i] = Label("%d  %s" % (i + 1, skillName(skill)))
 			self["count%d" % i] = Label("")
-		self["title"].setText(_("Little Wanderers"))
+		self["title"].setText(_("Lemmings"))
 		self["help"] = Label(_("Arrows: move the pointer, OK: give the job, 1-8 or CH+ / CH-: choose the job") + "\n" + _("MENU: choose the level"))
 		keyLabels(self, self.colorKeys)
 
@@ -171,7 +153,7 @@ class E2Wanderers(Screen, HelpableScreen):
 			"blue": (self.keyNuke, _("Blow them all up (press twice)")),
 		}, -1)
 
-		data = loadSettings()
+		data = loadSettings(SAVE_FILE)
 		self.reached = int(data.get("reached", 0))
 		self.best = data.get("best", {})
 		self.game = we.Game(reached=self.reached, best=self.best)
@@ -195,7 +177,6 @@ class E2Wanderers(Screen, HelpableScreen):
 		self.held = {}
 		self.heldSince = {}
 		self.keysBound = False
-		self.pixmaps = {}
 		self.drawn = {}
 		self.slots = {}
 		self.patchShown = 0
@@ -208,11 +189,6 @@ class E2Wanderers(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.wScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	def keyHelpOnly(self):
 		# keys read directly from the remote (see rawKey) are listed in the
@@ -246,7 +222,7 @@ class E2Wanderers(Screen, HelpableScreen):
 
 	def store(self):
 		self.reached = max(self.reached, self.game.reached)
-		saveSettings({"reached": self.reached, "best": self.game.best})
+		saveSettings(SAVE_FILE, {"reached": self.reached, "best": self.game.best})
 
 	# ---- choosing the level ----------------------------------------------
 	def keyMenu(self):
@@ -419,30 +395,6 @@ class E2Wanderers(Screen, HelpableScreen):
 		self.draw()
 
 	# ---- drawing --------------------------------------------------------
-	def place(self, name, key, x=None, y=None):
-		"""Show picture `key` on a widget at playfield x, y (None hides it)."""
-		pos = None if x is None else (self.px(PF_X + x), self.px(PF_Y + y))
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if old is None or old[0] != key:
-			widget.instance.setPixmap(self.pic(key))
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] is None:
-			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
 	def drawPatches(self):
 		game = self.game
 		c = we.CELL
@@ -467,7 +419,7 @@ class E2Wanderers(Screen, HelpableScreen):
 		self.drawPatches()
 		# the wanderers keep their widget while they are on the playfield
 		items = game.visible() if game.state == game.PLAY or game.state == game.DONE else []
-		keys = set(k for k, p, x, y in items)
+		keys = {k for k, p, x, y in items}
 		for k in list(self.slots):
 			if k not in keys:
 				del self.slots[k]
@@ -523,7 +475,7 @@ class E2Wanderers(Screen, HelpableScreen):
 			self["skillMark"].instance.move(ePoint(self.px(SIDE_X - 4), self.px(mark)))
 
 		if self.choosing:
-			msg = _("Little Wanderers") + "\n" + "%s %d: %s" % (_("Level"), game.number + 1, levelName(game.number)) + "\n"
+			msg = _("Lemmings") + "\n" + "%s %d: %s" % (_("Level"), game.number + 1, levelName(game.number)) + "\n"
 			msg += _("Bring %d of %d home") % (lv["need"], lv["count"]) + "\n"
 			if self.reached > 0:
 				msg += _("LEFT / RIGHT: choose the level (1-%d)") % (self.reached + 1) + "\n"

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - four in a row screen (Enigma2 front end for four_engine).
 import json
@@ -12,11 +11,14 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
+from .registry import groupName
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import four_engine as fe
 from . import gamesave
+from .storage import loadSettings, saveSettings
 
 CELL = 80
 PAD = 16                      # see tools/make_four.py
@@ -31,28 +33,12 @@ SAVE_FILE = "/etc/enigma2/e2games_four.json"
 DISC_NAME = {fe.RED: "red", fe.YELLOW: "yellow"}
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
 def cellPos(c, r):
 	"""Top-left corner of the disc picture for column c, row r (row 0 = bottom)."""
 	return BOARD_X + PAD + c * CELL, BOARD_Y + PAD + (fe.ROWS - 1 - r) * CELL
 
 
-class E2Four(Screen, HelpableScreen):
+class E2Four(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: computer level (starts a new game)"), "green": _("GREEN: against the computer / two players (starts a new game)"), "yellow": _("YELLOW: new game")}
 		scale, res = screenScale()
@@ -93,7 +79,7 @@ class E2Four(Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Four in a Row"))
+		self.setTitle("E2games - " + _("Connect Four"))
 
 		for c in range(fe.COLS):
 			for r in range(fe.ROWS):
@@ -102,8 +88,8 @@ class E2Four(Screen, HelpableScreen):
 			self["ring%d" % i] = Pixmap()
 		self["falling"] = Pixmap()
 		self["cursor"] = Pixmap()
-		self["title"] = Label("E2games")
-		self["game"] = Label(_("Four in a Row"))
+		self["title"] = Label(_("Connect Four"))
+		self["game"] = Label(groupName("four"))
 		self["opponent"] = Label("")
 		self["statsCaption"] = Label("")
 		self["stats"] = Label("")
@@ -133,7 +119,7 @@ class E2Four(Screen, HelpableScreen):
 			"yellow": (self.keyNewGame, _("New game")),
 		}, -1)
 
-		data = loadSettings()
+		data = loadSettings(SAVE_FILE)
 		level = int(data.get("level", 1)) % len(fe.LEVELS)
 		self.allStats = data.get("stats", {})
 		saved, extra = gamesave.restore("four", fe, fe.Game)
@@ -197,7 +183,7 @@ class E2Four(Screen, HelpableScreen):
 		data = {"level": game.level, "two": game.two_players, "stats": self.allStats}
 		if data != self.saved:
 			self.saved = json.loads(json.dumps(data))
-			saveSettings(data)
+			saveSettings(SAVE_FILE, data)
 
 	def busy(self):
 		return self.fall is not None or self.game.computer_turn()
@@ -304,11 +290,6 @@ class E2Four(Screen, HelpableScreen):
 			self.fall = None
 
 	# ---- drawing --------------------------------------------------------
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
 	def draw(self):
 		game = self.game
 		board = game.board

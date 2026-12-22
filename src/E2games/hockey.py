@@ -1,14 +1,8 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - air hockey screen (Enigma2 front end for hockey_engine).
-import json
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+from time import monotonic
 
-from enigma import eActionMap, ePoint, eTimer
+from enigma import eActionMap, eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -17,11 +11,13 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import hockey_engine as he
 from . import gamesave
+from .storage import loadSettings, saveSettings
 
 RIM = 24                      # tools/make_hockey.py
 TABLE_X, TABLE_Y = 20, 110
@@ -37,23 +33,7 @@ KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT = 103, 108, 105, 106
 KEYS_OK = (352, 28)
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
-class E2Hockey(Screen, HelpableScreen):
+class E2Hockey(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: pause"), "green": _("GREEN: computer level (new game)"), "yellow": _("YELLOW: new game")}
 		scale, res = screenScale()
@@ -130,7 +110,7 @@ class E2Hockey(Screen, HelpableScreen):
 			"yellow": (self.keyNewGame, _("New game")),
 		}, -1)
 
-		data = loadSettings()
+		data = loadSettings(SAVE_FILE)
 		self.game = he.Game(int(data.get("level", 1)) % len(he.LEVELS))
 		wins = data.get("wins", [0, 0])
 		if isinstance(wins, list) and len(wins) == 2:
@@ -144,7 +124,6 @@ class E2Hockey(Screen, HelpableScreen):
 		self.paused = False
 		self.held = {}
 		self.keysBound = False
-		self.pixmaps = {}
 		self.drawn = {}
 		self.lastTick = monotonic()
 		self.timer = eTimer()
@@ -154,11 +133,6 @@ class E2Hockey(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.hockeyScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	def keyHelpOnly(self):
 		# keys read directly from the remote (see rawKey) are listed in the
@@ -191,7 +165,7 @@ class E2Hockey(Screen, HelpableScreen):
 			gamesave.forget("hockey")
 
 	def store(self):
-		saveSettings({"level": self.game.level, "wins": self.game.wins})
+		saveSettings(SAVE_FILE, {"level": self.game.level, "wins": self.game.wins})
 
 	# ---- keys -----------------------------------------------------------
 	def rawKey(self, key, flag):
@@ -271,30 +245,6 @@ class E2Hockey(Screen, HelpableScreen):
 			self.close()
 
 	# ---- drawing --------------------------------------------------------
-	def place(self, name, key, x=None, y=None):
-		pos = None if x is None else (self.px(x), self.px(y))
-		# a hidden widget has no place: it must be moved again when it is shown
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] != key:
-			widget.instance.setPixmap(self.pic(key))
-		if old is None or old[0] is None:
-			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
 	def disc(self, name, key, d):
 		half = d.r + 3
 		self.place(name, key, PLAY_X + d.x - half, PLAY_Y + d.y - half)

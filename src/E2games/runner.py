@@ -1,13 +1,8 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - LCD Runner screen (Enigma2 front end for runner_engine).
 import json
 import os
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+from time import monotonic
 
 from enigma import eActionMap, ePoint, eTimer
 
@@ -18,10 +13,12 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from . import runner_engine as re_
 from .keyhelp import keyHeight, keyLabels, keySkin
+from .storage import readNumber, saveSettings, writeNumber
 
 # layout: the same numbers as tools/make_runner.py
 PANEL_X, PANEL_Y, PANEL_W, PANEL_H = 30, 40, 900, 640
@@ -43,22 +40,6 @@ KEY_LEFT, KEY_RIGHT, KEY_UP = 105, 106, 103
 KEYS_JUMP = (352, 28)         # OK, ENTER
 
 
-def readNumber(path, default=0):
-	try:
-		with open(path) as f:
-			return int(f.read().strip())
-	except Exception:
-		return default
-
-
-def writeNumber(path, value):
-	try:
-		with open(path, "w") as f:
-			f.write("%d\n" % value)
-	except Exception:
-		pass
-
-
 def colX(c):
 	return COL_X0 + c * COL_W
 
@@ -68,7 +49,7 @@ def levelTop(level):
 	return LEVEL_TOP[0] - (LEVEL_TOP[0] - LEVEL_TOP[1]) * level
 
 
-class E2Runner(Screen, HelpableScreen):
+class E2Runner(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"yellow": _("YELLOW: new game"), "blue": _("BLUE: pause")}
 		scale, res = screenScale()
@@ -86,13 +67,13 @@ class E2Runner(Screen, HelpableScreen):
 
 		self.spriteNames = []
 		for c in range(re_.VIEW):
-			for l in range(re_.LEVELS):
-				top = LEVEL_TOP[l]
+			for lv in range(re_.LEVELS):
+				top = LEVEL_TOP[lv]
 				for name, x, y, w, h in (
-						("p%d_%d" % (c, l), colX(c) + (COL_W - PLAT_W) // 2, top - 36, PLAT_W, PLAT_H + 36),
-						("f%d_%d" % (c, l), colX(c) + (COL_W - ENEMY_W) // 2, top - 82, ENEMY_W, 82),
-						("s%d_%d" % (c, l), colX(c) + (COL_W - ENEMY_W - 10) // 2, top - 72, ENEMY_W + 10, ENEMY_H),
-						("h%d_%d" % (c, l), colX(c) + (COL_W - ENEMY_W) // 2, top - 84, ENEMY_W, ENEMY_H)):
+						("p%d_%d" % (c, lv), colX(c) + (COL_W - PLAT_W) // 2, top - 36, PLAT_W, PLAT_H + 36),
+						("f%d_%d" % (c, lv), colX(c) + (COL_W - ENEMY_W) // 2, top - 82, ENEMY_W, 82),
+						("s%d_%d" % (c, lv), colX(c) + (COL_W - ENEMY_W - 10) // 2, top - 72, ENEMY_W + 10, ENEMY_H),
+						("h%d_%d" % (c, lv), colX(c) + (COL_W - ENEMY_W) // 2, top - 84, ENEMY_W, ENEMY_H)):
 					sprite(name, x, y, w, h)
 					self.spriteNames.append(name)
 			sprite("cloud%d" % c, colX(c) + (COL_W - 90) // 2, LEVEL_TOP[3] - 100, 90, 70)
@@ -232,8 +213,7 @@ class E2Runner(Screen, HelpableScreen):
 				if os.path.exists(SAVE_FILE):
 					os.remove(SAVE_FILE)
 			else:
-				with open(SAVE_FILE, "w") as f:
-					json.dump(data, f)
+				saveSettings(SAVE_FILE, data)
 		except Exception as err:
 			print("[E2games] runner save error: %s" % err)
 
@@ -365,11 +345,6 @@ class E2Runner(Screen, HelpableScreen):
 		if old is None or old[0] is None:
 			widget.show()
 
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
 	def draw(self):
 		game = self.game
 		playing = game.state in (game.PLAY, game.DYING, game.CLEARED)
@@ -379,28 +354,28 @@ class E2Runner(Screen, HelpableScreen):
 			wc = left + c
 			inside = playing and wc < len(game.cols)
 			col = game.cols[wc] if inside else None
-			for l in range(re_.LEVELS):
+			for lv in range(re_.LEVELS):
 				plat = None
-				if inside and game.plat(wc, l):
-					if col.lift is not None and l not in col.plats:
+				if inside and game.plat(wc, lv):
+					if col.lift is not None and lv not in col.plats:
 						plat = "plat_lift"
-					elif l in col.items:
-						plat = "plat_used" if l in col.used else "plat_block"
+					elif lv in col.items:
+						plat = "plat_used" if lv in col.used else "plat_block"
 					else:
 						plat = "plat_plain"
-				self.showSprite("p%d_%d" % (c, l), plat)
+				self.showSprite("p%d_%d" % (c, lv), plat)
 				flame = None
-				if inside and col.flame == l and game.flame_on(wc):
+				if inside and col.flame == lv and game.flame_on(wc):
 					flame = "flame%d" % blink
-				self.showSprite("f%d_%d" % (c, l), flame)
-				self.showSprite("s%d_%d" % (c, l), "shell" if playing and any(b[0] == wc and b[1] == l for b in game.bullets) else None)
-				self.showSprite("h%d_%d" % (c, l), "hammer%d" % blink if playing and any(h[0] == wc and h[1] == l for h in game.hammers) else None)
+				self.showSprite("f%d_%d" % (c, lv), flame)
+				self.showSprite("s%d_%d" % (c, lv), "shell" if playing and any(b[0] == wc and b[1] == lv for b in game.bullets) else None)
+				self.showSprite("h%d_%d" % (c, lv), "hammer%d" % blink if playing and any(h[0] == wc and h[1] == lv for h in game.hammers) else None)
 			cloud = playing and game.cloud is not None and int(round(game.cloud)) == wc
 			self.showSprite("cloud%d" % c, "cloud" if cloud else None)
 		# goal flag
 		goal = len(game.cols) - 1
 		if playing and left <= goal < left + re_.VIEW:
-			lvl = max([l for l in range(re_.LEVELS) if game.plat(goal, l)] or [0])
+			lvl = max([lv for lv in range(re_.LEVELS) if game.plat(goal, lv)] or [0])
 			self.showSprite("flag", "flag", colX(goal - left) + 10, LEVEL_TOP[lvl] - 116)
 		else:
 			self.showSprite("flag", None)
@@ -435,7 +410,7 @@ class E2Runner(Screen, HelpableScreen):
 			self.setText("world", "%s %d  %s %d" % (_("World"), game.world + 1, _("Round"), game.loop + 1))
 		self.setText("score", str(game.score))
 		self.setText("high", str(game.highscore))
-		self.setText("lives", u"♥ %d" % max(0, game.lives) if game.state != game.TITLE else "")
+		self.setText("lives", "♥ %d" % max(0, game.lives) if game.state != game.TITLE else "")
 		if game.state == game.TITLE:
 			status = ""
 		elif spec["mode"] == "timer":
@@ -443,7 +418,7 @@ class E2Runner(Screen, HelpableScreen):
 		else:
 			status = "%d m" % max(0, len(game.cols) - 1 - game.col)
 		if game.star > 0.0:
-			status += u"  ★"
+			status += "  ★"
 		self.setText("status", status)
 
 		if game.state == game.TITLE:

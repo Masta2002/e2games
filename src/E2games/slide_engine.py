@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - sliding puzzle: put the tiles in order by sliding them into the
 # empty square.  Pure Python, no Enigma2 imports, so it can be tested anywhere.
@@ -10,7 +9,7 @@ SIZES = (3, 4, 5)
 MOVES = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}
 
 
-class Game(object):
+class Game:
 	PLAY, SOLVED = "play", "solved"
 
 	def __init__(self, size=4, seed=None):

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Hex Stacks: put stacks of coloured hexagon tiles on a board of
 # hexagons.  Neighbouring stacks with the same colour on top slide together,
@@ -56,7 +55,7 @@ def top_run(stack):
 	return colour, n
 
 
-class Game(object):
+class Game:
 	PLAY, CLEARED, OVER = "play", "cleared", "over"
 
 	def __init__(self, level=1, seed=None):
@@ -68,7 +67,7 @@ class Game(object):
 		self.rng = random.Random(seed)
 		self.board, self.colours, self.target = level_setup(level)
 		self.cells = cells_of(self.board)
-		self.stacks = dict((c, []) for c in self.cells)
+		self.stacks = {c: [] for c in self.cells}
 		self.cleared = 0
 		self.offers = [self.new_stack() for i in range(OFFERS)]
 		self.chosen = 0
@@ -117,7 +116,7 @@ class Game(object):
 				c = min(row) if dc > 0 else max(row)     # round to the other end
 			self.cursor = (r, c)
 			return
-		rows = sorted(set(y for y, x in self.cells))
+		rows = sorted({y for y, x in self.cells})
 		i = rows.index(r)
 		target = rows[(i + dr) % len(rows)]
 		# the cell in that row nearest to where the cursor is on screen
@@ -187,7 +186,7 @@ class Game(object):
 		return steps
 
 	def snapshot(self):
-		return dict((c, list(s)) for c, s in self.stacks.items() if s)
+		return {c: list(s) for c, s in self.stacks.items() if s}
 
 	def next_level(self):
 		self.new_level(self.level + 1)

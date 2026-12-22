@@ -8,7 +8,7 @@ import os
 import random
 import sys
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -22,7 +22,7 @@ SCORE_PANEL = (860, 300)
 POWER = (300, 26)
 
 
-class Pic(object):
+class Pic:
 	def __init__(self, w, h, fill=(0, 0, 0, 0)):
 		self.w, self.h = w, h
 		self.img = Image.new("RGBA", (int(w * SS), int(h * SS)), fill)
@@ -270,11 +270,11 @@ def main():
 	s = 2.0                  # only wqhd: src/E2games/imageload.py makes the others
 	for n in range(len(mg.HOLES)):
 		save(hole_picture(n), s, os.path.join(outdir, "hole%d.png" % (n + 1)), rgb=True)
-	lengths = sorted(set(m[2] for h in mg.HOLES for m in h.get("mills", [])))
+	lengths = sorted({m[2] for h in mg.HOLES for m in h.get("mills", [])})
 	for L in lengths:
 		for k in range(18):
 			save(mill_frame(L, math.radians(k * 5)), s, os.path.join(outdir, "mill%d_%d.png" % (L, k)))
-	sizes = sorted(set((sl[4], sl[5]) for h in mg.HOLES for sl in h.get("sliders", [])))
+	sizes = sorted({(sl[4], sl[5]) for h in mg.HOLES for sl in h.get("sliders", [])})
 	for w, h in sizes:
 		save(slider(w, h), s, os.path.join(outdir, "slider%dx%d.png" % (w, h)))
 	save(ball(), s, os.path.join(outdir, "ball.png"))

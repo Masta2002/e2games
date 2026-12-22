@@ -211,7 +211,7 @@ def save(img, s, path):
 
 def main():
 	pics = pictures()
-	mazes = dict(("maze%d" % i, maze_image(layout, WALL_COLORS[i % len(WALL_COLORS)])) for i, layout in enumerate(me.MAZES))
+	mazes = {"maze%d" % i: maze_image(layout, WALL_COLORS[i % len(WALL_COLORS)]) for i, layout in enumerate(me.MAZES)}
 	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "maze")

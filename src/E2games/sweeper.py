@@ -1,7 +1,5 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Minefield screen (Enigma2 front end for sweeper_engine).
-import json
+# E2games - Minesweeper screen (Enigma2 front end for sweeper_engine).
 
 from enigma import ePoint, eTimer
 
@@ -12,11 +10,14 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import sweeper_engine as se
 from . import gamesave
+from . import guard
+from .storage import loadSettings, saveSettings
 
 CELL = (64, 40, 36)           # square size for each level (tools/make_sweeper.py)
 AREA_X, AREA_Y, AREA_W, AREA_H = 30, 40, 870, 640
@@ -25,28 +26,12 @@ BG = "#1c2433"
 SAVE_FILE = "/etc/enigma2/e2games_sweeper.json"
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
 def openSweeper(session, level=None):
 	"""Open the game; another level has another board, so the screen closes
 	with the level and is opened again."""
 	def closed(*result):
 		if result and result[0] is not None:
-			openSweeper(session, result[0])
+			guard.startGame(session, lambda session: openSweeper(session, result[0]), "sweeper")
 	session.openWithCallback(closed, E2Sweeper, level)
 
 
@@ -54,10 +39,10 @@ def clock(seconds):
 	return "%d:%02d" % (seconds // 60, seconds % 60)
 
 
-class E2Sweeper(Screen, HelpableScreen):
+class E2Sweeper(Drawing, Screen, HelpableScreen):
 	def __init__(self, session, level=None):
 		self.colorKeys = {"red": _("RED: mark a mine"), "green": _("GREEN: level (new game)"), "yellow": _("YELLOW: new game")}
-		self.settings = loadSettings()
+		self.settings = loadSettings(SAVE_FILE)
 		if level is None:
 			level = int(self.settings.get("level", 0)) % len(se.LEVELS)
 		self.settings["level"] = level
@@ -101,14 +86,14 @@ class E2Sweeper(Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Minefield"))
+		self.setTitle("E2games - " + _("Minesweeper"))
 
 		for name in self.cellNames.values():
 			self[name] = Pixmap()
 		self["cursor"] = Pixmap()
 		for name in ("message", "messageBack", "title", "level", "info", "helpCaption"):
 			self[name] = Label("")
-		self["title"].setText(_("Minefield"))
+		self["title"].setText(_("Minesweeper"))
 		self["helpCaption"].setText(_("Controls"))
 		self["help"] = Label("\n".join((
 			_("Arrows: move"),
@@ -135,7 +120,6 @@ class E2Sweeper(Screen, HelpableScreen):
 		}, -1)
 
 		self.newBest = False
-		self.pixmaps = {}
 		self.drawn = {}
 		self.timer = eTimer()
 		self.timer.callback.append(self.tick)
@@ -146,9 +130,7 @@ class E2Sweeper(Screen, HelpableScreen):
 		return int(round(x * self.sweepScale))
 
 	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + "c%d_%s.png" % (self.cell, name))
-		return self.pixmaps[name]
+		return loadImage(self.imgDir + "c%d_%s.png" % (self.cell, name))
 
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
@@ -158,7 +140,7 @@ class E2Sweeper(Screen, HelpableScreen):
 	def gameStop(self):
 		self.timer.stop()
 		game = self.game
-		saveSettings(self.settings)
+		saveSettings(SAVE_FILE, self.settings)
 		name = "sweeper%d" % game.level
 		if game.state == game.PLAY:
 			gamesave.store(name, game, se)
@@ -187,7 +169,7 @@ class E2Sweeper(Screen, HelpableScreen):
 			if best is None or game.seconds < best:
 				self.settings["best%d" % game.level] = game.seconds
 				self.newBest = True
-			saveSettings(self.settings)
+			saveSettings(SAVE_FILE, self.settings)
 		self.draw()
 
 	def keyFlag(self):
@@ -208,19 +190,6 @@ class E2Sweeper(Screen, HelpableScreen):
 		if self.drawn.get(name) != key:
 			self.drawn[name] = key
 			self[name].instance.setPixmap(self.pic(key))
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
-	def setShown(self, name, on):
-		if self.drawn.get("vis_" + name) != on:
-			self.drawn["vis_" + name] = on
-			if on:
-				self[name].show()
-			else:
-				self[name].hide()
 
 	def key(self, cell):
 		game = self.game

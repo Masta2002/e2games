@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Sea Battle screen (Enigma2 front end for seabattle_engine).
-import json
+# E2games - Battleship screen (Enigma2 front end for seabattle_engine).
 
-from enigma import ePoint, eTimer
+from enigma import eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -12,11 +10,14 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
+from .registry import groupName
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import seabattle_engine as se
 from . import gamesave
+from .storage import loadSettings, saveSettings
 
 CELL = 38
 GRID_X = (60, 490)            # your sea, the computer's sea (1280x720 screen)
@@ -28,23 +29,7 @@ BG = "#0c1a2c"
 SAVE_FILE = "/etc/enigma2/e2games_seabattle.json"
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
-class E2SeaBattle(Screen, HelpableScreen):
+class E2SeaBattle(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: turn the ship"), "green": _("GREEN: place the whole fleet at random"),
 			"yellow": _("YELLOW: new game"), "blue": _("BLUE: computer level (new game)")}
@@ -93,7 +78,7 @@ class E2SeaBattle(Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Sea Battle"))
+		self.setTitle("E2games - " + _("Battleship"))
 
 		self.pixNames = ["s%d_%d" % (b, i) for b in range(2) for i in range(SHIP_CELLS)]
 		self.pixNames += ["m%d_%d_%d" % (b, c, r) for b in range(2) for r in range(se.SIZE) for c in range(se.SIZE)]
@@ -106,8 +91,8 @@ class E2SeaBattle(Screen, HelpableScreen):
 				self["row%d_%d" % (b, i)] = Label(str(i + 1))
 			self["sea%d" % b] = Label(_("Your sea") if b == 0 else _("The computer's sea"))
 			self["left%d" % b] = Label("")
-		self["title"] = Label("E2games")
-		self["game"] = Label(_("Sea Battle"))
+		self["title"] = Label(_("Battleship"))
+		self["game"] = Label(groupName("seabattle"))
 		self["status"] = Label("")
 		self["info"] = Label("")
 		self["helpCaption"] = Label(_("Controls"))
@@ -141,7 +126,7 @@ class E2SeaBattle(Screen, HelpableScreen):
 			"blue": (self.keyLevel, _("Computer level (new game)")),
 		}, -1)
 
-		data = loadSettings()
+		data = loadSettings(SAVE_FILE)
 		saved, extra = gamesave.restore("seabattle", se, se.Game)
 		self.game = saved if saved is not None and saved.state != saved.OVER else se.Game(level=int(data.get("level", 1)) % len(se.LEVELS))
 		wins = data.get("wins", [0, 0])
@@ -150,7 +135,6 @@ class E2SeaBattle(Screen, HelpableScreen):
 		self.anchor = (0, 0)        # where the ship being placed starts
 		self.horizontal = True
 		self.aim = (4, 4)
-		self.pixmaps = {}
 		self.drawn = {}
 		self.timer = eTimer()
 		self.timer.callback.append(self.computerShoots)
@@ -159,11 +143,6 @@ class E2SeaBattle(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.seaScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
@@ -176,7 +155,7 @@ class E2SeaBattle(Screen, HelpableScreen):
 		self.store()
 
 	def store(self):
-		saveSettings({"level": self.game.level, "wins": self.game.wins})
+		saveSettings(SAVE_FILE, {"level": self.game.level, "wins": self.game.wins})
 		game = self.game
 		if game.state == game.PLAY or (game.state == game.PLACE and game.placing > 0):
 			gamesave.store("seabattle", game, se)
@@ -262,30 +241,6 @@ class E2SeaBattle(Screen, HelpableScreen):
 		self.keyNewGame()
 
 	# ---- drawing --------------------------------------------------------
-	def place(self, name, key, x=None, y=None):
-		pos = None if x is None else (self.px(x), self.px(y))
-		# a hidden widget has no place: it must be moved again when it is shown
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] != key:
-			widget.instance.setPixmap(self.pic(key))
-		if old is None or old[0] is None:
-			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
 	def cellXY(self, b, cell):
 		return GRID_X[b] + cell[0] * CELL, GRID_Y + cell[1] * CELL
 

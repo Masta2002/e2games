@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Last Card screen (Enigma2 front end for lastcard_engine).
-import json
+# E2games - UNO screen (Enigma2 front end for lastcard_engine).
 
-from enigma import ePoint, eTimer
+from enigma import eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -12,11 +10,14 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
+from .registry import groupName
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyLabels, keySkin
 from . import lastcard_engine as le
 from . import gamesave
+from .storage import loadSettings, saveSettings
 
 CW, CH = 90, 135
 SW, SH = 46, 69
@@ -34,23 +35,7 @@ BG = "#0b5a2a"
 SAVE_FILE = "/etc/enigma2/e2games_lastcard.json"
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
-class E2LastCard(Screen, HelpableScreen):
+class E2LastCard(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: computer level (new match)"), "green": _("GREEN: number of computer players (new match)"),
 			"yellow": _("YELLOW: new match")}
@@ -82,7 +67,7 @@ class E2LastCard(Screen, HelpableScreen):
 		pix("pickframe", 48, 48, 7)
 		label("title", 20, 8, 300, 50, 38, "#ffffff")
 		label("game", 20, 56, 300, 34, 24, "#bfe8c8")
-		label("scores", 960, 10, 300, 130, 19, "#ffffff", valign="top")
+		label("scores", 960, 8, 300, 140, 17, "#ffffff", valign="top")
 		label("direction", 760, 300, 110, 40, 22, "#bfe8c8")
 		label("pileInfo", DECK_X - 170, DECK_Y + CH // 2 - 13, 160, 26, 17, "#bfe8c8", "right")
 		label("status", 240, 440, 800, 60, 24, "#ffe060", "center", "center")
@@ -96,7 +81,7 @@ class E2LastCard(Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Last Card"))
+		self.setTitle("E2games - " + _("UNO"))
 
 		self.pixNames = ["deck", "pile", "colour", "frame", "pickframe"] + ["pick%d" % i for i in range(4)] + ["h%d" % i for i in range(HAND_MAX)]
 		self.pixNames += ["o%d_%d" % (p, k) for p in range(1, 4) for k in range(SHOWN_BACKS)]
@@ -104,8 +89,8 @@ class E2LastCard(Screen, HelpableScreen):
 			self[name] = Pixmap()
 		for p in range(1, 4):
 			self["oname%d" % p] = Label("")
-		self["title"] = Label("E2games")
-		self["game"] = Label(_("Last Card"))
+		self["title"] = Label(_("UNO"))
+		self["game"] = Label(groupName("lastcard"))
 		self["scores"] = Label("")
 		self["direction"] = Label("")
 		self["pileInfo"] = Label("")
@@ -128,7 +113,7 @@ class E2LastCard(Screen, HelpableScreen):
 			"yellow": (self.keyNewMatch, _("New match")),
 		}, -1)
 
-		data = loadSettings()
+		data = loadSettings(SAVE_FILE)
 		saved, extra = gamesave.restore("lastcard", le, le.Game)
 		if saved is not None and saved.state != saved.MATCH_OVER:
 			self.game = saved            # the match you left last time
@@ -136,7 +121,6 @@ class E2LastCard(Screen, HelpableScreen):
 			self.game = le.Game(players=int(data.get("players", 4)), level=int(data.get("level", 1)) % len(le.LEVELS))
 		self.cursor = 0
 		self.pickIndex = 0
-		self.pixmaps = {}
 		self.drawn = {}
 		self.timer = eTimer()
 		self.timer.callback.append(self.computerPlays)
@@ -146,11 +130,6 @@ class E2LastCard(Screen, HelpableScreen):
 	def px(self, x):
 		return int(round(x * self.cardScale))
 
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
-
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
 		for name in self.pixNames:
@@ -159,7 +138,7 @@ class E2LastCard(Screen, HelpableScreen):
 
 	def gameStop(self):
 		self.timer.stop()
-		saveSettings({"players": self.game.players, "level": self.game.level})
+		saveSettings(SAVE_FILE, {"players": self.game.players, "level": self.game.level})
 		game = self.game
 		if game.state != game.MATCH_OVER:
 			gamesave.store("lastcard", game, le)
@@ -252,36 +231,6 @@ class E2LastCard(Screen, HelpableScreen):
 		self.keyNewMatch()
 
 	# ---- drawing --------------------------------------------------------
-	def place(self, name, key, x=None, y=None):
-		pos = None if x is None else (self.px(x), self.px(y))
-		# a hidden widget has no place: it must be moved again when it is shown
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] != key:
-			widget.instance.setPixmap(self.pic(key))
-		if old is None or old[0] is None:
-			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
-	def moveLabel(self, name, x, y):
-		pos = (self.px(x), self.px(y))
-		if self.drawn.get(name + "@") != pos:
-			self.drawn[name + "@"] = pos
-			self[name].instance.move(ePoint(*pos))
-
 	def playerName(self, p):
 		return _("You") if p == 0 else _("Computer %d") % p
 

@@ -1,192 +1,124 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - a small collection of games for Enigma2 receivers.
-import json
+# E2games - a collection of games for Enigma2 receivers: the start menu.
 import os
 import time
 
-from enigma import ePoint, eTimer
+from enigma import ePoint, eTimer, gFont
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Plugins.Plugin import PluginDescriptor
 from Screens.HelpMenu import HelpableScreen
+from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
-from . import _
+from . import _, __version__
+from . import guard
+from . import registry
+from . import theme
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import PLUGIN_DIR, fittingSize, loadScaled, release
+from .storage import loadSettings, saveSettings
 
-VERSION = "0.8.000"
 MENU_FILE = "/etc/enigma2/e2games_menu.json"
+RECENT_MAX = 12
+
+# folders of other game plugins that the menu offers when they are installed
+OTHER_GAMES = ("Backgammon", "Battleship", "Bowling", "Chess", "ConnectFour", "Dame", "Halma", "Lemmings",
+	"Ludo", "Mastermind", "Minesweeper", "Muehle", "Pacman", "RetroGaming", "Schiffe", "Snake", "Sokoban", "Solitaire",
+	"SpaceInvaders", "Sudoku", "TankWars", "Tetris", "Uno", "Yahtzee", "eSame", "vierg")
+
+COLS, ROWS = 6, 3
+TILE_W, TILE_H, GAP = 186, 166, 8
+GRID_X, GRID_Y = (1280 - COLS * TILE_W - (COLS - 1) * GAP) // 2, 122
+ICON = 104
+STAR = 28
+NAME_H, NAME_SIZE = 40, 20
 
 
 def inMainMenu():
 	"""Is E2games shown in the receiver's main menu too?"""
-	try:
-		with open(MENU_FILE) as f:
-			return bool(json.load(f).get("mainmenu", False))
-	except Exception:
-		return False
+	return bool(loadSettings(MENU_FILE).get("mainmenu", False))
 
 
-def setInMainMenu(on):
-	try:
-		with open(MENU_FILE, "w") as f:
-			json.dump({"mainmenu": bool(on)}, f)
-	except Exception:
-		pass
-
-
-def openPinball(session, table=None):
-	from .pinball import E2Pinball, lastTable
-
-	def closed(result=None):
-		# the pinball screen returns a table number when the player changes table
-		if isinstance(result, int):
-			openPinball(session, result)
-
-	session.openWithCallback(closed, E2Pinball, lastTable() if table is None else table)
-
-
-def gameList():
-	# (title, function that opens the game) - add new games here
-	from .backgammon import E2Backgammon
-	from .billiards import E2Billiards
-	from .blocks import E2Blocks
-	from .bowling import E2Bowling
-	from .chess import E2Chess
-	from .four import E2Four
-	from .invaders import E2Invaders
-	from .lastcard import E2LastCard
-	from .maze import E2Maze
-	from .seabattle import E2SeaBattle
-	from .balloon import E2Balloon
-	from .minigolf import E2Minigolf
-	from .mahjong import openMahjong
-	from .dots import openDots
-	from .slide import E2Slide
-	from .hockey import E2Hockey
-	from .arrows import openArrows
-	from .domino import E2Domino
-	from .sweeper import openSweeper
-	from .codebreak import openCodeBreaker
-	from .knight import E2Knight
-	from .wanderers import E2Wanderers
-	from .rings import E2Rings
-	from .hexsort import E2HexSort
-	from .snake import E2Snake
-	from .bubble import E2Bubble
-	from .g2048 import E2Game2048
-	from .mine import E2Mine
-	from .runner import E2Runner
-	from .solitaire import E2Solitaire
-	from .sudoku import E2Sudoku
-	return [
-		(_("Pinball"), openPinball),
-		(_("Solitaire"), lambda session: session.open(E2Solitaire)),
-		(_("Bubble Shooter"), lambda session: session.open(E2Bubble)),
-		(_("Sudoku"), lambda session: session.open(E2Sudoku)),
-		(_("Blocks"), lambda session: session.open(E2Blocks)),
-		("2048", lambda session: session.open(E2Game2048)),
-		(_("Diamond Mine"), lambda session: session.open(E2Mine)),
-		(_("LCD Runner"), lambda session: session.open(E2Runner)),
-		(_("Snake"), lambda session: session.open(E2Snake)),
-		(_("Four in a Row"), lambda session: session.open(E2Four)),
-		(_("Mouse Maze"), lambda session: session.open(E2Maze)),
-		(_("Star Defense"), lambda session: session.open(E2Invaders)),
-		(_("Chess"), lambda session: session.open(E2Chess)),
-		(_("Backgammon"), lambda session: session.open(E2Backgammon)),
-		(_("Bowling"), lambda session: session.open(E2Bowling)),
-		(_("Billiards"), lambda session: session.open(E2Billiards)),
-		(_("Last Card"), lambda session: session.open(E2LastCard)),
-		(_("Sea Battle"), lambda session: session.open(E2SeaBattle)),
-		(_("Balloon Flight"), lambda session: session.open(E2Balloon)),
-		(_("Minigolf"), lambda session: session.open(E2Minigolf)),
-		(_("Mahjong"), openMahjong),
-		(_("Connect Dots"), openDots),
-		(_("Sliding Puzzle"), lambda session: session.open(E2Slide)),
-		(_("Air Hockey"), lambda session: session.open(E2Hockey)),
-		(_("Arrow Escape"), openArrows),
-		(_("Domino"), lambda session: session.open(E2Domino)),
-		(_("Minefield"), openSweeper),
-		(_("Code Breaker"), openCodeBreaker),
-		(_("Graveyard Knight"), lambda session: session.open(E2Knight)),
-		(_("Little Wanderers"), lambda session: session.open(E2Wanderers)),
-		(_("Turning Rings"), lambda session: session.open(E2Rings)),
-		(_("Hex Stacks"), lambda session: session.open(E2HexSort)),
-	]
-
-
-# menu icon for each game in gameList(), same order
-OWN_ICONS = ("pinball", "solitaire", "bubble", "sudoku", "blocks", "2048", "mine", "runner", "snake", "four", "maze", "invaders", "chess", "backgammon", "bowling", "billiards", "lastcard", "seabattle", "balloon", "minigolf", "mahjong", "dots", "slide", "hockey", "arrows", "domino", "sweeper", "codebreak", "knight", "wanderers", "rings", "hexsort")
-
-
-# folders of other game plugins that the menu offers when they are installed
-OTHER_GAMES = ("Backgammon", "Battleship", "Bowling", "Chess", "ConnectFour", "Dame", "Halma", "Lemmings",
-	"Ludo", "Mastermind", "Minesweeper", "Muehle", "Pacman", "Schiffe", "Snake", "Sokoban", "Solitaire",
-	"SpaceInvaders", "Sudoku", "TankWars", "Tetris", "Uno", "Yahtzee")
-COLS, ROWS = 4, 2
-TILE_W, TILE_H, GAP_X, GAP_Y, TOP = 250, 220, 30, 25, 120
-ICON = 150
+def openGame(session, game):
+	"""Start a game by its id; False when it could not be opened."""
+	def opener(session):
+		start = registry.starter(game)
+		if isinstance(start, type):
+			session.open(start)
+		else:
+			start(session)
+	return guard.startGame(session, opener, game)
 
 
 def otherGames():
-	"""(title, open function) for game plugins installed separately."""
-	found = []
+	"""{id: (title, plugin)} of game plugins installed separately."""
+	found = {}
 	try:
 		from Components.PluginComponent import plugins
-		seen = set()
 		for p in plugins.getPlugins(PluginDescriptor.WHERE_PLUGINMENU):
 			folder = os.path.basename((p.path or "").rstrip("/"))
-			if folder in OTHER_GAMES and folder not in seen:
-				seen.add(folder)
-				name = p.name if p.name and p.name != "movex" else folder
-				found.append((name, lambda session, p=p: p(session=session)))
-	except Exception:
-		pass
-	return sorted(found, key=lambda g: g[0].lower())
+			if folder in OTHER_GAMES and "+" + folder not in found:
+				found["+" + folder] = (p.name if p.name and p.name != "movex" else folder, p)
+	except Exception as err:
+		print("[E2games] other games: %s" % err)
+	return found
 
 
 class E2gamesMenu(Screen, HelpableScreen):
 	def __init__(self, session):
-		scale, res = screenScale()
-		v = lambda x: int(round(x * scale))
-		self.iconDir = imageFolder("menu")
-		self.games = [(t, f, icon) for (t, f), icon in zip(gameList(), OWN_ICONS)] + [(t, f, "other") for t, f in otherGames()]
-		self.tilePos = []
-		x0 = (1280 - COLS * TILE_W - (COLS - 1) * GAP_X) // 2
+		self.menuScale, res = screenScale()
+		v = self.toPx
+		self.data = loadSettings(MENU_FILE)
+		for key in (registry.FAVOURITES, registry.RECENT):
+			# a file that was changed by hand may hold anything
+			games = self.data.get(key)
+			self.data[key] = [g for g in games if isinstance(g, str)] if isinstance(games, list) else []
+		self.others = otherGames()
+		self.names = {g: registry.gameName(g) for g in registry.GAMES}
+		self.names.update((g, title) for g, (title, plugin) in self.others.items())
+		bg = theme.BG
+		parts = ['<screen name="E2gamesMenu" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="%s">' % (v(1280), v(720), bg)]
+
+		def label(name, x, y, w, h, size, color, align="left", z=3, back=None):
+			parts.append('<widget name="%s" position="%d,%d" size="%d,%d" font="Regular;%d" halign="%s" valign="center" foregroundColor="%s" backgroundColor="%s" %szPosition="%d" />' % (
+				name, v(x), v(y), v(w), v(h), v(size), align, color, back or bg, "" if back else 'transparent="1" ', z))
+
+		label("title", GRID_X, 14, 500, 50, 36, theme.TEXT)
+		label("clock", 1280 - GRID_X - 300, 14, 300, 50, 30, theme.TEXT, "right")
+		self.tabW = (1280 - 2 * GRID_X) // len(registry.CATEGORIES)
+		label("tabMark", GRID_X, 70, self.tabW, 38, 20, theme.TEXT, back=theme.LINE, z=1)
+		for i, category in enumerate(registry.CATEGORIES):
+			label("tab%d" % i, GRID_X + i * self.tabW, 70, self.tabW, 38, 20, theme.SOFT, "center")
+		label("tabLine", GRID_X, 108, 1280 - 2 * GRID_X, 2, 10, theme.TEXT, back=theme.LINE, z=1)
+		parts.append('<widget name="select" position="%d,%d" size="%d,%d" zPosition="1" alphatest="blend" />' % (v(GRID_X), v(GRID_Y), v(TILE_W), v(TILE_H)))
 		for i in range(COLS * ROWS):
-			self.tilePos.append((x0 + (i % COLS) * (TILE_W + GAP_X), TOP + (i // COLS) * (TILE_H + GAP_Y)))
-		bg = "#0c1633"
-		parts = ['<screen name="E2gamesMenu" position="center,center" size="%d,%d" title="E2games" flags="wfNoBorder" backgroundColor="%s">' % (v(1280), v(720), bg),
-			'<widget name="title" position="%d,%d" size="%d,%d" font="Regular;%d" halign="left" valign="center" foregroundColor="#ffffff" backgroundColor="%s" transparent="1" />' % (v(70), v(30), v(600), v(60), v(44), bg),
-			'<widget name="clock" position="%d,%d" size="%d,%d" font="Regular;%d" halign="right" valign="center" foregroundColor="#ffffff" backgroundColor="%s" transparent="1" />' % (v(910), v(30), v(300), v(60), v(36), bg),
-			'<widget name="select" position="%d,%d" size="%d,%d" zPosition="1" alphatest="blend" />' % (v(self.tilePos[0][0]), v(self.tilePos[0][1]), v(TILE_W), v(TILE_H))]
-		for i, (x, y) in enumerate(self.tilePos):
-			parts.append('<widget name="icon%d" position="%d,%d" size="%d,%d" zPosition="2" alphatest="blend" />' % (i, v(x + (TILE_W - ICON) // 2), v(y + 14), v(ICON), v(ICON)))
-			parts.append('<widget name="name%d" position="%d,%d" size="%d,%d" font="Regular;%d" halign="center" valign="center" foregroundColor="#e8eeff" backgroundColor="%s" transparent="1" zPosition="2" />' % (i, v(x + 6), v(y + 168), v(TILE_W - 12), v(46), v(24), bg))
-		parts.append('<widget name="hint" position="%d,%d" size="%d,%d" font="Regular;%d" halign="left" valign="center" foregroundColor="#8796c4" backgroundColor="%s" transparent="1" />' % (v(70), v(640), v(900), v(40), v(21), bg))
-		parts.append('<widget name="page" position="%d,%d" size="%d,%d" font="Regular;%d" halign="right" valign="center" foregroundColor="#8796c4" backgroundColor="%s" transparent="1" />' % (v(990), v(640), v(220), v(40), v(21), bg))
+			x, y = self.tileXY(i)
+			parts.append('<widget name="icon%d" position="%d,%d" size="%d,%d" zPosition="2" alphatest="blend" />' % (i, v(x + (TILE_W - ICON) // 2), v(y + 12), v(ICON), v(ICON)))
+			label("name%d" % i, x + 4, y + 120, TILE_W - 8, NAME_H, NAME_SIZE, theme.TEXT, "center")
+			parts.append('<widget name="star%d" position="%d,%d" size="%d,%d" zPosition="3" alphatest="blend" />' % (i, v(x + TILE_W - 36), v(y + 6), v(STAR), v(STAR)))
+		label("empty", 240, 300, 800, 80, 26, theme.MUTED, "center")
+		label("hint", GRID_X, 654, 960, 26, 18, theme.MUTED)
+		label("page", 1280 - GRID_X - 200, 654, 200, 26, 18, theme.MUTED, "right")
+		for i, colour in enumerate(("#ff5a5a", "#4cd964", "#ffd23c", "#4a9dff")):
+			label("key%d" % i, GRID_X + i * 290, 682, 280, 28, 18, colour)
 		parts.append('</screen>')
 		self.skin = "\n".join(parts)
-		self.toPx = v
-		self.skin, lateImages = prepareSkin(self.skin)
 		Screen.__init__(self, session)
-		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
 		self.setTitle("E2games")
-		self.index = 0
-		self.pageShown = -1
 		self["title"] = Label("E2games")
-		self["clock"] = Label("")
 		self["select"] = Pixmap()
+		for name in ["clock", "tabMark", "tabLine", "empty", "hint", "page"] + ["key%d" % i for i in range(4)]:
+			self[name] = Label("")
+		for i, category in enumerate(registry.CATEGORIES):
+			self["tab%d" % i] = Label(registry.categoryName(category))
 		for i in range(COLS * ROWS):
 			self["icon%d" % i] = Pixmap()
 			self["name%d" % i] = Label("")
-		self["hint"] = Label("")
-		self["page"] = Label("")
+			self["star%d" % i] = Pixmap()
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {
 			"ok": (self.keyOk, _("Play the selected game")),
 			"cancel": (self.close, _("Close")),
@@ -197,77 +129,181 @@ class E2gamesMenu(Screen, HelpableScreen):
 			"up": (self.keyUp, _("Game above")),
 			"down": (self.keyDown, _("Game below")),
 		}, -1)
+		self["channelActions"] = HelpableActionMap(self, "ChannelSelectBaseActions", {
+			"nextBouquet": (lambda: self.changeCategory(1), _("Next group")),
+			"prevBouquet": (lambda: self.changeCategory(-1), _("Previous group")),
+		}, -1)
 		self["colorActions"] = HelpableActionMap(self, "ColorActions", {
+			"red": (lambda: self.changeCategory(-1), _("Previous group")),
+			"green": (lambda: self.changeCategory(1), _("Next group")),
+			"yellow": (self.keyFavourite, _("Add to or remove from the favourites")),
 			"blue": (self.keyMainMenu, _("Show E2games in the main menu too (on / off)")),
 		}, -1)
-		self.showHint()
+		self.category = self.data.get("category", registry.ALL)
+		if self.category not in registry.CATEGORIES:
+			self.category = registry.ALL
+		self.games = []
+		self.index = 0
+		self.shownPage = None
 		self.clockTimer = eTimer()
 		self.clockTimer.callback.append(self.updateClock)
-		self.icons = {}
+		self.errorTimer = eTimer()
+		self.errorTimer.callback.append(self.showError)
 		self.onLayoutFinish.append(self.layoutDone)
-		self.onClose.append(self.clockTimer.stop)
+		self.onShown.append(self.backAgain)
+		self.onClose.append(self.menuClosed)
+
+	def toPx(self, x):
+		return int(round(x * self.menuScale))
+
+	def tileXY(self, i):
+		return GRID_X + (i % COLS) * (TILE_W + GAP), GRID_Y + (i // COLS) * (TILE_H + GAP)
+
+	def picture(self, name, width, height):
+		return loadScaled(os.path.join(PLUGIN_DIR, "images", "wqhd", "menu", name + ".png"), self.toPx(width), self.toPx(height), True)
 
 	def layoutDone(self):
-		self["select"].instance.setPixmap(loadImage(self.iconDir + "select.png"))
+		frame, star = self.picture("select", TILE_W, TILE_H), self.picture("star", STAR, STAR)
+		if frame is not None:
+			self["select"].instance.setPixmap(frame)
+		for i in range(COLS * ROWS):
+			if star is not None:
+				self["star%d" % i].instance.setPixmap(star)
+			self["star%d" % i].hide()
+		guard.listeners.append(self.gameFailed)
 		self.updateClock()
 		self.clockTimer.start(10000)
-		self.refresh()
+		self.fill(self.data.get("game"))
 
-	def showHint(self):
-		self["hint"].setText(_("OK: play    EXIT: close") + "    " + (_("BLUE: in main menu: yes") if inMainMenu() else _("BLUE: in main menu: no")) + "    v" + VERSION)
+	def menuClosed(self):
+		if self.gameFailed in guard.listeners:
+			guard.listeners.remove(self.gameFailed)
+		release(True)
+		self.clockTimer.stop()
+		self.errorTimer.stop()
+		self.remember()
 
-	def keyMainMenu(self):
-		# the main menu asks mainMenuEntry() each time it opens, so this
-		# works at once, without restarting the GUI
-		setInMainMenu(not inMainMenu())
-		self.showHint()
+	def backAgain(self):
+		"""The menu is shown again after a game."""
+		if guard.lastError:
+			self.errorTimer.start(100, True)
+
+	def gameFailed(self):
+		"""A game could not be opened (guard.py)."""
+		self.errorTimer.start(100, True)
+
+	def showError(self):
+		if not self.execing:
+			return                        # another screen is open: told when the menu is back
+		error = guard.takeError()
+		if error:
+			self.session.open(MessageBox, _("The game had to be closed because of an error:") + "\n\n" + error, MessageBox.TYPE_ERROR)
+
+	def remember(self):
+		self.data["category"] = self.category
+		self.data["game"] = self.current()
+		saveSettings(MENU_FILE, self.data)
 
 	def updateClock(self):
 		self["clock"].setText(time.strftime("%H:%M"))
 
-	def icon(self, name):
-		if name not in self.icons:
-			self.icons[name] = loadImage(self.iconDir + name + ".png")
-		return self.icons[name]
+	# ---- the list ---------------------------------------------------------
+	def current(self):
+		return self.games[self.index] if self.index < len(self.games) else None
+
+	def gamesOf(self, category):
+		if category == registry.FAVOURITES or category == registry.RECENT:
+			games = [g for g in self.data.get(category, []) if g in self.names]
+			if category == registry.RECENT:
+				return games
+		elif category == registry.ALL:
+			games = list(self.names)
+		else:
+			games = [g for g in registry.GAMES if registry.GAMES[g][0] == category]
+		return sorted(games, key=lambda g: self.names[g].lower())
+
+	def fill(self, select=None):
+		self.games = self.gamesOf(self.category)
+		self.index = self.games.index(select) if select in self.games else 0
+		self.shownPage = None
+		i = registry.CATEGORIES.index(self.category)
+		self["tabMark"].instance.move(ePoint(self.toPx(GRID_X + i * self.tabW), self.toPx(70)))
+		if self.games:
+			self["empty"].setText("")
+		elif self.category == registry.FAVOURITES:
+			self["empty"].setText(_("No favourites yet - YELLOW adds the selected game."))
+		else:
+			self["empty"].setText(_("No games played yet."))
+		self["hint"].setText(_("OK: play    EXIT: close    CH- / CH+: group") + "    v" + __version__)
+		self["key0"].setText(_("Previous group"))
+		self["key1"].setText(_("Next group"))
+		self["key3"].setText(_("In main menu: yes") if self.data.get("mainmenu") else _("In main menu: no"))
+		self.refresh()
 
 	def refresh(self):
 		per = COLS * ROWS
 		page = self.index // per
-		if page != self.pageShown:
-			self.pageShown = page
+		favourites = self.data.get(registry.FAVOURITES, [])
+		if page != self.shownPage:
+			self.shownPage = page
 			for i in range(per):
 				n = page * per + i
-				if n < len(self.games):
-					self["icon%d" % i].instance.setPixmap(self.icon(self.games[n][2]))
+				game = self.games[n] if n < len(self.games) else None
+				picture = self.picture(game if game in registry.GAMES else "other", ICON, ICON) if game else None
+				if picture is not None:
+					self["icon%d" % i].instance.setPixmap(picture)
 					self["icon%d" % i].show()
-					self["name%d" % i].setText(self.games[n][0])
 				else:
 					self["icon%d" % i].hide()
-					self["name%d" % i].setText("")
-			pages = (len(self.games) + per - 1) // per
-			self["page"].setText("%d / %d" % (page + 1, pages) if pages > 1 else "")
-		x, y = self.tilePos[self.index % per]
-		self["select"].instance.move(ePoint(self.toPx(x), self.toPx(y)))
+				name = self.names[game] if game else ""
+				self["name%d" % i].setText(name)
+				self["name%d" % i].instance.setFont(gFont("Regular", self.toPx(fittingSize(name, TILE_W - 8, NAME_H, NAME_SIZE))))
+				if game in favourites:
+					self["star%d" % i].show()
+				else:
+					self["star%d" % i].hide()
+			pages = max(1, (len(self.games) + per - 1) // per)
+			text = _("%d games") % len(self.games)
+			self["page"].setText("%s    %d / %d" % (text, page + 1, pages) if pages > 1 else text)
+		if self.games:
+			x, y = self.tileXY(self.index % per)
+			self["select"].instance.move(ePoint(self.toPx(x), self.toPx(y)))
+			self["select"].show()
+			self["key2"].setText(_("Remove favourite") if self.current() in favourites else _("Add favourite"))
+		else:
+			self["select"].hide()
+			self["key2"].setText("")
+
+	# ---- keys ---------------------------------------------------------------
+	def changeCategory(self, step):
+		n = len(registry.CATEGORIES)
+		self.category = registry.CATEGORIES[(registry.CATEGORIES.index(self.category) + step) % n]
+		self.fill()
+
+	def step(self, delta):
+		if self.games:
+			self.index = (self.index + delta) % len(self.games)
+			self.refresh()
 
 	def keyLeft(self):
-		self.index = (self.index - 1) % len(self.games)
-		self.refresh()
+		self.step(-1)
 
 	def keyRight(self):
-		self.index = (self.index + 1) % len(self.games)
-		self.refresh()
+		self.step(1)
 
 	def keyUp(self):
+		if not self.games:
+			return
 		if self.index >= COLS:
 			self.index -= COLS
 		else:
 			# wrap to the same column in the last row that has a game there
-			last = len(self.games) - 1
-			n = self.index + (last - self.index) // COLS * COLS
-			self.index = n
+			self.index += (len(self.games) - 1 - self.index) // COLS * COLS
 		self.refresh()
 
 	def keyDown(self):
+		if not self.games:
+			return
 		if self.index + COLS < len(self.games):
 			self.index += COLS
 		elif self.index // COLS < (len(self.games) - 1) // COLS:
@@ -276,9 +312,43 @@ class E2gamesMenu(Screen, HelpableScreen):
 			self.index %= COLS                    # wrap to the top
 		self.refresh()
 
+	def keyFavourite(self):
+		game = self.current()
+		if game is None:
+			return
+		favourites = self.data.setdefault(registry.FAVOURITES, [])
+		if game in favourites:
+			favourites.remove(game)
+		else:
+			favourites.append(game)
+		self.remember()
+		keep = self.index
+		if self.category == registry.FAVOURITES:
+			self.fill()
+			self.index = max(0, min(keep, len(self.games) - 1))
+		self.shownPage = None
+		self.refresh()
+
+	def keyMainMenu(self):
+		# the main menu asks mainMenuEntry() each time it opens, so this
+		# works at once, without restarting the GUI
+		self.data["mainmenu"] = not self.data.get("mainmenu", False)
+		self.remember()
+		self.fill(self.current())
+
 	def keyOk(self):
-		if 0 <= self.index < len(self.games):
-			self.games[self.index][1](self.session)
+		game = self.current()
+		if game is None:
+			return
+		recent = [g for g in self.data.get(registry.RECENT, []) if g != game]
+		self.data[registry.RECENT] = ([game] + recent)[:RECENT_MAX]
+		self.remember()
+		if self.category == registry.RECENT:
+			self.fill(game)
+		if game in self.others:
+			guard.startGame(self.session, lambda session: self.others[game][1](session=session), game)
+		else:
+			openGame(self.session, game)
 
 
 def main(session, **kwargs):

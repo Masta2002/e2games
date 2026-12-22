@@ -6,7 +6,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
-import backgammon_engine as be  # noqa: E402
+import backgammon_engine as be
 
 W, B = be.WHITE, be.BLACK
 
@@ -35,7 +35,9 @@ assert all(len(s) == 4 for s in be.sequences(P, W, (6, 6)))
 assert ((24, 21, 3), (21, 20, 1)) in be.sequences(P, B, (3, 1))
 
 # entering from the bar comes first, a closed point blocks
-p = empty(); p.bar[W] = 1; p.points[10] = 1
+p = empty()
+p.bar[W] = 1
+p.points[10] = 1
 for pt in (19, 20, 21, 22, 23, 24):
 	p.points[pt] = -2
 assert be.sequences(p, W, (3, 4)) == []
@@ -44,20 +46,29 @@ s = be.sequences(p, W, (3, 4))
 assert s and all(seq[0][0] == be.BAR and seq[0][1] == 22 for seq in s)
 
 # hitting a single checker sends it to the bar
-p = empty(); p.points[10] = 1; p.points[7] = -1
+p = empty()
+p.points[10] = 1
+p.points[7] = -1
 assert p.apply(W, (10, 7)) and p.bar[B] == 1 and p.points[7] == 1
 
 # bearing off: exact, or from the highest point with a bigger die
-p = empty(); p.points[3] = 1; p.points[1] = 1
+p = empty()
+p.points[3] = 1
+p.points[1] = 1
 seqs = be.sequences(p, W, (6, 5))
 assert any(m == (3, 0, 6) or m == (3, 0, 5) for seq in seqs for m in seq)
-p = empty(); p.points[5] = 1; p.points[2] = 1
+p = empty()
+p.points[5] = 1
+p.points[2] = 1
 assert (2, 0, 6) not in [m for seq in be.sequences(p, W, (6, 1)) for m in seq[:1]]
-p = empty(); p.points[7] = 1; p.points[2] = 1   # not all home: no bearing off yet
+p = empty()
+p.points[7] = 1
+p.points[2] = 1   # not all home: no bearing off yet
 assert all(m[1] != 0 for seq in be.sequences(p, W, (5, 1)) for m in seq[:1])
 
 # when only one die can be played it must be the larger one
-p = empty(); p.points[13] = 1
+p = empty()
+p.points[13] = 1
 p.points[7] = -2   # blocks the 6
 p.points[11] = -2  # blocks the 2 ... and 13-2-6=5? keep it simple
 for pt in (12, 9, 8, 6, 5):
@@ -67,14 +78,19 @@ assert s == [((13, 9, 4),)] or all(len(x) == 1 for x in s), s
 
 # game flow: steps, undo, win values
 g = be.Game(rng=random.Random(1))
-g.opening(); assert g.state == g.MOVE and g.turn in (W, B) and len(g.dice) == 2
+g.opening()
+assert g.state == g.MOVE and g.turn in (W, B) and len(g.dice) == 2
 first = g.next_moves()[0]
 assert g.step(first) and len(g.used) == 1
 assert g.undo_step() and g.used == [] and g.pos.key() == g.start_pos.key()
-p = empty(); p.off[W] = 15; p.off[B] = 3
+p = empty()
+p.off[W] = 15
+p.off[B] = 3
 assert p.winner() == W and p.win_value(W) == 1
-p.off[B] = 0; assert p.win_value(W) == 2
-p.points[3] = -1; assert p.win_value(W) == 3      # black still in white's home board
+p.off[B] = 0
+assert p.win_value(W) == 2
+p.points[3] = -1
+assert p.win_value(W) == 3      # black still in white's home board
 
 # whole games: computer against computer and against random play
 rng = random.Random(5)

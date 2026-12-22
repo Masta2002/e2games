@@ -2,11 +2,17 @@
 # Little Wanderers: every level is lost without jobs and won with a known
 # solution; the jobs change the cells as they should; levels, the end of a
 # level and the start level.
-import os, sys, time
+import os
+import sys
+import time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import wanderers_engine as we
 
-W = lambda w: w.state == "walk"
+
+def W(w):
+	return w.state == "walk"
+
+
 SOLUTIONS = {
 	0: [("digger", lambda w, g: W(w) and 90 <= w.x <= 95)],
 	1: [("builder", lambda w, g: W(w) and w.dir > 0 and 95 <= w.x <= 98), ("builder", lambda w, g: w.state == "shrug")],

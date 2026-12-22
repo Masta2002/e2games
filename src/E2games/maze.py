@@ -1,11 +1,6 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Mouse Maze screen (Enigma2 front end for maze_engine).
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+# E2games - Pac-Man screen (Enigma2 front end for maze_engine).
+from time import monotonic
 
 from enigma import ePoint, eTimer
 
@@ -16,11 +11,14 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
+from .registry import groupName
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import maze_engine as me
 from . import gamesave
+from .storage import readNumber, writeNumber
 
 TILE = 26
 SPRITE = 36                   # see tools/make_maze.py
@@ -30,29 +28,21 @@ TICK_MS = 30
 SPEED_FILE = "/etc/enigma2/e2games_maze.speed"
 GAME_SPEEDS = (0.4, 0.55, 0.7, 0.85, 1.0)   # share of full speed; 1.0 is the fastest
 SPEED_DEFAULT = 2
+LEVEL_FILE = "/etc/enigma2/e2games_maze.level"
+
+
+def scoreFile(difficulty):
+	"""Every difficulty has its own high score."""
+	return SCORE_FILE + (".easy", "", ".hard")[difficulty]
+
+
 SCORE_FILE = "/etc/enigma2/e2games_maze.score"
-CRUMB_CELLS = sorted(set((c, r) for layout in me.MAZES for r, row in enumerate(layout) for c, ch in enumerate(row) if ch in ".o"))
+CRUMB_CELLS = sorted({(c, r) for layout in me.MAZES for r, row in enumerate(layout) for c, ch in enumerate(row) if ch in ".o"})
 
 
-def readNumber(path, default=0):
-	try:
-		with open(path) as f:
-			return int(f.read().strip())
-	except Exception:
-		return default
-
-
-def writeNumber(path, value):
-	try:
-		with open(path, "w") as f:
-			f.write("%d\n" % value)
-	except Exception:
-		pass
-
-
-class E2Maze(Screen, HelpableScreen):
+class E2Maze(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
-		self.colorKeys = {"green": _("GREEN: game speed"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: pause")}
+		self.colorKeys = {"red": _("RED: difficulty (new game)"), "green": _("GREEN: game speed"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: pause")}
 		scale, res = screenScale()
 		self.mazeScale = scale
 		self.imgDir = imageFolder("maze")
@@ -98,7 +88,7 @@ class E2Maze(Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Mouse Maze"))
+		self.setTitle("E2games - " + _("Pac-Man"))
 
 		self["maze"] = Pixmap()
 		for name in self.crumbNames.values():
@@ -106,8 +96,8 @@ class E2Maze(Screen, HelpableScreen):
 		for name in ("bonus", "cat0", "cat1", "cat2", "cat3", "mouse"):
 			self[name] = Pixmap()
 		self["popup"] = Label("")
-		self["title"] = Label("E2games")
-		self["game"] = Label(_("Mouse Maze"))
+		self["title"] = Label(_("Pac-Man"))
+		self["game"] = Label(groupName("maze"))
 		self["scoreCaption"] = Label(_("Score"))
 		self["score"] = Label("0")
 		self["highCaption"] = Label(_("High score"))
@@ -140,21 +130,23 @@ class E2Maze(Screen, HelpableScreen):
 			"down": (lambda: self.keySteer("down"), _("Run down")),
 		}, -1)
 		self["colorActions"] = HelpableActionMap(self, "ColorActions", {
+			"red": (self.keyLevel, _("Difficulty (new game)")),
 			"green": (self.keySpeed, _("Game speed")),
 			"yellow": (self.keyNewGame, _("New game")),
 			"blue": (self.keyPause, _("Pause")),
 		}, -1)
 
-		self.game = me.Maze(highscore=readNumber(SCORE_FILE))
+		level = readNumber(LEVEL_FILE, 1)
+		level = level if level in (0, 1, 2) else 1
+		self.game = me.Maze(highscore=readNumber(scoreFile(level)), difficulty=level)
 		self.savedHigh = self.game.highscore
 		saved, extra = gamesave.restore("maze", me, me.Maze)
-		if saved is not None and saved.state == saved.PAUSE:
+		if saved is not None and saved.state == saved.PAUSE and saved.difficulty == level:
 			saved.highscore = max(saved.highscore, self.savedHigh)
 			self.game = saved            # the game you left last time, waiting paused
 		self.speedIndex = readNumber(SPEED_FILE, SPEED_DEFAULT)
 		if not 0 <= self.speedIndex < len(GAME_SPEEDS):
 			self.speedIndex = SPEED_DEFAULT
-		self.pixmaps = {}
 		self.drawn = {}
 		self.facing = "left"
 		self.lastTick = monotonic()
@@ -165,11 +157,6 @@ class E2Maze(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.mazeScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
@@ -198,7 +185,7 @@ class E2Maze(Screen, HelpableScreen):
 	def storeHighscore(self):
 		if self.game.highscore > self.savedHigh:
 			self.savedHigh = self.game.highscore
-			writeNumber(SCORE_FILE, self.savedHigh)
+			writeNumber(scoreFile(self.game.difficulty), self.savedHigh)
 
 	# ---- keys -----------------------------------------------------------
 	def keySteer(self, direction):
@@ -214,6 +201,15 @@ class E2Maze(Screen, HelpableScreen):
 	def keyNewGame(self):
 		self.storeHighscore()
 		self.game.new_game()
+		self.draw()
+
+	def keyLevel(self):
+		self.storeHighscore()
+		level = (self.game.difficulty + 1) % len(me.DIFFICULTY)
+		writeNumber(LEVEL_FILE, level)
+		self.savedHigh = readNumber(scoreFile(level))
+		self.game = me.Maze(highscore=self.savedHigh, difficulty=level)
+		self.facing = "left"
 		self.draw()
 
 	def keySpeed(self):
@@ -266,11 +262,6 @@ class E2Maze(Screen, HelpableScreen):
 			widget.instance.setPixmap(self.pic(key))
 		if old is None or old[0] is None:
 			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
 
 	def draw(self):
 		game = self.game
@@ -337,7 +328,7 @@ class E2Maze(Screen, HelpableScreen):
 		else:
 			self.setText("popup", "")
 		# panel
-		self.setText("speed", _("Speed: %d %%") % int(round(GAME_SPEEDS[self.speedIndex] * 100)) + "  " + _("(GREEN)"))
+		self.setText("speed", _("Speed: %d %%") % int(round(GAME_SPEEDS[self.speedIndex] * 100)) + "   " + (_("easy"), _("normal"), _("hard"))[game.difficulty])
 		self.setText("score", str(game.score))
 		self.setText("high", str(game.highscore))
 		self.setText("level", str(game.level))

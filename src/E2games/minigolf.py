@@ -1,15 +1,9 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - minigolf screen (Enigma2 front end for minigolf_engine).
-import json
 import math
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+from time import monotonic
 
-from enigma import ePoint, eSize, eTimer
+from enigma import eSize, eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -18,11 +12,13 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import minigolf_engine as mg
 from . import gamesave
+from .storage import loadSettings, saveSettings
 
 PF_X, PF_Y = 30, 40           # the course picture on a 1280x720 screen
 SIDE_X, SIDE_W = 960, 300
@@ -42,27 +38,13 @@ NAME_W, COL_W, TOTAL_W = 110, 36, 70
 SAVE_FILE = "/etc/enigma2/e2games_minigolf.json"
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
 def millSize(L):
 	return int(2 * L + 16)
 
 
-class E2Minigolf(Screen, HelpableScreen):
+class E2Minigolf(Drawing, Screen, HelpableScreen):
+	ORIGIN = (PF_X, PF_Y)         # place() uses places in the playfield
+
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: back to aiming"), "green": _("GREEN: number of players (new game)"),
 			"yellow": _("YELLOW: new game"), "blue": _("BLUE: scorecard")}
@@ -81,7 +63,7 @@ class E2Minigolf(Screen, HelpableScreen):
 
 		self.pixNames = []
 		pix("course", PF_X, PF_Y, mg.W, mg.H, 1)
-		self.mills = sorted(set(m[2] for h in mg.HOLES for m in h.get("mills", [])))
+		self.mills = sorted({m[2] for h in mg.HOLES for m in h.get("mills", [])})
 		maxMills = max(len(h.get("mills", [])) for h in mg.HOLES)
 		maxSliders = max(len(h.get("sliders", [])) for h in mg.HOLES)
 		big = max(self.mills or [10])
@@ -108,7 +90,7 @@ class E2Minigolf(Screen, HelpableScreen):
 			for c in range(CARD_COLS):
 				w = NAME_W if c == 0 else (TOTAL_W if c == CARD_COLS - 1 else COL_W)
 				color = "#96d7ff" if r == 0 else ("#8088b0" if r == 1 else "#ffffff")
-				label("sc%d_%d" % (r, c), x, top + r * 38, w, 34, 18 if c else 18, color, "left" if c == 0 else "center", z=10)
+				label("sc%d_%d" % (r, c), x, top + r * 38, w, 34, 18, color, "left" if c == 0 else "center", z=10)
 				self.cardNames.append("sc%d_%d" % (r, c))
 				x += w
 		# side panel
@@ -169,7 +151,7 @@ class E2Minigolf(Screen, HelpableScreen):
 			"blue": (self.keyCard, _("Scorecard")),
 		}, -1)
 
-		data = loadSettings()
+		data = loadSettings(SAVE_FILE)
 		self.best = int(data.get("best", 0))
 		saved, extra = gamesave.restore("minigolf", mg, mg.Game)
 		if saved is not None and saved.state != saved.OVER:
@@ -186,7 +168,6 @@ class E2Minigolf(Screen, HelpableScreen):
 		self.power = 0.0
 		self.powerClock = 0.0
 		self.showCard = False
-		self.pixmaps = {}
 		self.drawn = {}
 		self.lastTick = monotonic()
 		self.gameTimer = eTimer()
@@ -196,11 +177,6 @@ class E2Minigolf(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.golfScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
@@ -218,7 +194,7 @@ class E2Minigolf(Screen, HelpableScreen):
 		self.store()
 
 	def store(self):
-		saveSettings({"players": self.game.players, "best": self.best})
+		saveSettings(SAVE_FILE, {"players": self.game.players, "best": self.best})
 		game = self.game
 		started = game.hole > 0 or game.turn > 0 or game.strokes > 0
 		if game.state != game.OVER and started:
@@ -328,33 +304,6 @@ class E2Minigolf(Screen, HelpableScreen):
 		return self.game.turn == self.game.players - 1
 
 	# ---- drawing --------------------------------------------------------
-	def place(self, name, key, x=None, y=None, size=None):
-		"""Show picture `key` at course x, y (None hides it)."""
-		pos = None if x is None else (self.px(PF_X + x), self.px(PF_Y + y))
-		# a hidden widget has no place: it must be moved again when it is shown
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if old is None or old[0] != key:
-			if size is not None:
-				widget.instance.resize(eSize(self.px(size[0]), self.px(size[1])))
-			widget.instance.setPixmap(self.pic(key))
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] is None:
-			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
 	def setVisible(self, name, on):
 		if self.drawn.get("vis_" + name) != on:
 			self.drawn["vis_" + name] = on
@@ -424,7 +373,7 @@ class E2Minigolf(Screen, HelpableScreen):
 		self.setText("holeName", self.holeName(n))
 		for p in range(mg.PLAYERS):
 			if p < game.players:
-				mark = u"▶ " if p == game.turn and game.state != game.OVER else "   "
+				mark = "▶ " if p == game.turn and game.state != game.OVER else "   "
 				diff = game.to_par(p)
 				rel = "E" if diff == 0 else "%+d" % diff
 				self.setText("p%d" % p, "%s%s:  %d  (%s)" % (mark, self.playerName(p), game.total(p), rel))

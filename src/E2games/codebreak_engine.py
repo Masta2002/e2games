@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Code Breaker: find the hidden row of colours.
 # Original rules code.  Pure Python, no Enigma2 imports.
@@ -18,7 +17,7 @@ def score(guess, secret):
 	return black, common - black
 
 
-class Game(object):
+class Game:
 	PLAY, WON, LOST = "play", "won", "lost"
 
 	def __init__(self, level=1, rng=None):

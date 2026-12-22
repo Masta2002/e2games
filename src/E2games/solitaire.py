@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Klondike solitaire screen (Enigma2 front end for solitaire_engine).
 from enigma import ePoint, eSize, eTimer
@@ -10,6 +9,8 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
+from .registry import groupName
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
@@ -30,7 +31,7 @@ TOP_PILES = ("S", "W", "F0", "F1", "F2", "F3")
 TOP_COLS = (0, 1, 3, 4, 5, 6)   # column above which each top pile sits
 
 
-class E2Solitaire(Screen, HelpableScreen):
+class E2Solitaire(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: undo"), "green": _("GREEN: card to the foundation"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: turn a card from the stock")}
 		scale, res = screenScale()
@@ -90,8 +91,8 @@ class E2Solitaire(Screen, HelpableScreen):
 			self[name] = Pixmap()
 		for name in self.barNames:
 			self[name] = Label("")
-		self["title"] = Label("E2games")
-		self["game"] = Label(_("Solitaire"))
+		self["title"] = Label(_("Solitaire"))
+		self["game"] = Label(groupName("solitaire"))
 		self["movesCaption"] = Label(_("Moves"))
 		self["moves"] = Label("0")
 		self["timeCaption"] = Label(_("Time"))
@@ -105,8 +106,6 @@ class E2Solitaire(Screen, HelpableScreen):
 			_("EXIT: cancel selection / back to menu"),
 			_("HELP: remote control help"))))
 		keyLabels(self, self.colorKeys)
-
-
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {
 			"ok": (self.keyOk, _("Pick up or place cards")),

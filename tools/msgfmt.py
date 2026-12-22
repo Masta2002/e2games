@@ -8,7 +8,7 @@ import sys
 
 
 def parse(path):
-	entries, key, cur = {}, None, None
+	entries, cur = {}, None
 	msgid = msgstr = ""
 	for raw in open(path, encoding="utf-8"):
 		line = raw.strip()

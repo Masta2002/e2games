@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - falling blocks rules.
 # Pure Python, no Enigma2 imports, so it can be tested on any machine.
@@ -69,7 +68,7 @@ def gravity_interval(level):
 	return max(0.02, (0.8 - (level - 1) * 0.007) ** (level - 1))
 
 
-class Blocks(object):
+class Blocks:
 	PLAY, PAUSE, OVER = 0, 1, 2
 
 	def __init__(self, rng=None, highscore=0):

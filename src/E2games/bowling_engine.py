@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - ten-pin bowling: lane and pin physics (seen from above) and scoring.
 # Pure Python, no Enigma2 imports, so it can be tested on any machine.
@@ -49,7 +48,7 @@ def pin_spots():
 PIN_SPOTS = pin_spots()
 
 
-class Pin(object):
+class Pin:
 	def __init__(self, index):
 		self.index = index
 		self.x, self.y = PIN_SPOTS[index]
@@ -61,7 +60,7 @@ class Pin(object):
 		self.gone = False           # fell into the pit or the gutter: no longer on the deck
 
 
-class Lane(object):
+class Lane:
 	"""One roll: a ball rolls down the lane into the pins that are still standing."""
 
 	def __init__(self, standing=None, rng=None):
@@ -302,7 +301,7 @@ def marks(rolls):
 	return frames
 
 
-class Game(object):
+class Game:
 	"""A game of ten frames for one player."""
 	AIM, ROLL, OVER = "aim", "roll", "over"
 

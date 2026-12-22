@@ -1,13 +1,8 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - bowling screen (Enigma2 front end for bowling_engine).
 # The lane is seen from above; the view follows the ball down the lane.
 import math
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+from time import monotonic
 
 from enigma import ePoint, eSize, eTimer
 
@@ -18,11 +13,14 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
+from .registry import groupName
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import bowling_engine as be
 from . import gamesave
+from .storage import readNumber, writeNumber
 
 SCALE = 240                   # pixels per metre (see tools/make_bowling.py)
 LANE_CX = 400                 # middle of the lane on a 1280x720 screen
@@ -53,23 +51,7 @@ SCORE_FILE = "/etc/enigma2/e2games_bowling.score"
 PHASES = ("position", "aim", "spin", "power")
 
 
-def readNumber(path, default=0):
-	try:
-		with open(path) as f:
-			return int(f.read().strip())
-	except Exception:
-		return default
-
-
-def writeNumber(path, value):
-	try:
-		with open(path, "w") as f:
-			f.write("%d\n" % value)
-	except Exception:
-		pass
-
-
-class E2Bowling(Screen, HelpableScreen):
+class E2Bowling(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: back to the previous step"), "yellow": _("YELLOW: new game")}
 		scale, res = screenScale()
@@ -141,8 +123,8 @@ class E2Bowling(Screen, HelpableScreen):
 			self[name] = Pixmap()
 		self["powerFill"] = Label("")
 		self["powerCaption"] = Label(_("Power"))
-		self["title"] = Label("E2games")
-		self["game"] = Label(_("Bowling"))
+		self["title"] = Label(_("Bowling"))
+		self["game"] = Label(groupName("bowling"))
 		for f in range(10):
 			self["fn%d" % f] = Label(str(f + 1))
 			self["fm%d" % f] = Label("")
@@ -187,7 +169,6 @@ class E2Bowling(Screen, HelpableScreen):
 		self.cam = CAM_START
 		self.resultLeft = 0.0
 		self.doneLane = None
-		self.pixmaps = {}
 		self.drawn = {}
 		self.lastTick = monotonic()
 		self.gameTimer = eTimer()
@@ -197,11 +178,6 @@ class E2Bowling(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.laneScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
@@ -316,32 +292,8 @@ class E2Bowling(Screen, HelpableScreen):
 	def sx(self, wx):
 		return LANE_CX + wx * SCALE
 
-	def place(self, name, key, x=None, y=None):
-		pos = None if x is None else (self.px(x), self.px(y))
-		# a hidden widget has no place: it must be moved again when it is shown
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] != key:
-			widget.instance.setPixmap(self.pic(key))
-		if old is None or old[0] is None:
-			widget.show()
-
 	def visible(self, top, height):
 		return top < VIEW_BOT and top + height > VIEW_TOP
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
 
 	def draw(self):
 		game = self.game

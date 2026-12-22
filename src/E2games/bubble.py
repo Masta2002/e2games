@@ -1,11 +1,6 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - bubble shooter screen (Enigma2 front end for bubble_engine).
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+from time import monotonic
 
 from enigma import eActionMap, ePoint, eTimer
 
@@ -16,11 +11,14 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
+from .registry import groupName
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import bubble_engine as be
 from . import gamesave
+from .storage import readNumber, writeNumber
 
 FIELD_X, FIELD_Y = 464, 20    # field position on a 1280x720 screen
 BORDER = 8                    # see tools/make_bubbles.py
@@ -44,23 +42,7 @@ KEYS_SHOOT = (352, 103, 28)   # OK, UP, ENTER
 KEYS_SWAP = (108, 401)        # DOWN, BLUE
 
 
-def readNumber(path, default=0):
-	try:
-		with open(path) as f:
-			return int(f.read().strip())
-	except Exception:
-		return default
-
-
-def writeNumber(path, value):
-	try:
-		with open(path, "w") as f:
-			f.write("%d\n" % value)
-	except Exception:
-		pass
-
-
-class E2Bubble(Screen, HelpableScreen):
+class E2Bubble(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"green": _("GREEN: change aim speed"), "yellow": _("YELLOW: new game"), "blue": _("BLUE: swap with the next bubble")}
 		scale, res = screenScale()
@@ -128,8 +110,8 @@ class E2Bubble(Screen, HelpableScreen):
 
 		for name in self.spriteNames:
 			self[name] = Pixmap()
-		self["title"] = Label("E2games")
-		self["game"] = Label(_("Bubble Shooter"))
+		self["title"] = Label(_("Bubble Shooter"))
+		self["game"] = Label(groupName("bubble"))
 		self["scoreCaption"] = Label(_("Score"))
 		self["score"] = Label("0")
 		self["highCaption"] = Label(_("High score"))
@@ -344,11 +326,6 @@ class E2Bubble(Screen, HelpableScreen):
 			widget.instance.setPixmap(self.pixmaps[key])
 		if old is None:
 			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
 
 	def draw(self):
 		game = self.game

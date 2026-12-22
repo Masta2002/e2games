@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Sea Battle: sink the other side's fleet on a 10 x 10 sea.
 # Ships may not touch each other, not even at the corners. A hit gives
@@ -27,7 +26,7 @@ def ship_cells(length, c, r, horizontal):
 	return [(c + i, r) if horizontal else (c, r + i) for i in range(length)]
 
 
-class Ship(object):
+class Ship:
 	def __init__(self, cells):
 		self.cells = list(cells)
 		self.hits = set()
@@ -40,7 +39,7 @@ class Ship(object):
 		return len(self.hits) == len(self.cells)
 
 
-class Board(object):
+class Board:
 	def __init__(self):
 		self.ships = []
 		self.shots = {}             # cell -> MISS / HIT / AROUND
@@ -109,7 +108,7 @@ class Board(object):
 		return [len(s.cells) for s in self.ships if not s.sunk()]
 
 
-class Game(object):
+class Game:
 	"""The person (0) places a fleet and shoots at the computer's sea (1)."""
 	PLACE, PLAY, OVER = "place", "play", "over"
 
@@ -185,8 +184,8 @@ class Game(object):
 					return self.rng.choice(near)
 			return self.rng.choice(free)
 		# normal: count how many ways the ships still afloat could lie on each cell
-		weight = dict((cell, 0) for cell in free)
-		blocked = set(cell for cell, v in shots.items() if v != HIT)
+		weight = dict.fromkeys(free, 0)
+		blocked = {cell for cell, v in shots.items() if v != HIT}
 		blocked.update(cell for cell, v in shots.items() if v == HIT and board.ship_at(cell).sunk())
 		for length in board.afloat():
 			for horizontal in (True, False):

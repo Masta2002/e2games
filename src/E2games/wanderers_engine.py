@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Little Wanderers: lead a band of little wanderers from the hatch
 # to the door.  They walk on and on; give some of them a job (climb, float,
@@ -102,7 +101,7 @@ LEVELS = [
 ]
 
 
-class Wanderer(object):
+class Wanderer:
 	__slots__ = ("id", "x", "y", "dir", "state", "t", "fall", "climber", "floater", "bomb", "patch", "bricks")
 
 	def __init__(self, ident, x, y):
@@ -142,7 +141,7 @@ class Wanderer(object):
 		return "walk0_" + d
 
 
-class Game(object):
+class Game:
 	TITLE, PLAY, DONE = "title", "play", "done"
 
 	def __init__(self, reached=0, best=None):
@@ -169,7 +168,7 @@ class Game(object):
 		self.wanderers = []
 		self.patches = []          # [kind, x0, y0, x1, y1] in cells, x1 / y1 not included
 		self.changed = set()       # patch numbers that changed since the screen looked
-		self.skills = dict((s, lv["skills"].get(s, 0)) for s in SKILLS)
+		self.skills = {s: lv["skills"].get(s, 0) for s in SKILLS}
 		self.skill = next((s for s in SKILLS if self.skills[s]), SKILLS[0])
 		self.released = 0
 		self.saved = 0

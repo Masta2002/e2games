@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - backgammon screen (Enigma2 front end for backgammon_engine).
-import json
 
-from enigma import ePoint, eTimer
+from enigma import eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -12,10 +10,13 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
+from .registry import groupName
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import backgammon_engine as be
+from .storage import loadSettings, saveSettings
 
 # layout on a 1280x720 screen; the board numbers match tools/make_backgammon.py
 BOARD_X, BOARD_Y = 25, 60
@@ -36,22 +37,6 @@ SAVE_FILE = "/etc/enigma2/e2games_backgammon.json"
 SIDE_NAME = {be.WHITE: "white", be.BLACK: "black"}
 
 
-def loadGame():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveGame(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
 def colX(col):
 	return FRAME + col * POINT_W if col < 6 else BAR_X + BAR_W + (col - 6) * POINT_W
 
@@ -61,7 +46,7 @@ def pointPlace(p):
 	return (12 - p, False) if p <= 12 else (p - 13, True)
 
 
-class E2Backgammon(Screen, HelpableScreen):
+class E2Backgammon(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: take back a move"), "green": _("GREEN: opponent (computer level / two players), new game"),
 			"yellow": _("YELLOW: new game")}
@@ -130,8 +115,8 @@ class E2Backgammon(Screen, HelpableScreen):
 			self["nbar_" + side] = Label("")
 		for name in self.pixNames:
 			self[name] = Pixmap()
-		self["title"] = Label("E2games")
-		self["game"] = Label(_("Backgammon"))
+		self["title"] = Label(_("Backgammon"))
+		self["game"] = Label(groupName("backgammon"))
 		self["opponent"] = Label("")
 		self["score"] = Label("")
 		self["pips"] = Label("")
@@ -163,7 +148,7 @@ class E2Backgammon(Screen, HelpableScreen):
 			"yellow": (self.keyNewGame, _("New game")),
 		}, -1)
 
-		data = loadGame()
+		data = loadSettings(SAVE_FILE)
 		self.game = be.Game(level=int(data.get("level", 1)) % len(be.LEVELS), two_players=bool(data.get("two", False)))
 		score = data.get("score", {})
 		self.game.score = {be.WHITE: int(score.get("w", 0)), be.BLACK: int(score.get("b", 0))}
@@ -171,7 +156,6 @@ class E2Backgammon(Screen, HelpableScreen):
 		self.picked = None          # relative point of the picked-up checker
 		self.choice = 0             # index in the current list of choices
 		self.plan = []              # the computer's moves still to show
-		self.pixmaps = {}
 		self.drawn = {}
 		self.timer = eTimer()
 		self.timer.callback.append(self.timerFired)
@@ -180,11 +164,6 @@ class E2Backgammon(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.boardScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	# ---- saving -------------------------------------------------------
 	def restore(self, saved):
@@ -213,7 +192,7 @@ class E2Backgammon(Screen, HelpableScreen):
 			pos = game.start_pos if game.state == game.MOVE else game.pos
 			data["game"] = {"points": pos.points, "bar": [pos.bar[be.WHITE], pos.bar[be.BLACK]],
 				"off": [pos.off[be.WHITE], pos.off[be.BLACK]], "turn": game.turn, "state": game.state, "dice": list(game.dice)}
-		saveGame(data)
+		saveSettings(SAVE_FILE, data)
 
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
@@ -271,8 +250,8 @@ class E2Backgammon(Screen, HelpableScreen):
 		"""What LEFT / RIGHT choose from: checkers to pick up, or places to move to."""
 		steps = self.game.next_moves()
 		if self.picked is None:
-			return sorted(set(m[0] for m in steps), reverse=True)
-		return sorted(set(m[1] for m in steps if m[0] == self.picked), reverse=True)
+			return sorted({m[0] for m in steps}, reverse=True)
+		return sorted({m[1] for m in steps if m[0] == self.picked}, reverse=True)
 
 	# ---- keys -----------------------------------------------------------
 	def keyOk(self):
@@ -343,30 +322,6 @@ class E2Backgammon(Screen, HelpableScreen):
 		self.keyNewGame()
 
 	# ---- drawing --------------------------------------------------------
-	def place(self, name, key, x=None, y=None):
-		pos = None if x is None else (self.px(x), self.px(y))
-		# a hidden widget has no place: it must be moved again when it is shown
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] != key:
-			widget.instance.setPixmap(self.pic(key))
-		if old is None or old[0] is None:
-			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
-
 	def columnSpot(self, rel, side, dest):
 		"""Where the highlight for relative point rel of side goes: (x, y, image)."""
 		kind = "dest_" if dest else "sel_"

@@ -6,7 +6,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
-import invaders_engine as ie  # noqa: E402
+import invaders_engine as ie
 
 # layout fits the field
 G = ie.Invaders(rng=random.Random(1))
@@ -18,8 +18,11 @@ for blk in G.blocks.values():
 
 # fire starts the game, one shot at a time, a shot kills one creature
 assert G.state == G.READY
-G.fire(); assert G.state == G.PLAY and G.shot
-s = list(G.shot); G.fire(); assert G.shot == s
+G.fire()
+assert G.state == G.PLAY and G.shot
+s = list(G.shot)
+G.fire()
+assert G.shot == s
 G.ship_x = G.alien_rect(4, 4)[0] + 10
 G.shot = [G.ship_x + 20, ie.BUNKER_Y - 30]   # above the shields
 for i in range(100):
@@ -29,8 +32,12 @@ for i in range(100):
 assert len(G.alive()) == ie.COLS * ie.ROWS - 1 and G.score == ie.POINTS[ie.KINDS[4]], G.score
 
 # moving: the ship stays in the field
-G.set_move(-1); G.update(10); assert G.ship_x == ie.FIELD_X
-G.set_move(1); G.update(10); assert G.ship_x == ie.FIELD_X + ie.FIELD_W - ie.SHIP_W
+G.set_move(-1)
+G.update(10)
+assert G.ship_x == ie.FIELD_X
+G.set_move(1)
+G.update(10)
+assert G.ship_x == ie.FIELD_X + ie.FIELD_W - ie.SHIP_W
 G.set_move(0)
 
 # fewer creatures march faster
@@ -41,10 +48,12 @@ for k in list(G.aliens)[:40]:
 assert G.step_time() < full / 4
 
 # the formation turns at the edges and comes down
-G = ie.Invaders(rng=random.Random(2)); G.state = G.PLAY
+G = ie.Invaders(rng=random.Random(2))
+G.state = G.PLAY
 y0 = G.form_y
 for i in range(2000):
-	G.step_timer = 99; G.march(0)
+	G.step_timer = 99
+	G.march(0)
 	assert G.form_x >= ie.FIELD_X - 1 and G.form_x + (ie.COLS - 1) * ie.GAP_X + ie.ALIEN_W <= ie.FIELD_X + ie.FIELD_W + 1
 	if G.state != G.PLAY:
 		break
@@ -52,30 +61,41 @@ assert G.form_y > y0
 
 # creatures reaching the bottom end the game
 assert G.state == G.DEAD and G.lives == 0
-G.update(ie.RESPAWN_TIME + 0.1); assert G.state == G.OVER
+G.update(ie.RESPAWN_TIME + 0.1)
+assert G.state == G.OVER
 
 # a bomb takes a life and the ship comes back
-G = ie.Invaders(rng=random.Random(3)); G.state = G.PLAY
+G = ie.Invaders(rng=random.Random(3))
+G.state = G.PLAY
 G.bombs = [[G.ship_x + 20, ie.SHIP_Y - 5]]
-G.move_bombs(0.05); assert G.state == G.DEAD and G.lives == ie.LIVES - 1
-G.update(ie.RESPAWN_TIME + 0.01); assert G.state == G.PLAY
+G.move_bombs(0.05)
+assert G.state == G.DEAD and G.lives == ie.LIVES - 1
+G.update(ie.RESPAWN_TIME + 0.01)
+assert G.state == G.PLAY
 
 # shields take damage and disappear
-G = ie.Invaders(rng=random.Random(4)); G.state = G.PLAY
+G = ie.Invaders(rng=random.Random(4))
+G.state = G.PLAY
 blk = G.blocks[min(G.blocks)]
 for i in range(ie.BLOCK_HP):
 	assert G.damage_block(blk[0] + 2, blk[1] + 2, 4, 4)
 assert blk[2] == 0 and not G.damage_block(blk[0] + 2, blk[1] + 2, 4, 4)
 
 # saucer
-G = ie.Invaders(rng=random.Random(5)); G.state = G.PLAY
-G.ufo_timer = 0; G.move_ufo(0.01); assert G.ufo
+G = ie.Invaders(rng=random.Random(5))
+G.state = G.PLAY
+G.ufo_timer = 0
+G.move_ufo(0.01)
+assert G.ufo
 G.ufo[0] = 300.0
-G.shot = [320, ie.UFO_Y + 5]; G.move_shot(0.001)
+G.shot = [320, ie.UFO_Y + 5]
+G.move_shot(0.001)
 assert G.ufo is None and G.score in ie.UFO_POINTS and G.popup
 
 # extra life
-G = ie.Invaders(); G.add(ie.EXTRA_LIFE); assert G.lives == ie.LIVES + 1
+G = ie.Invaders()
+G.add(ie.EXTRA_LIFE)
+assert G.lives == ie.LIVES + 1
 
 # ---- bot: follow the lowest creature, dodge bombs ---------------------------
 

@@ -5,12 +5,17 @@
 import math
 import os
 import random
+import sys
 
 from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
+sys.path.insert(0, PLUGIN)
+import theme  # noqa: E402
+
 SS = 4
+BACK = tuple(int(theme.BG[i:i + 2], 16) for i in (1, 3, 5))        # the colour of the screens
 T = 48                       # tile size on a 1280x720 screen
 
 
@@ -19,11 +24,12 @@ def new(k):
 
 
 def save(img, k, s, outdir, name):
-	# tiles are opaque on black: a see-through pixel would show the TV picture
+	# tiles are opaque, on the colour of the screen (an empty square shows the
+	# screen): a see-through pixel would show the TV picture
 	img = img.resize((int(round(T * s)), int(round(T * s))), Image.LANCZOS)
-	black = Image.new("RGBA", img.size, (0, 0, 0, 255))
-	black.alpha_composite(img)
-	black.convert("RGB").save(os.path.join(outdir, name), optimize=True)
+	back = Image.new("RGBA", img.size, BACK + (255,))
+	back.alpha_composite(img)
+	back.convert("RGB").save(os.path.join(outdir, name), optimize=True)
 
 
 def circle(d, x, y, r, k, **kw):

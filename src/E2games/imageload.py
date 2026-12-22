@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - loading pictures for any screen size from one set of files.
 #
@@ -11,16 +10,20 @@
 import os
 import re
 import struct
+from collections import OrderedDict
 
 from enigma import ePicLoad
 
 from Tools.LoadPixmap import LoadPixmap
 
+from . import guard, theme
 from .screenscale import screenScale
 
 MASTER = ("wqhd", 2.0)
 SIZES = {"hd": 1.0, "fhd": 1.5, "wqhd": 2.0}
-_cache = {}                   # path -> pixmap, shared by all screens
+LIMIT = 32000000              # bytes: more pictures are not kept in memory
+_cache = OrderedDict()        # path -> (pixmap, bytes) until the screen is closed, the one used last at the end
+_menu = set()                 # the start menu's pictures: they stay while it is open
 _folder = re.compile(r"/images/(hd|fhd|wqhd)/")
 
 
@@ -42,7 +45,10 @@ def masterPath(path):
 def scaled(path, width, height):
 	"""Load a picture made smaller (or larger) to width x height, keeping transparency."""
 	loader = ePicLoad()
-	para = (width, height, 1, 1, False, 1, "#00000000")
+	# Aspect ratio 0: Enigma2 fills width x height.  Given a ratio it works out
+	# the size itself and can end a pixel short of the place; what stays free
+	# is then filled with a colour (a black line on some receivers).
+	para = (width, height, 0, 0, False, 1, "#00000000")
 	try:
 		loader.setPara(para)
 	except TypeError:
@@ -52,13 +58,45 @@ def scaled(path, width, height):
 	return None
 
 
+def loadFile(path):
+	"""LoadPixmap(), but Enigma2 does not keep the picture: openATV holds the last
+	256 it has loaded, whatever their size, and so the boards of closed games."""
+	return LoadPixmap(path, cached=False)
+
+
+def memory(pixmap):
+	size = pixmap.size()
+	return 4 * size.width() * size.height()
+
+
+def keep(key, pixmap):
+	"""Remember a picture.  When they take too much memory, those that were not used
+	for the longest time go.  What is on the screen stays there: its widget holds it."""
+	_cache[key] = pixmap, memory(pixmap) if pixmap else 0
+	total = sum(size for _pixmap, size in _cache.values())
+	for old in list(_cache):
+		if total <= LIMIT:
+			break
+		if old != key and old not in _menu:
+			total -= _cache.pop(old)[1]
+	return pixmap
+
+
+def kept(key):
+	"""A remembered picture, or None."""
+	if key not in _cache:
+		return None
+	_cache.move_to_end(key)
+	return _cache[key][0]
+
+
 def loadImage(path):
 	"""Drop-in for LoadPixmap(): the file itself if it is there, else a resized wqhd copy."""
-	pixmap = _cache.get(path)
+	pixmap = kept(path)
 	if pixmap is not None:
 		return pixmap
 	if os.path.exists(path):
-		pixmap = LoadPixmap(path)
+		pixmap = loadFile(path)
 	else:
 		master, factor = masterPath(path)
 		if not master or not os.path.exists(master):
@@ -71,9 +109,33 @@ def loadImage(path):
 			print("[E2games] could not resize %s: %s" % (master, err))
 			pixmap = None
 		if pixmap is None:
-			pixmap = LoadPixmap(master)        # better too big than nothing
-	_cache[path] = pixmap
-	return pixmap
+			pixmap = loadFile(master)          # better too big than nothing
+	return keep(path, pixmap)
+
+
+def loadScaled(path, width, height, menu=False):
+	"""A picture of any size (path in the wqhd folder) as width x height."""
+	key = (path, width, height)
+	if menu:
+		_menu.add(key)
+	if key not in _cache:
+		try:
+			keep(key, scaled(path, width, height))
+		except Exception as err:
+			print("[E2games] could not resize %s: %s" % (path, err))
+			keep(key, None)
+	return kept(key)
+
+
+def release(everything=False):
+	"""Forget the pictures of a closed game (the menu's stay).  They take
+	graphics memory, and a receiver has too little for the pictures of all games:
+	after some games the boards would stay black."""
+	if everything:
+		_menu.clear()
+	for key in list(_cache):
+		if key not in _menu:
+			del _cache[key]
 
 
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -92,14 +154,13 @@ _pixmapAttr = re.compile(r'<(ePixmap|widget)\b([^>]*?)\spixmap="([^"]+)"([^>]*)>
 
 
 def prepareSkin(skin):
-	"""Skin pictures whose file is not there for this size are loaded in code instead.
+	"""The pictures of a skin are loaded in code instead: the file may not be there
+	for this size, and Enigma2 would keep it (see loadFile).
 	Returns the changed skin and a list of (widget name, picture path)."""
 	late = []
 
 	def change(m):
 		tag, before, path, after = m.groups()
-		if os.path.exists(path):
-			return m.group(0)
 		attrs = before + after
 		if tag == "ePixmap":
 			name = "e2img%d" % len(late)
@@ -109,30 +170,30 @@ def prepareSkin(skin):
 		late.append((name, path))
 		return "<%s%s>" % (tag, attrs)
 
-	skin = _pixmapAttr.sub(change, skin)
+	skin = theme.unify(_pixmapAttr.sub(change, skin))
 	# help texts: made a little smaller when a language needs more room
 	for m in _helpLabel.finditer(skin):
 		late.append(("fit", m.group(1), int(m.group(2)), int(m.group(3)), int(m.group(4))))
 	return skin, late
 
 
-_helpLabel = re.compile(r'<widget name="(help)" position="[^"]*" size="(\d+),(\d+)" font="Regular;(\d+)"')
+_helpLabel = re.compile(r'<widget name="(help|title|game)" position="[^"]*" size="(\d+),(\d+)" font="Regular;(\d+)"')
 
 
 def fittingSize(text, width, height, size):
 	"""A font size (at most `size`) at which the text roughly fits the label:
 	labels wrap long lines, so count the lines it needs."""
-	smallest = int(size * 0.72)
+	smallest = int(size * 0.66)
 	while size > smallest:
 		per_line = max(8, int(width / (size * 0.5)))
 		lines = sum(max(1, -(-len(part) // per_line)) for part in text.split("\n"))
-		if lines * size * 1.15 <= height * 1.12:
+		if lines * size * 1.3 <= height:
 			break
 		size -= 1
 	return size
 
 
-class _SkinImages(object):
+class _SkinImages:
 	"""Sets the pictures of a screen's skin widgets once the screen is laid out."""
 
 	def __init__(self, screen, late):
@@ -149,6 +210,10 @@ class _SkinImages(object):
 			if pixmap is not None and self.screen[name].instance:
 				self.screen[name].instance.setPixmap(pixmap)
 
+	def closed(self):
+		getattr(self.screen, "pixmaps", {}).clear()
+		release()
+
 	def fit(self, name, width, height, size):
 		try:
 			widget = self.screen[name]
@@ -164,10 +229,13 @@ class _SkinImages(object):
 def attachSkinImages(screen, late):
 	"""Call after Screen.__init__: makes the widgets and sets their pictures when shown."""
 	from Components.Pixmap import Pixmap
+	guard.protect(screen)
 	for item in late:
 		if item[0] != "fit" and item[0] not in screen:
 			screen[item[0]] = Pixmap()
+	images = _SkinImages(screen, late)
+	screen.onClose.append(images.closed)
 	if late:
 		# Enigma2 runs anything in onLayoutFinish that is not a bound method with
 		# exec(), as code text: so this must be a method, not a plain function
-		screen.onLayoutFinish.insert(0, _SkinImages(screen, late).apply)
+		screen.onLayoutFinish.insert(0, images.apply)

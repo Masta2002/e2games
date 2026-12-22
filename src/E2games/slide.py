@@ -1,14 +1,8 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - sliding puzzle screen (Enigma2 front end for slide_engine).
-import json
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+from time import monotonic
 
-from enigma import ePoint, eSize, eTimer
+from enigma import eTimer
 
 from Components.ActionMap import HelpableActionMap
 from Components.Label import Label
@@ -17,11 +11,13 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import slide_engine as se
 from . import gamesave
+from .storage import loadSettings, saveSettings
 
 GAP = 6
 TILE = {3: 190, 4: 142, 5: 112}          # tools/make_slide.py
@@ -33,28 +29,12 @@ SLIDE_TIME = 0.12
 SAVE_FILE = "/etc/enigma2/e2games_slide.json"
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
 def timeText(seconds):
 	seconds = int(seconds)
 	return "%d:%02d" % (seconds // 60, seconds % 60)
 
 
-class E2Slide(Screen, HelpableScreen):
+class E2Slide(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: numbers or picture"), "green": _("GREEN: board size"), "yellow": _("YELLOW: new game")}
 		scale, res = screenScale()
@@ -122,7 +102,7 @@ class E2Slide(Screen, HelpableScreen):
 			"yellow": (self.keyNewGame, _("New game")),
 		}, -1)
 
-		data = loadSettings()
+		data = loadSettings(SAVE_FILE)
 		self.best = dict(data.get("best", {}))
 		size = int(data.get("size", 4))
 		self.mode = int(data.get("mode", 0)) % len(MODES)
@@ -133,7 +113,6 @@ class E2Slide(Screen, HelpableScreen):
 			self.game = se.Game(size if size in se.SIZES else 4)
 		self.newBest = False
 		self.anim = None            # (tile, from x, y, to x, y, start time)
-		self.pixmaps = {}
 		self.drawn = {}
 		self.clock = eTimer()
 		self.clock.callback.append(self.second)
@@ -144,11 +123,6 @@ class E2Slide(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.slideScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	def gameStart(self):
 		self["boardBack"].show()
@@ -163,7 +137,7 @@ class E2Slide(Screen, HelpableScreen):
 		self.store()
 
 	def store(self):
-		saveSettings({"size": self.game.n, "mode": self.mode, "best": self.best})
+		saveSettings(SAVE_FILE, {"size": self.game.n, "mode": self.mode, "best": self.best})
 		game = self.game
 		if game.state == game.PLAY and game.moves:
 			gamesave.store("slide", game, se)
@@ -251,35 +225,8 @@ class E2Slide(Screen, HelpableScreen):
 		n = self.game.n
 		return ("n%d_%d" if self.mode == 0 else MODES[self.mode] + "%d_%d") % (n, t)
 
-	def place(self, name, key, x=None, y=None, size=None):
-		pos = None if x is None else (self.px(x), self.px(y))
-		# a hidden widget has no place: it must be moved again when it is shown
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if old is None or old[0] != key:
-			if size is not None and self.drawn.get("size_" + name) != size:
-				self.drawn["size_" + name] = size
-				widget.instance.resize(eSize(self.px(size), self.px(size)))
-			widget.instance.setPixmap(self.pic(key))
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] is None:
-			widget.show()
-
 	def placeTile(self, t, x, y):
-		self.place("t%d" % t, self.tileKey(t), x, y, TILE[self.game.n])
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
+		self.place("t%d" % t, self.tileKey(t), x, y, (TILE[self.game.n], TILE[self.game.n]))
 
 	def draw(self):
 		game = self.game

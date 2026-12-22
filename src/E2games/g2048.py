@@ -1,13 +1,8 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - 2048 screen (Enigma2 front end for g2048_engine).
 import json
 import os
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+from time import monotonic
 
 from enigma import ePoint, eTimer
 
@@ -18,10 +13,13 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
+from .registry import groupName
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import g2048_engine as ge
+from .storage import readNumber, saveSettings, writeNumber
 
 BOARD_X = (1280 - ge.BOARD) // 2
 BOARD_Y = (720 - ge.BOARD) // 2
@@ -32,23 +30,7 @@ SAVE_FILE = "/etc/enigma2/e2games_2048.json"
 BEST_FILE = "/etc/enigma2/e2games_2048.best"
 
 
-def readNumber(path, default=0):
-	try:
-		with open(path) as f:
-			return int(f.read().strip())
-	except Exception:
-		return default
-
-
-def writeNumber(path, value):
-	try:
-		with open(path, "w") as f:
-			f.write("%d\n" % value)
-	except Exception:
-		pass
-
-
-class E2Game2048(Screen, HelpableScreen):
+class E2Game2048(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"red": _("RED: undo the last move"), "yellow": _("YELLOW: new game")}
 		scale, res = screenScale()
@@ -96,8 +78,8 @@ class E2Game2048(Screen, HelpableScreen):
 		for i in range(ge.CELLS):
 			self["t%d" % i] = Pixmap()
 			self["m%d" % i] = Pixmap()
-		self["title"] = Label("E2games")
-		self["game"] = Label("2048")
+		self["title"] = Label("2048")
+		self["game"] = Label(groupName("2048"))
 		self["scoreCaption"] = Label(_("Score"))
 		self["score"] = Label("0")
 		self["bestCaption"] = Label(_("Best score"))
@@ -177,8 +159,7 @@ class E2Game2048(Screen, HelpableScreen):
 				if os.path.exists(SAVE_FILE):
 					os.remove(SAVE_FILE)
 			else:
-				with open(SAVE_FILE, "w") as f:
-					json.dump(self.tiles.to_dict(), f)
+				saveSettings(SAVE_FILE, self.tiles.to_dict())
 		except Exception as err:
 			print("[E2games] 2048 save error: %s" % err)
 
@@ -281,11 +262,6 @@ class E2Game2048(Screen, HelpableScreen):
 			widget.instance.setPixmap(self.pixmaps[min(value, 2 ** MAX_POWER)])
 		if old is None or old[0] is None:
 			widget.show()
-
-	def setText(self, name, text):
-		if self.drawn.get(name) != text:
-			self.drawn[name] = text
-			self[name].setText(text)
 
 	def draw(self):
 		tiles = self.tiles

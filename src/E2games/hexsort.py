@@ -1,12 +1,6 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Hex Stacks screen (Enigma2 front end for hexsort_engine).
-import json
-from time import time
-try:
-	from time import monotonic
-except ImportError:
-	monotonic = time
+from time import monotonic
 
 from enigma import ePoint, eTimer
 
@@ -17,11 +11,13 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .drawing import Drawing
 from .screenscale import screenScale
-from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
+from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
 from . import hexsort_engine as he
 from . import gamesave
+from .storage import loadSettings, saveSettings
 
 HW, HH, SIDE = 64, 74, 6      # tools/make_hexsort.py
 ROWV = 56                     # rows of hexagons overlap a quarter
@@ -37,23 +33,7 @@ BG = "#161c30"
 SAVE_FILE = "/etc/enigma2/e2games_hexsort.json"
 
 
-def loadSettings():
-	try:
-		with open(SAVE_FILE) as f:
-			return dict(json.load(f))
-	except Exception:
-		return {}
-
-
-def saveSettings(data):
-	try:
-		with open(SAVE_FILE, "w") as f:
-			json.dump(data, f)
-	except Exception:
-		pass
-
-
-class E2HexSort(Screen, HelpableScreen):
+class E2HexSort(Drawing, Screen, HelpableScreen):
 	def __init__(self, session):
 		self.colorKeys = {"green": _("GREEN: the next stack"), "yellow": _("YELLOW: start the level again")}
 		scale, res = screenScale()
@@ -148,7 +128,7 @@ class E2HexSort(Screen, HelpableScreen):
 			"yellow": (self.keyRestart, _("Start the level again")),
 		}, -1)
 
-		self.settings = loadSettings()
+		self.settings = loadSettings(SAVE_FILE)
 		self.best = int(self.settings.get("best", 0))
 		self.saved = None
 		saved, extra = gamesave.restore("hexsort", he, he.Game)
@@ -160,7 +140,6 @@ class E2HexSort(Screen, HelpableScreen):
 		# first the level is chosen: any level up to the one after the best cleared
 		self.choosing = True
 		self.anim = None
-		self.pixmaps = {}
 		self.drawn = {}
 		self.timer = eTimer()
 		self.timer.callback.append(self.tick)
@@ -169,11 +148,6 @@ class E2HexSort(Screen, HelpableScreen):
 
 	def px(self, x):
 		return int(round(x * self.hexScale))
-
-	def pic(self, name):
-		if name not in self.pixmaps:
-			self.pixmaps[name] = loadImage(self.imgDir + name + ".png")
-		return self.pixmaps[name]
 
 	# ---- start / stop -------------------------------------------------
 	def gameStart(self):
@@ -187,7 +161,7 @@ class E2HexSort(Screen, HelpableScreen):
 		game = self.saved if self.choosing and self.saved is not None else self.game
 		self.settings["level"] = game.level + (1 if game.state == game.CLEARED else 0)
 		self.settings["best"] = max(self.best, game.best)
-		saveSettings(self.settings)
+		saveSettings(SAVE_FILE, self.settings)
 		if game.state == game.PLAY:
 			gamesave.store("hexsort", game, he)
 		else:
@@ -247,7 +221,7 @@ class E2HexSort(Screen, HelpableScreen):
 		if game.state == game.CLEARED:
 			game.next_level()
 			self.settings["level"] = game.level
-			saveSettings(self.settings)
+			saveSettings(SAVE_FILE, self.settings)
 			self.draw()
 			return
 		if game.state == game.OVER:
@@ -260,7 +234,7 @@ class E2HexSort(Screen, HelpableScreen):
 		self.best = max(self.best, game.best)
 		if game.state != game.PLAY:
 			self.settings["best"] = self.best
-			saveSettings(self.settings)
+			saveSettings(SAVE_FILE, self.settings)
 		if steps:
 			self.anim = [list(steps), monotonic(), None]
 			self.timer.start(30, False)
@@ -291,24 +265,6 @@ class E2HexSort(Screen, HelpableScreen):
 		self.draw()
 
 	# ---- drawing --------------------------------------------------------
-	def place(self, name, key, x=None, y=None):
-		pos = None if x is None else (self.px(x), self.px(y))
-		state = (key, pos if key is not None else None)
-		old = self.drawn.get(name)
-		if old == state:
-			return
-		self.drawn[name] = state
-		widget = self[name]
-		if key is None:
-			widget.hide()
-			return
-		if old is None or old[0] != key:
-			widget.instance.setPixmap(self.pic(key))
-		if pos is not None and (old is None or old[1] != pos):
-			widget.instance.move(ePoint(*pos))
-		if old is None or old[0] is None:
-			widget.show()
-
 	def setText(self, name, text, x=None, y=None):
 		if x is not None:
 			pos = (self.px(x), self.px(y))
@@ -319,14 +275,6 @@ class E2HexSort(Screen, HelpableScreen):
 			self.drawn[name] = text
 			self[name].setText(text)
 			if text:
-				self[name].show()
-			else:
-				self[name].hide()
-
-	def setShown(self, name, on):
-		if self.drawn.get("vis_" + name) != on:
-			self.drawn["vis_" + name] = on
-			if on:
 				self[name].show()
 			else:
 				self[name].hide()
@@ -348,7 +296,7 @@ class E2HexSort(Screen, HelpableScreen):
 			i = min(len(steps) - 1, int((monotonic() - start) / STEP_TIME))
 			f = ((monotonic() - start) - i * STEP_TIME) / STEP_TIME
 			what, data, snap = steps[i]
-			stacks = dict((c, snap.get(c, [])) for c in game.cells)
+			stacks = {c: snap.get(c, []) for c in game.cells}
 			if what == "move":
 				src, dst, colour, n = data
 				if f < 0.7:

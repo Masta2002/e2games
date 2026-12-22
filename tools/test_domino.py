@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Plays many dominoes matches between computer players and checks the rules
 # and the line on the table.
-import os, random, sys, time
+import os
+import random
+import sys
+import time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "E2games"))
 import domino_engine as de
 

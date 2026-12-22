@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - dominoes ("draw" game) against one to three computer players.
 # Original rules code.  Pure Python, no Enigma2 imports.
@@ -21,7 +20,7 @@ def pips(hand):
 	return sum(a + b for a, b in hand)
 
 
-class Game(object):
+class Game:
 	PLAY, ROUND, MATCH = "play", "round", "match"
 
 	def __init__(self, players=2, level=1, rng=None):

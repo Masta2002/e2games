@@ -12,8 +12,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
 import pinball_engine as pe  # noqa: E402
+import theme  # noqa: E402
 
 SS = 4                      # supersampling
+BACK = tuple(int(theme.BG[i:i + 2], 16) for i in (1, 3, 5))        # the colour of the screens
 FRAMES = 9                  # flipper animation frames
 FLIP_BOX = (80, 78)         # flipper image size in table units
 FLIP_ORG = (9, 39)          # pivot inside the left flipper image
@@ -63,7 +65,7 @@ def target(d, seg, k, fill, outline, pad=3.0):
 def table(n, s, outdir):
 	spec = pe.TABLES[n]
 	k = SS * s
-	img = new(pe.W, pe.H, k, (0, 0, 0, 255))
+	img = new(pe.W, pe.H, k, BACK + (255,))                # around the table: the colour of the screen
 	# playfield shape
 	outline = pe.wall_polylines(n)[0]
 	mask = Image.new("L", img.size, 0)
@@ -180,7 +182,7 @@ def ball(s, outdir):
 
 def lights(s, outdir):
 	k = SS * s
-	radii = sorted(set([int(r) for t in pe.TABLES for x, y, r in t["bumpers"]]))
+	radii = sorted({int(r) for t in pe.TABLES for x, y, r in t["bumpers"]})
 	for r in radii:
 		size = 2 * r + 12
 		img = new(size, size, k)
@@ -215,7 +217,7 @@ def lights(s, outdir):
 	circle(ImageDraw.Draw(img), 10, 10, 7, k, fill=(255, 235, 110, 255), outline=(255, 255, 230, 255), width=int(k))
 	done(img, k, s, "lane_lit.png", outdir)
 
-	for r in sorted(set(int(x[2]) for t in pe.TABLES for x in t["saucers"])):
+	for r in sorted({int(x[2]) for t in pe.TABLES for x in t["saucers"]}):
 		size = 2 * r + 16
 		img = new(size, size, k)
 		d = ImageDraw.Draw(img)

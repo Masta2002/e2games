@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - air hockey against the computer, seen from above.  Original rules
 # code.  Pure Python, no Enigma2 imports, so it can be tested anywhere.
@@ -18,7 +17,6 @@ PUCK_FRICTION = 0.12          # part of the speed lost every second
 WALL_BOUNCE = 0.9
 PADDLE_BOUNCE = 0.85
 PADDLE_ACCEL = 4200.0
-PADDLE_SPEED = 620.0          # the computer's paddle at most
 PLAYER_SPEED = (480.0, 300.0)   # your paddle: across and up / down (slower, easier to stop)
 PLAYER_ACCEL = 2600.0
 WIN = 7
@@ -30,7 +28,7 @@ STALL_TIME = 5.0              # a puck that does not move for this long is serve
 LEVELS = ((220.0, 0.05, 90.0), (340.0, 0.08, 55.0), (440.0, 0.10, 30.0))
 
 
-class Disc(object):
+class Disc:
 	def __init__(self, x, y, r):
 		self.x, self.y, self.r = float(x), float(y), r
 		self.vx = self.vy = 0.0
@@ -39,7 +37,7 @@ class Disc(object):
 		return math.hypot(self.vx, self.vy)
 
 
-class Game(object):
+class Game:
 	PLAY, GOAL_PAUSE, SERVE, OVER = "play", "goal", "serve", "over"
 
 	def __init__(self, level=1, seed=None):

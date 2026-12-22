@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # E2games - Klondike solitaire rules.
 # Pure Python, no Enigma2 imports, so it can be tested on any machine.
@@ -17,7 +16,7 @@ def is_red(card):
 	return card[1] in RED_SUITS
 
 
-class Klondike(object):
+class Klondike:
 	def __init__(self, rng=None):
 		self.rng = rng or random.Random()
 		self.stock = []
