@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the Graveyard Knight graphics (needs Pillow): the knight, his
+# Generates the Graveyard Knight graphics (see vector.py): the knight, his
 # enemies, weapons, items and a background picture for every room (drawn
 # from the room data in src/E2games/knight_engine.py).  Original design.
 # Usage: python3 tools/make_knight.py
@@ -9,7 +9,8 @@ import os
 import random
 import sys
 
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+import vector
+from vector import Image, ImageDraw, ImageFilter, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -281,10 +282,7 @@ def demon(frame, hit=False):
 	poly(d, [(28, 86), (22, 80), (24, 90)], DEMON_D)
 	out = done(img, 124, 112)
 	if hit:
-		white = Image.new("RGBA", out.size, (255, 255, 255, 0))
-		mask = out.split()[3].point(lambda a: int(a * 0.7))
-		white.putalpha(mask)
-		out = Image.alpha_composite(out, white)
+		out = out.tinted((255, 255, 255), 0.7)
 	return out
 
 
@@ -535,7 +533,6 @@ def tree(d, x, base, h, col, rng, dead):
 
 def main():
 	outdir = os.path.join(PLUGIN, "images", "wqhd", "knight")
-	os.makedirs(outdir, exist_ok=True)
 
 	def save(img, name, mirror=True):
 		img.save(os.path.join(outdir, name + "_r.png" if mirror else name + ".png"))
@@ -574,3 +571,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

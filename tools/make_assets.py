@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates all E2games pinball graphics from the engine geometry (needs Pillow).
+# Generates all E2games pinball graphics from the engine geometry (see vector.py).
 # Usage: python3 tools/make_assets.py
 import math
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import vector
+from vector import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -248,23 +249,10 @@ def lights(s, outdir):
 	done(img, k, s, "plunger.png", outdir)
 
 
-def icon():
-	k = SS
-	img = new(100, 40, k)
-	d = ImageDraw.Draw(img)
-	d.rounded_rectangle((0, 0, 100 * k - 1, 40 * k - 1), radius=7 * k, fill=(22, 24, 80, 255), outline=WALL + (255,), width=int(1.5 * k))
-	circle(d, 20, 20, 9, k, fill=(210, 60, 70, 255), outline=(255, 255, 255, 255), width=int(1.5 * k))
-	circle(d, 17, 17, 3, k, fill=(255, 220, 220, 255))
-	f = ImageFont.truetype(FONT, int(13 * k))
-	d.text((65 * k, 20 * k), "E2games", font=f, fill=(255, 255, 255, 255), anchor="mm")
-	img.resize((100, 40), Image.LANCZOS).save(os.path.join(PLUGIN, "plugin.png"))
-
-
 def main():
 	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name)
-		os.makedirs(outdir, exist_ok=True)
 		for old in ("table.png", "bumper_lit.png", "target_lit.png"):
 			if os.path.exists(os.path.join(outdir, old)):
 				os.remove(os.path.join(outdir, old))
@@ -273,8 +261,8 @@ def main():
 		flippers(s, outdir)
 		ball(s, outdir)
 		lights(s, outdir)
-	icon()
 
 
 if __name__ == "__main__":
 	main()
+	vector.write()

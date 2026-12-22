@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Generates the pictures of the games made on src/E2games/gamescreen.py: Memory, Black
 # Jack, Joker Poker, Five Dice, eSame, Checkers, Nine Men's Morris, Halma, Ludo,
-# Sokoban, Tank Wars and Quiz (needs Pillow).  Everything is drawn here from
+# Sokoban, Tank Wars and Quiz (see vector.py).  Everything is drawn here from
 # simple shapes - original artwork.
 # Usage: python3 tools/make_suite.py [GAME ...]
 import math
@@ -10,11 +10,12 @@ import os
 import random
 import sys
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import vector
+from vector import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import make_cards  # noqa: E402
+import svgsheet  # noqa: E402
 
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 sys.path.insert(0, PLUGIN)
@@ -49,7 +50,7 @@ class Pic:
 		self.d.polygon(self.q([v for p in points for v in p]), fill=fill)
 
 	def text(self, x, y, text, size, fill, anchor="mm"):
-		self.d.text(self.q((x, y)), text, font=ImageFont.truetype(make_cards.FONT, int(size * self.k)), fill=fill, anchor=anchor)
+		self.d.text(self.q((x, y)), text, font=ImageFont.truetype(svgsheet.fontFile().reader.file.name, int(size * self.k)), fill=fill, anchor=anchor)
 
 	def shade(self, x, y, w, h, top, bottom, r=0):
 		"""A box with a colour that changes from top to bottom."""
@@ -65,7 +66,6 @@ class Pic:
 
 	def save(self, game, name):
 		folder = os.path.join(PLUGIN, "images", "wqhd", game)
-		os.makedirs(folder, exist_ok=True)
 		self.img.resize((int(round(self.w * S)), int(round(self.h * S))), Image.LANCZOS).save(os.path.join(folder, name + ".png"), optimize=True)
 
 
@@ -149,13 +149,7 @@ def blackjack():
 
 
 def jpoker():
-	k, s = make_cards.SS, 3.0
 	folder = os.path.join(PLUGIN, "images", "wqhd", "jpoker")
-	os.makedirs(folder, exist_ok=True)
-	for suit in range(4):
-		for rank in range(1, 14):
-			make_cards.save(make_cards.face(rank, suit, k), s, folder, "c%02d%s.png" % (rank, make_cards.SUIT_KEYS[suit]))
-	make_cards.save(make_cards.back(k), s, folder, "back.png")
 	p = Pic(100, 140)
 	p.shade(0.5, 0.5, 99, 139, (255, 250, 226), (250, 226, 150), r=8)
 	p.rect(0.5, 0.5, 99, 139, r=8, line=(90, 90, 90), width=1.5)
@@ -169,7 +163,7 @@ def jpoker():
 	p.d.arc(p.q((40, 90, 60, 110)), 20, 160, fill=RED, width=int(2.4 * SS))
 	p.text(50, 128, "JOKER", 13, (90, 40, 130))
 	p.text(9, 14, "J", 17, (90, 40, 130), "lm")
-	make_cards.save(p.img, s, folder, "joker.png")
+	p.img.resize((300, 420), Image.LANCZOS).save(os.path.join(folder, "joker.png"), optimize=True)      # the other cards: make_cards.py
 	frame(162, 222, r=16, width=5).save("jpoker", "cursor")
 
 
@@ -433,3 +427,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the Turning Rings graphics (needs Pillow): beads in six colours
+# Generates the Turning Rings graphics (see vector.py): beads in six colours
 # (each with its own mark, so the colours can be told apart without colour),
 # the boards with their grooves, the beads of the chosen ring and the link
 # signs.  Original design.  Usage: python3 tools/make_rings.py
 import math
 import os
 
-from PIL import Image, ImageDraw
+import vector
+from vector import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -120,7 +121,6 @@ def link(same, outward):
 
 def main():
 	outdir = os.path.join(PLUGIN, "images", "wqhd", "rings")
-	os.makedirs(outdir, exist_ok=True)
 	for i in range(len(COLOURS)):
 		bead(i).save(os.path.join(outdir, "bead%d.png" % i))
 		bead(i, True).save(os.path.join(outdir, "bead%d_on.png" % i))
@@ -134,3 +134,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

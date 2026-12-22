@@ -7,12 +7,16 @@
 # and made smaller by Enigma2's own picture loader (once, then kept).
 # A picture can still be given its own hd or fhd version where the smaller
 # copy should look different: such a file is always used first.
+# Nearly all games have all their pictures in one SVG file (tools/svgsheet.py),
+# images/<game>.svgz (packed with gzip): Enigma2 draws them in the size that is needed.
+import gzip
 import os
 import re
 import struct
+import tempfile
 from collections import OrderedDict
 
-from enigma import ePicLoad
+from enigma import ePicLoad, eTimer
 
 from Tools.LoadPixmap import LoadPixmap
 
@@ -22,9 +26,13 @@ from .screenscale import screenScale
 MASTER = ("wqhd", 2.0)
 SIZES = {"hd": 1.0, "fhd": 1.5, "wqhd": 2.0}
 LIMIT = 32000000              # bytes: more pictures are not kept in memory
+RELEASE_DELAY_MS = 500        # some games open again at once: a new layout, another table
 _cache = OrderedDict()        # path -> (pixmap, bytes) until the screen is closed, the one used last at the end
 _menu = set()                 # the start menu's pictures: they stay while it is open
 _folder = re.compile(r"/images/(hd|fhd|wqhd)/")
+_drawings = {}                # game -> {name of a picture or a shared part: (width, height, shapes)}
+_drawing = re.compile(r'<(?:g|svg) id="([^"]+)"(?: x="[^"]+" y="[^"]+" width="([^"]+)" height="([^"]+)")?>(.*)</(?:g|svg)>')
+_use = re.compile(r'<use href="#([^"]+)"([^>]*)/>')
 
 
 def pngSize(path):
@@ -64,6 +72,42 @@ def loadFile(path):
 	return LoadPixmap(path, cached=False)
 
 
+def drawings(game):
+	"""What is in the SVG file of a game, {} if it has none."""
+	if game not in _drawings:
+		path = "%s/images/%s.svgz" % (PLUGIN_DIR, game)
+		text = ""
+		if os.path.exists(path):
+			with gzip.open(path, "rt", encoding="utf-8") as f:
+				text = f.read()
+		_drawings[game] = {name: (w, h, shapes) for name, w, h, shapes in _drawing.findall(text)}
+	return _drawings[game]
+
+
+def drawn(path, width=0, height=0):
+	"""The picture from the SVG file of its game, or None.  Enigma2 can only draw a
+	file, so this one picture (about 1 KB) is written to one for a moment."""
+	m = _folder.search(path)
+	if not m:
+		return None
+	game, _slash, name = path[m.end():-4].rpartition("/")
+	game = game or "pinball"
+	if name not in drawings(game):
+		return None
+	w, h, shapes = drawings(game)[name]
+	while "<use " in shapes:
+		shapes = _use.sub(lambda u: "<g%s>%s</g>" % (u.group(2), drawings(game)[u.group(1)][2]), shapes)
+	if not width:
+		width, height = [int(round(float(side) * SIZES[m.group(1)])) for side in (w, h)]
+	handle, path = tempfile.mkstemp(".svg")
+	try:
+		with os.fdopen(handle, "w") as f:
+			f.write('<svg width="%s" height="%s">%s</svg>' % (w, h, shapes))
+		return LoadPixmap(path, cached=False, width=width, height=height)
+	finally:
+		os.remove(path)
+
+
 def memory(pixmap):
 	size = pixmap.size()
 	return 4 * size.width() * size.height()
@@ -91,13 +135,13 @@ def kept(key):
 
 
 def loadImage(path):
-	"""Drop-in for LoadPixmap(): the file itself if it is there, else a resized wqhd copy."""
+	"""Drop-in for LoadPixmap(): the file itself if it is there, else drawn from the
+	game's SVG file or a resized wqhd copy."""
 	pixmap = kept(path)
 	if pixmap is not None:
 		return pixmap
-	if os.path.exists(path):
-		pixmap = loadFile(path)
-	else:
+	pixmap = loadFile(path) if os.path.exists(path) else drawn(path)
+	if pixmap is None:
 		master, factor = masterPath(path)
 		if not master or not os.path.exists(master):
 			print("[E2games] missing picture %s" % path)
@@ -120,7 +164,7 @@ def loadScaled(path, width, height, menu=False):
 		_menu.add(key)
 	if key not in _cache:
 		try:
-			keep(key, scaled(path, width, height))
+			keep(key, drawn(path, width, height) or scaled(path, width, height))
 		except Exception as err:
 			print("[E2games] could not resize %s: %s" % (path, err))
 			keep(key, None)
@@ -131,11 +175,17 @@ def release(everything=False):
 	"""Forget the pictures of a closed game (the menu's stay).  They take
 	graphics memory, and a receiver has too little for the pictures of all games:
 	after some games the boards would stay black."""
+	_releaseTimer.stop()
 	if everything:
 		_menu.clear()
 	for key in list(_cache):
 		if key not in _menu:
 			del _cache[key]
+	_drawings.clear()
+
+
+_releaseTimer = eTimer()
+_releaseTimer.callback.append(release)
 
 
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -212,7 +262,7 @@ class _SkinImages:
 
 	def closed(self):
 		getattr(self.screen, "pixmaps", {}).clear()
-		release()
+		_releaseTimer.start(RELEASE_DELAY_MS, True)
 
 	def fit(self, name, width, height, size):
 		try:
@@ -230,6 +280,7 @@ def attachSkinImages(screen, late):
 	"""Call after Screen.__init__: makes the widgets and sets their pictures when shown."""
 	from Components.Pixmap import Pixmap
 	guard.protect(screen)
+	_releaseTimer.stop()               # the game was opened again: it still needs its pictures
 	for item in late:
 		if item[0] != "fit" and item[0] not in screen:
 			screen[item[0]] = Pixmap()

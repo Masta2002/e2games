@@ -12,6 +12,8 @@ import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageDraw, ImageFont
 
+import svgsheet
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
 SIZES = {"hd": (1280, 720), "fhd": (1920, 1080), "wqhd": (2560, 1440)}
@@ -368,12 +370,14 @@ class MessageBox(Screen):
 		self["a"] = HelpableActionMap(self, "OkCancelActions", {"ok": lambda: self.close(True), "cancel": lambda: self.close(False)})
 
 
-def LoadPixmap(path=None, desktop=None, cached=None, **kwargs):
+def LoadPixmap(path=None, desktop=None, cached=None, width=0, height=0, **kwargs):
 	if not path or not os.path.exists(path):
 		return None
 	if cached is not False:
 		# openATV holds the last 256 pictures loaded like this, up to hundreds of MB
 		problem("Enigma2 keeps the picture %s" % os.path.basename(path))
+	if path.endswith(".svg"):
+		return gPixmap(svgsheet.paint(path, width, height))
 	return gPixmap(Image.open(path).convert("RGBA"))
 
 

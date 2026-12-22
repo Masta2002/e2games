@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the 2048 graphics (needs Pillow).
+# Generates the 2048 graphics (see vector.py).
 # Usage: python3 tools/make_2048.py
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+import vector
+from vector import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -58,7 +59,6 @@ def main():
 	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "2048")
-		os.makedirs(outdir, exist_ok=True)
 		k = SS * s
 		save(board(k), k, s, outdir, "board.png")
 		for p in range(1, MAX_POWER + 1):
@@ -67,3 +67,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

@@ -14,4 +14,5 @@
 *.mo binary
 *.zip binary
 *.gz binary
+*.svgz binary
 *.ipk binary

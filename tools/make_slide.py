@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the sliding puzzle tiles (needs Pillow): numbered tiles and two
+# Generates the sliding puzzle tiles (see vector.py): numbered tiles and two
 # original pictures cut into tiles, for every board size.
 # Usage: python3 tools/make_slide.py
 import math
@@ -8,7 +8,8 @@ import os
 import random
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+import vector
+from vector import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -151,7 +152,6 @@ def save(img, size, s, path):
 
 def main():
 	outdir = os.path.join(PLUGIN, "images", "wqhd", "slide")
-	os.makedirs(outdir, exist_ok=True)
 	s = 2.0                  # only wqhd: src/E2games/imageload.py makes the others
 	for n in se.SIZES:
 		T = TILE[n]
@@ -168,3 +168,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

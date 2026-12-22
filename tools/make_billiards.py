@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the pool table graphics (needs Pillow).
+# Generates the pool table graphics (see vector.py).
 # Usage: python3 tools/make_billiards.py
 import os
 import random
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+import vector
+from vector import Image, ImageChops, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -78,7 +79,6 @@ def ball(n, size):
 		ImageDraw.Draw(band).rectangle([0, q(c - r * 0.55), q(size), q(c + r * 0.55)], fill=255)
 		circle = Image.new("L", (q(size), q(size)), 0)
 		ImageDraw.Draw(circle).ellipse([q(c - r), q(c - r), q(c + r), q(c + r)], fill=255)
-		from PIL import ImageChops
 		mask = ImageChops.multiply(band, circle)
 		img.paste(Image.new("RGBA", img.size, COLORS[n - 8] + (255,)), (0, 0), mask)
 	if n:
@@ -126,7 +126,6 @@ def main():
 	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "billiards")
-		os.makedirs(outdir, exist_ok=True)
 		for key, img in pics.items():
 			save(img, s, os.path.join(outdir, key + ".png"))
 	print("billiards graphics written")
@@ -134,3 +133,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

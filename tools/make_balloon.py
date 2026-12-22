@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the Balloon Flight graphics (needs Pillow).  Original drawings.
+# Generates the Balloon Flight graphics (see vector.py).  Original drawings.
 # Usage: python3 tools/make_balloon.py
 import math
 import os
 import random
 import sys
 
-from PIL import Image, ImageDraw, ImageFilter
+import vector
+from vector import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -558,7 +559,6 @@ def main():
 	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for res, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", res, "balloon")
-		os.makedirs(outdir, exist_ok=True)
 		for key, pic in pics.items():
 			save(pic, s, os.path.join(outdir, key + ".png"))
 	print("balloon graphics written")
@@ -566,3 +566,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

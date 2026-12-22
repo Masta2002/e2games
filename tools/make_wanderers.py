@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the Little Wanderers graphics (needs Pillow): the wanderers (little
+# Generates the Little Wanderers graphics (see vector.py): the wanderers (little
 # folk in pointed red hats) in all their jobs, job icons, the pointer, and a
 # picture of every level drawn from its cells in src/E2games/wanderers_engine.py.
+# The levels are PNG files: thousands of small squares would make larger SVG files.
 # Original design.  Usage: python3 tools/make_wanderers.py
 import math
 import os
 import random
 import sys
 
-from PIL import Image, ImageDraw, ImageOps
+import vector
+from PIL import Image as RealImage
+from PIL import ImageDraw as RealDraw
+from vector import Image, ImageDraw, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -241,8 +245,8 @@ def level_picture(number):
 	th = THEMES[lv["theme"]]
 	cells = we.shapes_terrain(lv["shapes"])
 	W, H = we.COLS * C, we.ROWS * C
-	img = Image.new("RGB", (W, H), (0, 0, 0))
-	d = ImageDraw.Draw(img)
+	img = RealImage.new("RGB", (W, H), (0, 0, 0))
+	d = RealDraw.Draw(img)
 	rng = random.Random(number)
 
 	def kind(x, y):
@@ -305,7 +309,6 @@ def level_picture(number):
 
 def main():
 	outdir = os.path.join(PLUGIN, "images", "wqhd", "wanderers")
-	os.makedirs(outdir, exist_ok=True)
 	for name, img in poses().items():
 		img.save(os.path.join(outdir, name + "_r.png"))
 		ImageOps.mirror(img).save(os.path.join(outdir, name + "_l.png"))
@@ -323,3 +326,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

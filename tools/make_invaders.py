@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the Star Defense graphics (needs Pillow). Original creatures:
+# Generates the Star Defense graphics (see vector.py). Original creatures:
 # a jellyfish, a beetle and a one-eyed blob; a fighter ship and a saucer.
 # Usage: python3 tools/make_invaders.py
 import math
@@ -8,7 +8,8 @@ import os
 import random
 import sys
 
-from PIL import Image, ImageDraw
+import vector
+from vector import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -114,10 +115,11 @@ def block(hp):
 	green = {3: (70, 220, 110), 2: (60, 170, 90), 1: (50, 120, 70)}[hp]
 	d.rectangle([0, 0, q(ie.BLOCK_W) - 1, q(ie.BLOCK_H) - 1], fill=green)
 	rng = random.Random(hp)
-	for i in range(3 - hp):
-		for j in range(5):
-			x, y = rng.uniform(0, ie.BLOCK_W), rng.uniform(0, ie.BLOCK_H)
-			r = rng.uniform(1.5, 3)
+	holes = []
+	while len(holes) < 5 * (3 - hp):
+		x, y, r = rng.uniform(0, ie.BLOCK_W), rng.uniform(0, ie.BLOCK_H), rng.uniform(1.5, 3)
+		if all(math.hypot(x - x2, y - y2) > r + r2 for x2, y2, r2 in holes):      # side by side
+			holes.append((x, y, r))
 			d.ellipse([q(x - r), q(y - r), q(x + r), q(y + r)], fill=(0, 0, 0, 0))
 	return img
 
@@ -177,7 +179,6 @@ def main():
 	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "invaders")
-		os.makedirs(outdir, exist_ok=True)
 		for key, img in pics.items():
 			save(img, s, os.path.join(outdir, key + ".png"))
 	print("star defense graphics written")
@@ -185,3 +186,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Runs every check at once: the tests (tools/test_*.py), the names and the
 # translations (check_names.py, check_po.py) and every screen in hd, fhd and
-# wqhd (tools/preview.py, needs Pillow).
+# wqhd (tools/preview.py, needs Pillow and resvg_py).
 # Usage: python3 tools/check_all.py [OUTDIR for the pictures]
 import glob
 import os
@@ -35,7 +35,7 @@ def main():
 	for lang in ("en", "de"):
 		for size in ("hd", "fhd", "wqhd"):
 			jobs.append(("preview %s %s" % (size, lang), [os.path.join(HERE, "preview.py"), out, size, lang, "menu:shot,right,down,w1,shot,green,shot"] + games))
-	slow = ("test_balloon", "test_bubble", "test_four", "test_engine", "test_minigolf", "test_solitaire", "test_chess")
+	slow = ("test_balloon", "test_bubble", "test_four", "test_engine", "test_minigolf", "test_solitaire", "test_chess", "test_screens")
 	jobs.sort(key=lambda job: job[0][:-3] not in slow)          # the long ones first: done sooner
 	failed = 0
 	with ThreadPoolExecutor(os.cpu_count() or 2) as pool:

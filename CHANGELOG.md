@@ -1,5 +1,49 @@
 # Changelog
 
+## 0.9.3
+
+Changes since 0.8.000.
+
+12 new games (44 now), all with their own rules code and graphics:
+
+- Board: **Checkers**, **Nine Men's Morris**, **Halma**, **Ludo**
+- Cards & dice: **Black Jack**, **Joker Poker**, **Yahtzee**
+- Puzzle: **Memory**, **eSame**, **Sokoban** (40 levels), **Quiz** (own questions in English and German)
+- Action: **Tank Wars**
+
+New start menu:
+
+- Groups, favourites and the games played last
+- A game is loaded when it is started
+- Other installed game plugins are shown too
+- E2games can be shown in the receiver's main menu
+
+Improved:
+
+- One look for all games: the same colours, titles, help texts and colour keys
+- Snake: walls with obstacles
+- Pac-Man: easy, normal and hard, each with its own high score
+- Well-known names for the games, such as Tetris, UNO, Minesweeper and Connect Four
+- German texts revised and complete
+- New picture for the plugin list, 200 x 80
+- HD and FHD: every picture fills its place exactly (some showed a stray line at one edge)
+
+More stable:
+
+- An error in a game closes only that game and leads back to the menu
+- The pictures of a game are released when it is closed, and a game keeps no more than 32 MB of them
+- Settings and high scores survive when the receiver is switched off while they are written
+- A change of the receiver's clock no longer affects the thinking time of the computer players
+
+For developers:
+
+- Repository in the layout of the OE-Alliance plugins (`src/E2games`, `src/setup.py`)
+- `tools/check_all.py` runs all tests and draws every screen without a receiver;
+  `tools/test_session.py` opens, closes and breaks games the way Enigma2 handles its screens
+- Common code of the screens in `drawing.py` and `storage.py`
+- One packed SVG file per game instead of 1736 PNG files, drawn by Enigma2 in the size of the screen; the pictures take 0.7 MB instead of 14 MB
+- Mahjong and Pinball keep their pictures when a new layout or another table is chosen
+
 ## 0.8.000
 
 Changes since 0.7.000.

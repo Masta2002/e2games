@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the snake graphics (needs Pillow).
+# Generates the snake graphics (see vector.py).
 # Usage: python3 tools/make_snake.py
 import math
 import os
 import sys
 
-from PIL import Image, ImageDraw
+import vector
+from vector import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -215,7 +216,6 @@ def main():
 	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "snake")
-		os.makedirs(outdir, exist_ok=True)
 		for key, img in list(pics.items()) + list(boards.items()):
 			save(img, s, os.path.join(outdir, key + ".png"))
 	print("snake graphics written")
@@ -223,3 +223,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

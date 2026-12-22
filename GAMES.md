@@ -1,0 +1,242 @@
+# How to play
+
+In every game the HELP key opens the receiver's own remote control help for that screen.
+
+Pinball: LEFT / RED = left flipper, RIGHT / BLUE = right flipper, UP = both flippers,
+OK / DOWN = hold and release to launch, YELLOW = change table (between games), EXIT = back to the menu.
+
+Balloon Flight: hold OK (or UP) down to light the burner and rise; let go and the balloon sinks
+slowly, DOWN lets hot air out to sink faster. The landscape slides past by itself: collect the coins
+and keep clear of trees, buildings, birds, rocks, bats, crates, cranes and drones. Nine levels in
+the countryside, caves and factory halls; three balloons, and every 100 coins give an extra one.
+LEFT / RIGHT choose the start level among those reached. RED = pause, GREEN = speed, YELLOW = new
+game, EXIT = back to the menu.
+
+Minigolf: LEFT / RIGHT aim, UP / DOWN aim finely; the dotted line shows the way (with the first
+bounce). OK starts the power meter and OK again putts; RED = back to aiming. Each player plays the
+hole to the end in turn; water costs a penalty stroke and the ball goes back, and a hole ends at
+seven strokes. GREEN = number of players (1-4, new game), YELLOW = new game, BLUE = scorecard,
+EXIT = back to the menu. The best one-player total is kept.
+
+Mahjong: arrows move between the free tiles (tiles that can not be taken yet are a little darker),
+OK picks a tile and OK on a matching free tile takes the pair away. A tile is free when nothing
+lies on it and its left or right side is open; any two flowers match, and any two seasons. RED =
+undo, GREEN = hint, YELLOW = new game, BLUE = next layout (Turtle, Pyramid, Wall, Fortress), EXIT =
+back to the menu. When no pair can be taken, OK shuffles the tiles that are left (so that they can
+still be cleared). The best time for every layout is kept.
+
+Flow Free: arrows move; OK on a dot starts a line, the arrows draw it and it ends at the other
+dot of its colour (OK stops drawing before that). OK on a line goes on from that square; drawing
+over another line cuts it. A puzzle is solved when every pair is joined and every square is filled.
+RED = take a line away, GREEN = grid size (5 x 5 to 10 x 10), YELLOW = next puzzle, BLUE = hint
+(draws one line), EXIT = back to the menu. Puzzles are made from one path through the whole grid,
+so they can always be solved; your place at every size is kept.
+
+Sliding Puzzle: the arrows slide a tile into the empty square (the tile moves the way of the arrow).
+Put the tiles in order with the empty square at the bottom right. RED = numbers or picture, GREEN =
+board size (3 x 3, 4 x 4, 5 x 5), YELLOW = new game, OK = new game when solved, EXIT = back to the
+menu. The fewest moves for every size are kept.
+
+Air Hockey: hold the arrows down to move your red paddle (also on a slant, with two arrows); hit the
+puck into the computer's goal on the right. First to seven goals wins. OK starts and goes on, RED =
+pause, GREEN = computer level (easy / normal / hard, new game), YELLOW = new game, EXIT = back to
+the menu.
+
+Arrow Escape: the arrows move the cursor, OK sends the chosen arrow off the board. An arrow can go
+when nothing lies in front of its head all the way to the edge; choosing a blocked arrow costs one
+of your three hearts. Clear the board to go to the next level (the boards grow from 5 x 5 to
+12 x 12). GREEN = hint, YELLOW = start the level again, BLUE = choose the level (any level up to the one
+after the best cleared), EXIT = back to the menu. Your best level is kept.
+
+Domino: a double-six set; you and one to three computer players get 7 tiles (5 each with three or
+four players). LEFT / RIGHT choose a tile (the ones that fit stand higher, and the table shows
+where it would go), UP / DOWN take the other end of the line when the tile fits both, OK plays it.
+When nothing fits, OK draws from the boneyard, and when the boneyard is empty, OK passes. The first
+to play all tiles wins the pips left in the other hands; a blocked round goes to the lightest
+hand. First to 100 points wins the match. RED = computer level (easy / normal, new match), GREEN =
+number of computer players (new match), YELLOW = new match, EXIT = back to the menu.
+
+Minesweeper: the arrows move, OK opens a square, RED marks a mine (or takes the mark away). A number
+tells how many mines lie around the square; OK on a number whose mines are all marked opens the
+squares around it. The first square you open is never a mine. GREEN = level (easy 9 x 9 with 10
+mines, normal 16 x 16 with 40, hard 24 x 14 with 66), YELLOW = new game, EXIT = back to the menu.
+Every level keeps its game in progress and its best time.
+
+Mastermind: LEFT / RIGHT choose a place in the row, UP / DOWN or the number keys choose its colour
+(a number key also moves to the next place), OK tries the row. A black pin is a right colour in the
+right place, a white pin a right colour in another place. Easy: 4 places, 6 colours, no colour
+twice, 10 tries; normal: colours can repeat; hard: 5 places, 8 colours, 12 tries. RED = level,
+GREEN = hint (shows one place of the code), YELLOW = new game, EXIT = back to the menu.
+
+Ghosts 'n Goblins: LEFT / RIGHT walk (hold down), UP jumps the way you walk (straight up when you
+stand) or climbs a ladder, 1 / 2 / 3 jump left / straight up / right, DOWN crouches or climbs down,
+OK throws (hold it down to keep throwing). A hit takes the knight's armour and a second hit a life;
+a pit costs a life at once. Every 1000 points an enemy leaves new armour, zombies often do when you
+have none, and every 5000 points give an extra life. Defeated enemies sometimes leave a dagger, an
+axe, a lance or a bag of gold. The demon at the end of each level has the key to the next one; from
+the fourth room of a level you start again there. On the title, LEFT / RIGHT choose the start
+level among the levels reached. RED = pause, YELLOW = new game, EXIT = back to the menu (the game
+waits, paused, for next time).
+
+Lemmings: the wanderers walk on and on; bring enough of them to the door. Arrows move the
+pointer (hold them down, faster after a moment), 1-8 or CH+ / CH- choose a job, OK gives it to the
+wanderer under the pointer (the pointer turns green over one who can take it). Climbers climb
+walls, floaters open an umbrella, a bomber goes off after five seconds, a blocker turns the others
+back, a builder lays a stair of twelve bricks, a basher digs straight ahead, a miner digs down at
+a slant and a digger digs straight down; steel can not be dug. A long fall, water and the bottom
+of the playfield are fatal. RED = pause, GREEN = fast forward, YELLOW = start the level again,
+BLUE twice = blow them all up, MENU = choose the level, EXIT = back to the menu. Twelve levels;
+the game starts with the level choice (LEFT / RIGHT among the levels reached, OK to play), where an
+unfinished level can also be continued.
+
+Turning Rings: UP / DOWN choose a ring (its beads get a golden edge), LEFT / RIGHT turn it one bead.
+Turn the rings until every spoke from the middle outwards is one colour (every colour also has its
+own mark). A sign between two rings links them: turning the ring the arrow comes from turns the
+other one too, green the same way, orange the other way. The levels grow from three rings of six
+beads to five rings of twelve. RED = undo, YELLOW = start the puzzle again, BLUE = a new puzzle of
+the same level, OK = next level when solved, MENU = choose the level, EXIT = back to the menu. The
+game starts with the level choice (any level up to the one after the best solved), where an
+unfinished puzzle can also be continued.
+
+Hex Stacks: three stacks of hexagon tiles wait at the bottom; 1 / 2 / 3 (or GREEN) choose one, the
+arrows move on the board and OK puts the stack down on an empty place. Stacks side by side with
+the same colour on top slide together, and ten or more tiles of one colour on top are cleared.
+Clear enough tiles to finish the level before the board is full; later levels have more colours
+and bigger boards. Every colour has a mark of its own. YELLOW = start the level again, MENU =
+choose the level, EXIT = back to the menu. The game starts with the level choice.
+Tables: Classic (stand-up targets), Target Bank (drop targets and a saucer), Star Lanes (rollover lanes,
+posts and a saucer). Each table keeps its own high score.
+
+Solitaire: arrows move the cursor (UP inside a column selects more cards), OK picks up
+and places cards, OK twice on a card sends it to the foundation, OK on the stock turns a card.
+RED = undo, GREEN = card to the foundation, YELLOW = new game, BLUE = turn a card from the stock,
+EXIT = cancel selection / back to the menu.
+
+Bubble Shooter: LEFT / RIGHT = aim (hold to turn), OK / UP = shoot, DOWN / BLUE = swap with the
+next bubble, GREEN = aim speed (slow / normal / fast / very fast, remembered), YELLOW = new game,
+EXIT = back to the menu.
+
+Sudoku: arrows move, 1-9 enter a number, 0 clears, OK steps the number in the cell, RED = undo,
+GREEN = hint, YELLOW = new game, BLUE = difficulty of the next game (easy / medium / hard),
+EXIT = save and back to the menu. An unfinished game continues next time; best times are kept
+per difficulty (games solved without hints).
+
+Tetris: LEFT / RIGHT = move one cell (hold to repeat), UP = turn clockwise, RED = turn the other way,
+DOWN = drop faster (hold), OK = drop at once, GREEN = hold the piece for later, BLUE = pause,
+YELLOW = new game, EXIT = back to the menu.
+
+2048: arrows slide the tiles, RED = undo the last move, YELLOW = new game, OK = keep playing after
+2048 / new game when no moves are left, EXIT = save and back to the menu.
+
+Boulder Dash: arrows move (hold to keep walking), OK + arrow = dig or collect without moving,
+RED = give up the cave (costs a life), YELLOW = choose a cave, BLUE = pause, EXIT = back to the menu.
+Collect enough gems to open the exit. Falling rocks and gems are dangerous; fireflies and
+butterflies explode when they touch you, and butterflies turn into gems. Ten caves; every cleared
+cave unlocks the next one. The view is square and always keeps the player in the middle.
+
+LCD Runner: LEFT / RIGHT = walk (hold to keep walking), OK = jump forward, UP = jump up and hit the
+block above, YELLOW = new game, BLUE = pause, EXIT = back to the menu. Reach the flag at the end of
+each of the eight worlds; the screen scrolls on by itself (or the clock runs in timed worlds).
+Jump over gaps and flying shells, wait for flames to go out, ride the lifts, and hit blocks from
+below for a star (10 s invincible) or an extra life. After world 8 the next round starts, harder,
+with shells from round 2 and a hammer-throwing cloud from round 3. Standing still, you are
+carried along by the left screen edge and fall only where there is nothing below. An extra life
+comes with every fourth cleared world. The game is saved on EXIT and continues next time.
+
+Snake: arrows turn, OK = start / new game, RED = speed (slow / normal / fast), GREEN = walls on / walls
+off (the snake goes through the edge) / walls and obstacles (stones on the grass), YELLOW = new game, BLUE = pause, EXIT = back to the
+menu. Every apple makes the snake longer and a little faster; after every fifth apple a star gives
+bonus points if caught quickly. High scores are kept for each speed and wall setting.
+
+Connect Four: LEFT / RIGHT = choose a column, OK = drop the disc, RED = computer level (easy / normal /
+hard), GREEN = against the computer / two players, YELLOW = new game, EXIT = back to the menu.
+The players take turns to start; wins, losses and draws are kept for each computer level.
+
+Pac-Man: arrows run (the mouse turns at the next corner), GREEN = game speed (40-100 %, remembered),
+RED = difficulty (easy / normal / hard, new game; each has its own high score), YELLOW = new game, BLUE = pause,
+OK = new game when the game is over, EXIT = back to the menu. Eat every cheese crumb; after a big
+piece of cheese the cats are scared and can be caught (200, 400, 800, 1600 points). A cake slice
+appears twice per level. Two mazes take turns; the cats get faster. An extra life every 10000 points.
+
+Space Invaders: LEFT / RIGHT = move (hold), OK / UP = shoot (hold to keep shooting), GREEN = game speed
+(40-100 %, remembered), YELLOW = new game,
+BLUE = pause, EXIT = back to the menu. One shot in the air at a time. The formation marches faster as
+it gets smaller; shields wear away from both sides; the saucer is worth 50-300 points. An extra
+life every 1500 points.
+
+Chess: arrows move the cursor, OK picks up a piece and OK on a marked square moves it (a pawn reaching the
+last row: LEFT / RIGHT chooses the new piece, OK), RED = take back a move, GREEN = opponent (computer
+easy / normal / hard, or two players), YELLOW = new game, BLUE = play white / black (new game),
+EXIT = save and back to the menu. Full rules: castling, en passant, promotion, check, mate, stalemate,
+and draws by repetition, the 50-move rule and too few pieces. The game continues next time.
+
+Backgammon: OK rolls the dice; LEFT / RIGHT (or UP / DOWN) choose a checker, OK picks it up, LEFT /
+RIGHT choose where it goes, OK moves it. RED = take back a move (or put the checker down), GREEN =
+opponent (computer easy / normal, or two players; starts a new game), YELLOW = new game, EXIT = save
+and back to the menu. You play white. Full rules: hitting, the bar, bearing off, doubles, and using as
+many dice as possible (the larger one if only one fits). Gammons count 2 points and backgammons 3.
+
+Bowling: a throw has four steps, each ended with OK: where you stand (LEFT / RIGHT), direction
+(LEFT / RIGHT), spin (LEFT / RIGHT; the ball curves after the oiled part of the lane) and power (OK
+when the swinging meter is where you want it). RED = back a step, YELLOW = new game, EXIT = back to
+the menu. Ten frames with the usual scoring (strikes, spares, three balls in the tenth frame); the view
+follows the ball, the strip on the left shows the whole lane, and the best game is kept.
+
+Billiards: LEFT / RIGHT aim, UP / DOWN aim finely, OK starts the power meter and OK again shoots; the
+dotted line shows where the white ball meets the first ball and where that ball goes. RED = back to
+aiming, GREEN = spin (none / follow / draw), YELLOW = new game, BLUE = opponent (computer easy / normal,
+or two players), EXIT = back to the menu. Eight-ball rules: solids or stripes are decided by the first
+ball potted after the break; a foul (white ball potted, no ball hit, wrong ball hit first) gives the
+other player the ball in hand (arrows move the white ball, OK puts it down). Pot the black after your
+own balls to win; potting it too early or with a foul loses. Players take turns to break.
+
+UNO: LEFT / RIGHT choose a card in your hand or the deck, OK plays the card or draws one. Play a
+card of the same colour or symbol; skip, reverse and +2 cards act on the next player, a wild card
+lets you choose the colour (LEFT / RIGHT, OK) and a wild +4 may only be played when you have no card of
+the current colour. A drawn card that fits can be played at once. The first to empty the hand wins
+the round and scores the cards left in the other hands; the first to 500 points wins the match.
+RED = computer level, GREEN = number of computer players (1-3), YELLOW = new match, EXIT = menu.
+
+Battleship: first place your fleet (5, 4, 3, 3 and 2 squares): arrows move the ship, RED turns it,
+OK puts it down, GREEN places the whole fleet at random. Ships may not touch, not even at the
+corners. Then aim at the computer's sea with the arrows and fire with OK; a hit gives another shot,
+and the water round a sunk ship is marked. YELLOW = new game, BLUE = computer level (easy / normal),
+EXIT = back to the menu.
+
+Memory: arrows move, OK turns a card up; two cards with the same picture stay open, and whoever finds a
+pair goes on. RED = board size, GREEN = players, YELLOW = new game, BLUE = computer level, EXIT = save
+and back to the menu.
+
+Black Jack: LEFT / RIGHT set the bet, OK deals and takes a card, RED = stand, GREEN = take a card, YELLOW =
+double the bet, BLUE = split a pair, UP = a tip, EXIT = save and back to the menu. Black Jack pays 3 to 2
+and the dealer stands on 17. The chips are play money and cannot be bought.
+
+Joker Poker: LEFT / RIGHT choose the bet or a card, OK deals, draws and takes the win, 1-5 or UP / DOWN hold
+a card. After a win: RED = low (ace to 6), GREEN = high (8 to king), a seven loses; YELLOW = take half of
+the win. Only a win of up to 20000 can be doubled. BLUE = hold good cards automatically, EXIT = save and
+back to the menu. Play money only.
+
+Yahtzee: three throws a turn, then write the result into a free row. OK rolls, holds a die or writes, 1-5
+hold a die, LEFT / RIGHT change between the dice and the table, UP / DOWN choose. 63 points in the upper
+part give 35 more. RED = players, GREEN = roll, YELLOW = new game, BLUE = computer level.
+
+eSame: arrows move, OK takes a group of equal stones away; the larger the group, the more points, and an
+empty board gives 1000 more. RED = undo, GREEN = number of colours, YELLOW = new game.
+
+Checkers, Nine Men's Morris and Halma: arrows move the cursor, OK chooses a man and then where it goes. RED =
+take back a move, GREEN = opponent (three computer levels or two players), YELLOW = new game, BLUE =
+choose your colour, EXIT = save and back to the menu. In Checkers, 0 changes how the kings move.
+
+Ludo: OK rolls the die and moves the man, LEFT / RIGHT choose a man. RED = players, GREEN = computer level,
+YELLOW = new game, BLUE = speed, EXIT = save and back to the menu.
+
+Sokoban: arrows walk and push the boxes onto the marks; boxes cannot be pulled. Forty levels, and the screen
+shows a number of pushes that is enough. RED = take back a step, GREEN / BLUE = next / previous level,
+YELLOW = start the level again, OK = next level when solved.
+
+Tank Wars: LEFT / RIGHT turn the barrel, UP / DOWN change the power (1 / 3 and 2 / 8 in big steps), OK fires.
+Mind the wind; three rounds win the match. RED = normal or big shell, GREEN = opponent, YELLOW = new game.
+
+Quiz: twelve questions that get harder; UP / DOWN or 1-4 choose, OK answers. Quick answers give more points.
+RED = take two wrong answers away, GREEN = another question (once each), YELLOW = new game, BLUE = subject.
+The questions are in `src/E2games/quiz_en.txt` and `quiz_de.txt`.

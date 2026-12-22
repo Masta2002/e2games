@@ -7,7 +7,9 @@ import math
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+import vector
+from mahjong_signs import SIGNS
+from vector import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -17,18 +19,9 @@ import mahjong_engine as mj  # noqa: E402
 SS = 4
 TW, TH = 50, 64               # tile face (src/E2games/mahjong.py)
 DEPTH = 6
-FONTS = ("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-	"/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc")
 LATIN = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 RED, GREEN, BLUE, DARK = (200, 40, 40), (30, 130, 60), (30, 70, 160), (30, 30, 40)
-
-
-def font(size, cjk=True):
-	for f in (FONTS if cjk else (LATIN,)):
-		if os.path.exists(f):
-			return ImageFont.truetype(f, int(size * SS))
-	raise SystemExit("no font found")
 
 
 class Pic:
@@ -51,8 +44,14 @@ class Pic:
 	def poly(self, pts, fill):
 		self.d.polygon([(x * SS, y * SS) for x, y in pts], fill=fill)
 
-	def text(self, cx, cy, s, size, fill, cjk=True):
-		f = font(size, cjk)
+	def sign(self, cx, cy, s, size, fill):
+		"""A Chinese sign."""
+		k = size * SS / 100.0
+		lines = [[[float(v) * k for v in p.split(",")] for p in line.split()] for line in SIGNS[s]]
+		self.img.shapes.append(vector.Shape("area", [[(cx * SS + x, cy * SS + y) for x, y in line] for line in lines], vector.paint(fill)))
+
+	def text(self, cx, cy, s, size, fill):
+		f = ImageFont.truetype(LATIN, int(size * SS))
 		box = self.d.textbbox((0, 0), s, font=f)
 		w, h = box[2] - box[0], box[3] - box[1]
 		self.d.text((cx * SS - w / 2.0 - box[0], cy * SS - h / 2.0 - box[1]), s, font=f, fill=fill)
@@ -107,21 +106,21 @@ NUMERALS = "一二三四五六七八九"
 
 
 def characters(p, n):
-	p.text(TW / 2.0, 19, NUMERALS[n - 1], 22, DARK)
-	p.text(TW / 2.0, 45, "萬", 24, RED)
+	p.sign(TW / 2.0, 19, NUMERALS[n - 1], 22, DARK)
+	p.sign(TW / 2.0, 45, "萬", 24, RED)
 
 
 def wind(p, k):
 	ch = "東南西北"[k]
-	p.text(TW / 2.0, TH / 2.0 + 2, ch, 32, BLUE)
-	p.text(9, 9, "ESWN"[k], 9, (120, 120, 130), cjk=False)
+	p.sign(TW / 2.0, TH / 2.0 + 2, ch, 32, BLUE)
+	p.text(9, 9, "ESWN"[k], 9, (120, 120, 130))
 
 
 def dragon(p, k):
 	if k == 0:
-		p.text(TW / 2.0, TH / 2.0, "中", 34, RED)
+		p.sign(TW / 2.0, TH / 2.0, "中", 34, RED)
 	elif k == 1:
-		p.text(TW / 2.0, TH / 2.0, "發", 32, GREEN)
+		p.sign(TW / 2.0, TH / 2.0, "發", 32, GREEN)
 	else:
 		p.rect(9, 9, TW - 9, TH - 9, None, BLUE, 3, radius=3)
 		p.rect(14, 14, TW - 14, TH - 14, None, BLUE, 1.5, radius=2)
@@ -136,7 +135,7 @@ def flower(p, k):
 		a = i * 2 * math.pi / 5 - math.pi / 2
 		p.circle(cx + math.cos(a) * 7, cy - 6 + math.sin(a) * 7, 5.5, cols)
 	p.circle(cx, cy - 6, 3.5, (250, 210, 60))
-	p.text(TW - 9, TH - 9, str(k + 1), 9, RED, cjk=False)
+	p.text(TW - 9, TH - 9, str(k + 1), 9, RED)
 
 
 def season(p, k):
@@ -159,7 +158,7 @@ def season(p, k):
 			dx, dy = math.cos(a) * 15, math.sin(a) * 15
 			p.line([(cx - dx, cy - dy), (cx + dx, cy + dy)], BLUE, 2.5)
 		p.circle(cx, cy, 3, BLUE)
-	p.text(TW - 9, TH - 9, str(k + 1), 9, BLUE, cjk=False)
+	p.text(TW - 9, TH - 9, str(k + 1), 9, BLUE)
 
 
 def face(name, p):
@@ -207,7 +206,6 @@ def save(pic, s, path):
 
 def main():
 	outdir = os.path.join(PLUGIN, "images", "wqhd", "mahjong")
-	os.makedirs(outdir, exist_ok=True)
 	s = 2.0                  # only wqhd: src/E2games/imageload.py makes the others
 	for name in mj.FACES:
 		pic = tile(name)
@@ -228,3 +226,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

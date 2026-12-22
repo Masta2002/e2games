@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the Diamond Mine tile graphics (needs Pillow).
+# Generates the Diamond Mine tile graphics (see vector.py).
 # Usage: python3 tools/make_mine.py
 import math
 import os
 import random
 import sys
 
-from PIL import Image, ImageDraw, ImageFilter
+import vector
+from vector import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -208,7 +209,6 @@ def main():
 	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "mine")
-		os.makedirs(outdir, exist_ok=True)
 		k = SS * s
 		tiles = {
 			"dirt": dirt(k), "wall": wall(k), "steel": steel(k), "rock": rock(k),
@@ -226,3 +226,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

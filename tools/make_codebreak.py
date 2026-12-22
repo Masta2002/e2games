@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the Code Breaker graphics (needs Pillow): pegs in eight colours,
+# Generates the Code Breaker graphics (see vector.py): pegs in eight colours,
 # holes, answer pegs and a cursor.  Original design.
 # Usage: python3 tools/make_codebreak.py
 import os
 
-from PIL import Image, ImageDraw, ImageFont
+import vector
+from vector import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -65,7 +66,6 @@ def save(img, size, path):
 
 def main():
 	outdir = os.path.join(PLUGIN, "images", "wqhd", "codebreak")
-	os.makedirs(outdir, exist_ok=True)
 	for i, c in enumerate(COLOURS):
 		save(peg(c), PEG, os.path.join(outdir, "peg%d.png" % i))
 	save(hole(), PEG, os.path.join(outdir, "hole.png"))
@@ -79,3 +79,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

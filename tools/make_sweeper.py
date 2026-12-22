@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the Minefield graphics (needs Pillow): squares for the three
+# Generates the Minefield graphics (see vector.py): squares for the three
 # square sizes of src/E2games/sweeper.py.  Original design.
 # Usage: python3 tools/make_sweeper.py
 import math
 import os
 
-from PIL import Image, ImageDraw, ImageFont
+import vector
+from vector import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -63,7 +64,6 @@ def cursor(c):
 
 def main():
 	outdir = os.path.join(PLUGIN, "images", "wqhd", "sweeper")
-	os.makedirs(outdir, exist_ok=True)
 	kinds = ["hidden", "flag", "mine", "boom", "wrong"] + ["open%d" % n for n in range(9)]
 	for c in SIZES:
 		for k in kinds:
@@ -74,3 +74,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

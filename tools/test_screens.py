@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # What the screens share: pictures in every size, settings files and the
 # menu's error message.
+import glob
+import gzip
 import importlib
 import os
 import sys
@@ -56,19 +58,46 @@ def testPictures(imageload):
 				assert e2sim.fitted(w, h, *asked.pop()[:4]) == size, (path, size)
 			count += 1
 	imageload.ePicLoad = real
-	assert count > 1500, count
+	assert count, folder
 
 
 def testNotKept(imageload):
 	"""Enigma2 must not hold the pictures: they would stay in memory after the game."""
-	path = imageload.PLUGIN_DIR + "/images/wqhd/four/board.png"
+	path = imageload.PLUGIN_DIR + "/images/wqhd/wanderers/level0.png"
 	asked = []
-	real, imageload.LoadPixmap = imageload.LoadPixmap, lambda path, **kwargs: asked.append(kwargs)
-	assert imageload.loadImage(path) is None and asked == [{"cached": False}], asked
+	picture = e2sim.LoadPixmap(path, cached=False)
+	real, imageload.LoadPixmap = imageload.LoadPixmap, lambda path, **kwargs: asked.append(kwargs) or picture
+	assert imageload.loadImage(path) is picture and asked == [{"cached": False}], asked
 	imageload.LoadPixmap = real
 	imageload.release()
 	skin, late = imageload.prepareSkin('<screen><ePixmap pixmap="%s" position="0,0" size="9,9" /></screen>' % path)
 	assert "pixmap=" not in skin and late == [("e2img0", path)], (skin, late)
+
+
+def testDrawings(imageload):
+	"""Every picture in the SVG files can be drawn in every size, and nothing in
+	them is there for nothing."""
+	before = set(glob.glob(os.path.join(tempfile.gettempdir(), "*.svg")))
+	for path in glob.glob(os.path.join(imageload.PLUGIN_DIR, "images", "*.svgz")):
+		game = os.path.basename(path)[:-5]
+		with gzip.open(path, "rt", encoding="utf-8") as f:
+			lines = f.read().splitlines()
+		things = dict(imageload.drawings(game))
+		assert len(things) == len(lines) - 4, (game, len(things), len(lines))       # <svg>, <defs>, </defs>, </svg>
+		used = "".join(shapes for _w, _h, shapes in things.values())
+		for name, (w, h, _shapes) in things.items():
+			if not w:
+				assert 'href="#%s"' % name in used, (game, name)
+				continue
+			for size, factor in imageload.SIZES.items():
+				pixmap = imageload.loadImage("%s/images/%s/%s%s.png" % (imageload.PLUGIN_DIR, size, "" if game == "pinball" else game + "/", name))
+				assert pixmap.image.size == (int(round(float(w) * factor)), int(round(float(h) * factor))), (game, name, size, pixmap.image.size)
+				assert pixmap.image.getbbox(), (game, name, size)
+			assert not os.path.exists("%s/images/wqhd/%s/%s.png" % (imageload.PLUGIN_DIR, game, name)), (game, name)
+		assert imageload.drawn("%s/images/hd/%s/no such picture.png" % (imageload.PLUGIN_DIR, game)) is None
+	imageload.release()
+	left = set(glob.glob(os.path.join(tempfile.gettempdir(), "*.svg"))) - before
+	assert not left, left
 
 
 def testLimit(imageload):
@@ -97,6 +126,32 @@ def testLimit(imageload):
 	imageload.scaled = real
 
 
+def testOpenedAgain(imageload):
+	"""A game that opens again at once (a new layout) keeps its pictures; after
+	any other game they are gone a moment later."""
+	class Closing:
+		def __init__(self):
+			self.onLayoutFinish, self.onClose = [], []
+
+	imageload.release(True)
+	path = imageload.PLUGIN_DIR + "/images/hd/dots/%s.png" % sorted(n for n, v in imageload.drawings("dots").items() if v[0])[0]
+	screen = Closing()
+	imageload.attachSkinImages(screen, [])
+	first = imageload.loadImage(path)
+	for func in list(screen.onClose):
+		func()
+	assert imageload._releaseTimer.isActive()
+	screen = Closing()
+	imageload.attachSkinImages(screen, [])
+	assert not imageload._releaseTimer.isActive()
+	assert imageload.loadImage(path) is first and imageload._drawings
+	for func in list(screen.onClose):
+		func()
+	for func in imageload._releaseTimer.callback:             # the time is up
+		func()
+	assert not imageload._cache and not imageload._drawings and not imageload._releaseTimer.isActive()
+
+
 def testErrorMessage(plugin, guard):
 	"""The message waits while another screen is open over the menu."""
 	session = e2sim.Session()
@@ -120,6 +175,8 @@ def main():
 	testPictures(importlib.import_module("E2games.imageload"))
 	testNotKept(importlib.import_module("E2games.imageload"))
 	testLimit(importlib.import_module("E2games.imageload"))
+	testOpenedAgain(importlib.import_module("E2games.imageload"))
+	testDrawings(importlib.import_module("E2games.imageload"))
 	with tempfile.TemporaryDirectory() as folder:
 		testStorage(importlib.import_module("E2games.storage"), folder)
 	folder = tempfile.mkdtemp()

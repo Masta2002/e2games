@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the backgammon graphics (needs Pillow).
+# Generates the backgammon graphics (see vector.py).
 # Usage: python3 tools/make_backgammon.py
 import os
 import random
 
-from PIL import Image, ImageDraw
+import vector
+from vector import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -118,7 +119,6 @@ def main():
 	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "backgammon")
-		os.makedirs(outdir, exist_ok=True)
 		for key, img in pics.items():
 			save(img, s, os.path.join(outdir, key + ".png"))
 	print("backgammon graphics written")
@@ -126,3 +126,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

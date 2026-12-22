@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the air hockey graphics (needs Pillow).  Original drawings.
+# Generates the air hockey graphics (see vector.py).  Original drawings.
 # Usage: python3 tools/make_hockey.py
 import os
 import sys
 
-from PIL import Image, ImageDraw
+import vector
+from vector import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -69,7 +70,6 @@ def save(img, w, h, s, path):
 
 def main():
 	outdir = os.path.join(PLUGIN, "images", "wqhd", "hockey")
-	os.makedirs(outdir, exist_ok=True)
 	s = 2.0                  # only wqhd: src/E2games/imageload.py makes the others
 	save(*table(), s=s, path=os.path.join(outdir, "table.png"))
 	save(*disc(he.PUCK_R, (30, 30, 36), (70, 70, 80)), s=s, path=os.path.join(outdir, "puck.png"))
@@ -80,3 +80,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

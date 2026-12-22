@@ -1,31 +1,34 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the start menu icons and selection frame (needs Pillow).
+# Generates the start menu icons and selection frame (see vector.py).
 # All pictures are drawn here from simple shapes - original artwork.
 # The newer games use their own pictures (tools/make_suite.py first).
-# Usage: python3 tools/make_icons.py [GAME ...]
+# Usage: python3 tools/make_icons.py
 import math
 import os
-import sys
 
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+import vector
+from vector import Image, ImageChops, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "src", "E2games", "images")
 SS = 4                      # supersampling
 ICON = 150                  # icon size at 1280x720
 TILE = (250, 220)           # selection frame size at 1280x720
-FONTS = "/usr/share/fonts/truetype/dejavu/"
-if not os.path.exists(FONTS):
-	import matplotlib             # brings the same fonts on any computer
-	FONTS = os.path.join(matplotlib.get_data_path(), "fonts", "ttf", "")
-BOLD, SANS = FONTS + "DejaVuSans-Bold.ttf", FONTS + "DejaVuSans.ttf"
+BOLD, SANS = "DejaVuSans-Bold.ttf", "DejaVuSans.ttf"
 K = ICON * SS
 
 
 def P(x):
 	"""Icon units (0..150) to supersampled pixels."""
 	return int(round(x * SS))
+
+
+def tile():
+	"""The shape of an icon, as a mask."""
+	mask = Image.new("L", (K, K), 0)
+	ImageDraw.Draw(mask).rounded_rectangle([0, 0, K - 1, K - 1], radius=P(26), fill=255)
+	return mask
 
 
 def base(top, bottom):
@@ -36,9 +39,7 @@ def base(top, bottom):
 	for y in range(K):
 		t = y / (K - 1)
 		gd.line([(0, y), (K, y)], fill=tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3)) + (255,))
-	mask = Image.new("L", (K, K), 0)
-	ImageDraw.Draw(mask).rounded_rectangle([0, 0, K - 1, K - 1], radius=P(26), fill=255)
-	img.paste(grad, (0, 0), mask)
+	img.paste(grad, (0, 0), tile())
 	d = ImageDraw.Draw(img)
 	d.rounded_rectangle([P(2), P(2), K - P(2), K - P(2)], radius=P(24), outline=(255, 255, 255, 60), width=P(2))
 	return img, d
@@ -615,13 +616,12 @@ def hexsort_icon():
 def scene(top, bottom, *pictures):
 	"""An icon made of the pictures of the game: (file, middle x, middle y, height, angle)."""
 	img, d = base(top, bottom)
-	mask = img.getchannel("A")
 	layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
 	for name, x, y, h, angle in pictures:
-		pic = Image.open(os.path.join(OUT, "wqhd", name + ".png")).convert("RGBA")
+		pic = Image.open(name + ".png")
 		pic = pic.resize((P(h * pic.size[0] / pic.size[1]), P(h)), Image.LANCZOS).rotate(angle, Image.BICUBIC, expand=True)
 		layer.alpha_composite(pic, (max(0, P(x) - pic.size[0] // 2), max(0, P(y) - pic.size[1] // 2)))
-	layer.putalpha(ImageChops.multiply(layer.getchannel("A"), mask))
+	layer.putalpha(ImageChops.multiply(layer.getchannel("A"), tile()))
 	img.alpha_composite(layer)
 	return img
 
@@ -631,7 +631,7 @@ FELT, FELT_DARK = (26, 124, 78), (10, 66, 42)
 SCENES = {
 	"memory": (NAVY, DEEP, ("memory/back", 46, 52, 56, 8), ("menu/chess", 104, 52, 56, -8), ("menu/chess", 50, 106, 56, -6), ("memory/back", 106, 106, 56, 6)),
 	"blackjack": (FELT, FELT_DARK, ("cards/c01s", 58, 74, 92, 14), ("cards/c11h", 94, 80, 92, -10)),
-	"jpoker": (FELT, FELT_DARK, ("jpoker/c13h", 44, 84, 80, 20), ("jpoker/c13s", 106, 84, 80, -20), ("jpoker/joker", 75, 74, 96, 0)),
+	"jpoker": (FELT, FELT_DARK, ("cards/c13h", 44, 84, 80, 20), ("cards/c13s", 106, 84, 80, -20), ("jpoker/joker", 75, 74, 96, 0)),
 	"dice": (NAVY, DEEP, ("dice/die5", 54, 56, 58, 14), ("dice/die6", 102, 72, 58, -12), ("dice/die3", 62, 110, 50, -6)),
 	"same": (NAVY, DEEP) + tuple(("same/%s" % n, 39 + 24 * (i % 4), 39 + 24 * (i // 4), 24, 0) for i, n in enumerate(
 		("s0", "s1", "s1", "s3", "s2", "m0", "m0", "s1", "s3", "m0", "m0", "s2", "s1", "s2", "s3", "s0"))),
@@ -701,14 +701,14 @@ def save(img, size, path):
 
 
 def main():
-	wanted = sys.argv[1:]              # only these, else all
-	pics = {name: fn() for name, fn in ICONS.items() if not wanted or name in wanted}
-	pics.update((name, scene(*parts)) for name, parts in SCENES.items() if not wanted or name in wanted)
+	pics = {name: fn() for name, fn in ICONS.items()}
+	for name, pic in pics.items():
+		pic.save("/images/wqhd/menu/%s.png" % name)          # some scenes show other icons
+	pics.update((name, scene(*parts)) for name, parts in SCENES.items())
 	sel = frame()
 	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(OUT, name, "menu")
-		os.makedirs(outdir, exist_ok=True)
 		n = int(round(ICON * s))
 		for key, img in pics.items():
 			save(img, (n, n), os.path.join(outdir, "%s.png" % key))
@@ -719,3 +719,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

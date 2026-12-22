@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the minigolf graphics (needs Pillow): one picture per hole and the
+# Generates the minigolf graphics (see vector.py): one picture per hole and the
 # moving parts.  Original drawings.
 # Usage: python3 tools/make_minigolf.py
 import math
@@ -8,7 +8,8 @@ import os
 import random
 import sys
 
-from PIL import Image, ImageChops, ImageDraw
+import vector
+from vector import Image, ImageChops, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -50,13 +51,11 @@ class Pic:
 			self.d.rectangle(box, fill=fill, outline=outline, width=w)
 
 
-def mask_of(polys, w, h, holes=()):
+def mask_of(polys, w, h):
 	m = Image.new("L", (w * SS, h * SS), 0)
 	d = ImageDraw.Draw(m)
 	for pts in polys:
 		d.polygon([(x * SS, y * SS) for x, y in pts], fill=255)
-	for pts in holes:
-		d.polygon([(x * SS, y * SS) for x, y in pts], fill=0)
 	return m
 
 
@@ -113,7 +112,7 @@ def chevrons(pts, vec, w, h):
 			a = (x - ux * 7 + px * 9, y - uy * 7 + py * 9)
 			b = (x + ux * 5, y + uy * 5)
 			c = (x - ux * 7 - px * 9, y - uy * 7 - py * 9)
-			d.line([(a[0] * SS, a[1] * SS), (b[0] * SS, b[1] * SS), (c[0] * SS, c[1] * SS)], fill=(255, 255, 255, 150), width=int(3.5 * SS), joint="curve")
+			d.line([(a[0] * SS, a[1] * SS), (b[0] * SS, b[1] * SS), (c[0] * SS, c[1] * SS)], fill=(255, 255, 255, 88), width=int(3.5 * SS), joint="curve")
 	return img
 
 
@@ -147,7 +146,9 @@ def hole_picture(n):
 		for i in range(300):
 			x, y = rng.uniform(0, w), rng.uniform(0, h)
 			sdd.ellipse([(x - 1.5) * SS, (y - 1.5) * SS, (x + 1.5) * SS, (y + 1.5) * SS], fill=(206, 178, 120, 255))
-		img.paste(sand, (0, 0), mask_of(course.sand, w, h, course.fairway))
+		img.paste(sand, (0, 0), mask_of(course.sand, w, h))
+		if course.fairway:                     # grass in the middle of the sand
+			img.paste(fairway(w, h, n), (0, 0), mask_of(course.fairway, w, h))
 	# water
 	if course.water:
 		water = layer(w, h, (50, 120, 200))
@@ -179,7 +180,7 @@ def hole_picture(n):
 	p.poly([(cx + 4, cy - 46), (cx + 26, cy - 39), (cx + 4, cy - 32)], (230, 50, 50))
 	# bumpers
 	for bx, by, br in course.bumpers:
-		p.circle(bx + 2, by + 3, br, (0, 0, 0, 0))
+		p.circle(bx + 2, by + 3, br, (0, 0, 0))
 		p.circle(bx, by, br, (200, 50, 50), (250, 240, 240), 3)
 		p.circle(bx, by, br * 0.45, (240, 120, 100))
 	# walls: wood with a light top edge
@@ -266,7 +267,6 @@ def save(pic, s, path, rgb=False):
 
 def main():
 	outdir = os.path.join(PLUGIN, "images", "wqhd", "minigolf")
-	os.makedirs(outdir, exist_ok=True)
 	s = 2.0                  # only wqhd: src/E2games/imageload.py makes the others
 	for n in range(len(mg.HOLES)):
 		save(hole_picture(n), s, os.path.join(outdir, "hole%d.png" % (n + 1)), rgb=True)
@@ -287,3 +287,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

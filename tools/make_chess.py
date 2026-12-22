@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the chess graphics (needs Pillow). The pieces are drawn from the
+# Generates the chess graphics (see vector.py). The pieces are drawn from the
 # chess symbols of the DejaVu Sans font (free licence).
 # Usage: python3 tools/make_chess.py
 import os
 
-from PIL import Image, ImageDraw, ImageFont
+import vector
+from vector import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -54,9 +55,8 @@ def overlay(kind):
 	elif kind == "last":
 		d.rectangle([0, 0, k - 1, k - 1], fill=(250, 230, 70, 95))
 	elif kind == "check":
-		for i in range(12, 0, -1):
-			r = k / 2 * i / 12
-			d.ellipse([k / 2 - r, k / 2 - r, k / 2 + r, k / 2 + r], fill=(230, 30, 30, int(200 * (1 - i / 12.0) + 20)))
+		middle = [(k / 2, k / 2), (k, k / 2), (k / 2, k)]
+		img.shapes.append(vector.Shape("oval", middle, vector.Shade("radial", middle, [(0, (230, 30, 30), 0.86), (1, (230, 30, 30), 0.08)])))
 	elif kind == "dot":
 		d.ellipse([k / 2 - q(11), k / 2 - q(11), k / 2 + q(11), k / 2 + q(11)], fill=(40, 120, 50, 170))
 	elif kind == "ring":
@@ -79,7 +79,6 @@ def main():
 	# only wqhd: the plugin makes hd and fhd copies when it runs (src/E2games/imageload.py)
 	for name, s in (("wqhd", 2.0),):
 		outdir = os.path.join(PLUGIN, "images", name, "chess")
-		os.makedirs(outdir, exist_ok=True)
 		for key, img in pics.items():
 			save(img, s, os.path.join(outdir, key + ".png"))
 	print("chess graphics written")
@@ -87,3 +86,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

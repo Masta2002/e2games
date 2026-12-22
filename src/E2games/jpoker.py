@@ -105,6 +105,8 @@ class E2JokerPoker(GameScreen):
 				name = cardName(g.last) if i == 2 else "back"
 			else:
 				name = cardName(g.cards[i]) if g.cards else "back"
+			if name != "joker":
+				name = "cards/%s:150x210" % name
 			self.place("card%d" % i, name, CARD_X + i * CARD_STEP, CARD_Y)
 			self.setText("held%d" % i, _("HELD") if g.state == engine.HOLD and i in g.held else "")
 			self.setText("num%d" % i, "%d" % (i + 1) if g.state == engine.HOLD else "")

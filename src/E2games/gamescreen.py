@@ -212,17 +212,18 @@ class GameScreen(Drawing, Screen, HelpableScreen):
 	# ---- drawing --------------------------------------------------------------
 	def pic(self, name):
 		# "cards/back" is a picture of another folder, "back" one of this game;
-		# "back:60" is the picture in another size (on a 1280x720 screen)
+		# "back:60" or "back:60x90" is the picture in another size (on a 1280x720 screen)
 		path, _colon, size = name.partition(":")
 		if "/" not in path:
 			path = self.NAME + "/" + path
 		if size:
-			return loadScaled("%s/images/wqhd/%s.png" % (PLUGIN_DIR, path), self.px(int(size)), self.px(int(size)))
+			w, h = self.sizeOf(name)
+			return loadScaled("%s/images/wqhd/%s.png" % (PLUGIN_DIR, path), self.px(w), self.px(h))
 		return loadImage(imageFolder() + path + ".png")
 
 	def sizeOf(self, key):
-		size = key.partition(":")[2]
-		return (int(size), int(size)) if size else None
+		size = key.partition(":")[2].split("x")
+		return (int(size[0]), int(size[-1])) if size[0] else None
 
 	def moveBox(self, name, x, y, w=None, h=None):
 		state = (x, y, w, h)

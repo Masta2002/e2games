@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the Connect Dots graphics (needs Pillow): a grid, dots and the
+# Generates the Connect Dots graphics (see vector.py): a grid, dots and the
 # cursor for every grid size.
 # Usage: python3 tools/make_dots.py
 import os
 import sys
 
-from PIL import Image, ImageDraw
+import vector
+from vector import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -68,7 +69,6 @@ def save(img, w, h, s, path):
 
 def main():
 	outdir = os.path.join(PLUGIN, "images", "wqhd", "dots")
-	os.makedirs(outdir, exist_ok=True)
 	s = 2.0                  # only wqhd: src/E2games/imageload.py makes the others
 	for n in de.SIZES:
 		save(*grid(n), s=s, path=os.path.join(outdir, "grid%d.png" % n))
@@ -81,3 +81,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()

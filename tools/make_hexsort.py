@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Generates the Hex Stacks graphics (needs Pillow): hexagon tiles in eight
+# Generates the Hex Stacks graphics (see vector.py): hexagon tiles in eight
 # colours (each with a mark of its own), the empty cells, the cursor and the
 # frame of the chosen stack.  Original design.  Usage: python3 tools/make_hexsort.py
 import math
 import os
 
-from PIL import Image, ImageDraw
+import vector
+from vector import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(HERE, "..", "src", "E2games")
@@ -107,7 +108,6 @@ def sparkle():
 
 def main():
 	outdir = os.path.join(PLUGIN, "images", "wqhd", "hexsort")
-	os.makedirs(outdir, exist_ok=True)
 	for i in range(len(COLOURS)):
 		tile(i).save(os.path.join(outdir, "tile%d.png" % i))
 	slot().save(os.path.join(outdir, "slot.png"))
@@ -120,3 +120,4 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	vector.write()
