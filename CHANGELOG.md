@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+12 new games (56 now), all with their own rules code and graphics, saved games and texts in every language:
+
+- Board: **Barricade**, **Reversi**, **Word Tiles** (word lists in English and German)
+- Cards & dice: **Mau-Mau**, **Roulette**, **Rummy**, **Schafkopf**, **Skat**, **Spider**
+- Puzzle: **Nonogram** (158 pictures and random puzzles), **Word Guess** (English and German)
+- Action: **Brick Breaker** (10 levels)
+
 ## 0.9.000
 
 Changes since 0.8.000. Most of this version was made by Masta2002 and offered as a pull request: thank you!
