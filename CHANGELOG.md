@@ -24,8 +24,9 @@ New in the other games:
 
 Translations:
 
-- Greek, Italian, Portuguese, Spanish and Finnish speak to the player in the informal way everywhere, as German and Swedish do
-- Shorter Greek texts where they did not fit; the score list of the dominoes has room for four players
+- Greek: new translation by giorbak, also of the quiz questions; the texts of the new games follow it
+- Italian, Portuguese, Spanish and Finnish speak to the player in the informal way everywhere, as German and Swedish do
+- The score list of the dominoes has room for four players
 
 ## 0.9.000
 

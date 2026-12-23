@@ -243,7 +243,7 @@ Mind the wind; three rounds win the match. RED = normal or big shell, GREEN = op
 
 Quiz: twelve questions that get harder; UP / DOWN or 1-4 choose, OK answers. Quick answers give more points.
 RED = take two wrong answers away, GREEN = another question (once each), YELLOW = new game, BLUE = subject.
-The questions are in `src/E2games/quiz_en.txt` and `quiz_de.txt`.
+The questions are in `src/E2games/quiz_en.txt`, `quiz_de.txt` and `quiz_el.txt`.
 
 Barricade: OK rolls the die, the arrows choose the move, OK moves. Any throw brings a man out, all of it has to be
 used, and one man has to reach the top exactly. Barricades cannot be jumped; who lands on one puts it somewhere

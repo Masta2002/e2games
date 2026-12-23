@@ -32,7 +32,7 @@ owners; E2games is not connected with them.
 - **HD, FHD and WQHD:** the pictures are SVG drawings, one packed file per game; Enigma2 draws them in the size of the screen
 - **Saved games:** leave with EXIT and go on later (`/etc/enigma2/e2games_<game>.save`)
 - **Help:** the HELP key shows the keys of every game, see also [GAMES.md](GAMES.md)
-- **Languages:** English, Finnish, German, Greek, Italian, Portuguese, Spanish and Swedish (the quiz questions and the word games in English and German)
+- **Languages:** English, Finnish, German, Greek, Italian, Portuguese, Spanish and Swedish (the quiz questions in English, German and Greek, the word games in English and German)
 
 Package: `enigma2-plugin-extensions-e2games`
 
