@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://../LICENSE.txt;md5=1ebbd3e34237af26da5dc08a4e440464"
 
 require conf/python/python3-compileall.inc
 
-RDEPENDS:${PN} = "python3-compression python3-json python3-math"
+RDEPENDS:${PN} = "python3-compression python3-json python3-math python3-netclient python3-threading"
 
 inherit gittag
 

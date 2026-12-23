@@ -1,14 +1,14 @@
 # Changelog
 
-## 0.9.3
+## 0.9.000
 
-Changes since 0.8.000.
+Changes since 0.8.000. Most of this version was made by Masta2002 and offered as a pull request: thank you!
 
 12 new games (44 now), all with their own rules code and graphics:
 
 - Board: **Checkers**, **Nine Men's Morris**, **Halma**, **Ludo**
-- Cards & dice: **Black Jack**, **Joker Poker**, **Yahtzee**
-- Puzzle: **Memory**, **eSame**, **Sokoban** (40 levels), **Quiz** (own questions in English and German)
+- Cards & dice: **Black Jack**, **Joker Poker**, **Five Dice**
+- Puzzle: **Pairs**, **eSame**, **Box Pusher** (40 levels), **Quiz** (own questions in English and German)
 - Action: **Tank Wars**
 
 New start menu:
@@ -17,15 +17,20 @@ New start menu:
 - A game is loaded when it is started
 - Other installed game plugins are no longer listed: the games are all part of E2games now
 - Settings & info (MENU or BLUE): E2games in the main menu and the extensions menu, the group shown at the start,
-  delete saved games and high scores, installed version
+  the well-known names of the games, delete saved games and high scores, installed version
+
+Well-known names:
+
+- The games keep names of their own. Some are like games whose names are registered trademarks (Tetris, Pac-Man,
+  UNO, ...): those names can be loaded on the page Settings & info from `names/registered.json` in this repository,
+  and switched off there again
 
 Improved:
 
 - One look for all games: the same colours, titles, help texts and colour keys
 - Snake: walls with obstacles
-- Pac-Man: easy, normal and hard, each with its own high score
-- Well-known names for the games, such as Tetris, UNO, Minesweeper and Connect Four
-- German texts revised and complete
+- Mouse Maze: easy, normal and hard, each with its own high score
+- All texts translated into Finnish, Greek, Italian, Portuguese, Spanish and Swedish; German texts revised and complete
 - New picture for the plugin list, 200 x 80
 - HD and FHD: every picture fills its place exactly (some showed a stray line at one edge)
 
@@ -40,8 +45,7 @@ For developers:
 
 - Repository in the layout of the OE-Alliance plugins (`src/E2games`, `src/setup.py`)
 - A new version in `src/E2games/__init__.py` makes the release with tag, `.ipk`, checksum and notes
-  (`tools/build_ipk.py`, `tools/release_notes.py`); compile, ruff and pylint run for every push and pull request, the
-  buildbot updates the translation files
+  (`tools/build_ipk.py`, `tools/release_notes.py`); compile, ruff and pylint run for every push and pull request
 - The recipe follows the OE-Alliance standard and takes its version from the release tag
 - `tools/check_all.py` runs all tests and draws every screen without a receiver;
   `tools/test_session.py` opens, closes and breaks games the way Enigma2 handles its screens

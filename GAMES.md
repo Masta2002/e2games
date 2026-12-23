@@ -25,7 +25,7 @@ undo, GREEN = hint, YELLOW = new game, BLUE = next layout (Turtle, Pyramid, Wall
 back to the menu. When no pair can be taken, OK shuffles the tiles that are left (so that they can
 still be cleared). The best time for every layout is kept.
 
-Flow Free: arrows move; OK on a dot starts a line, the arrows draw it and it ends at the other
+Connect Dots: arrows move; OK on a dot starts a line, the arrows draw it and it ends at the other
 dot of its colour (OK stops drawing before that). OK on a line goes on from that square; drawing
 over another line cuts it. A puzzle is solved when every pair is joined and every square is filled.
 RED = take a line away, GREEN = grid size (5 x 5 to 10 x 10), YELLOW = next puzzle, BLUE = hint
@@ -56,19 +56,19 @@ to play all tiles wins the pips left in the other hands; a blocked round goes to
 hand. First to 100 points wins the match. RED = computer level (easy / normal, new match), GREEN =
 number of computer players (new match), YELLOW = new match, EXIT = back to the menu.
 
-Minesweeper: the arrows move, OK opens a square, RED marks a mine (or takes the mark away). A number
+Minefield: the arrows move, OK opens a square, RED marks a mine (or takes the mark away). A number
 tells how many mines lie around the square; OK on a number whose mines are all marked opens the
 squares around it. The first square you open is never a mine. GREEN = level (easy 9 x 9 with 10
 mines, normal 16 x 16 with 40, hard 24 x 14 with 66), YELLOW = new game, EXIT = back to the menu.
 Every level keeps its game in progress and its best time.
 
-Mastermind: LEFT / RIGHT choose a place in the row, UP / DOWN or the number keys choose its colour
+Code Breaker: LEFT / RIGHT choose a place in the row, UP / DOWN or the number keys choose its colour
 (a number key also moves to the next place), OK tries the row. A black pin is a right colour in the
 right place, a white pin a right colour in another place. Easy: 4 places, 6 colours, no colour
 twice, 10 tries; normal: colours can repeat; hard: 5 places, 8 colours, 12 tries. RED = level,
 GREEN = hint (shows one place of the code), YELLOW = new game, EXIT = back to the menu.
 
-Ghosts 'n Goblins: LEFT / RIGHT walk (hold down), UP jumps the way you walk (straight up when you
+Graveyard Knight: LEFT / RIGHT walk (hold down), UP jumps the way you walk (straight up when you
 stand) or climbs a ladder, 1 / 2 / 3 jump left / straight up / right, DOWN crouches or climbs down,
 OK throws (hold it down to keep throwing). A hit takes the knight's armour and a second hit a life;
 a pit costs a life at once. Every 1000 points an enemy leaves new armour, zombies often do when you
@@ -78,7 +78,7 @@ the fourth room of a level you start again there. On the title, LEFT / RIGHT cho
 level among the levels reached. RED = pause, YELLOW = new game, EXIT = back to the menu (the game
 waits, paused, for next time).
 
-Lemmings: the wanderers walk on and on; bring enough of them to the door. Arrows move the
+Little Wanderers: the wanderers walk on and on; bring enough of them to the door. Arrows move the
 pointer (hold them down, faster after a moment), 1-8 or CH+ / CH- choose a job, OK gives it to the
 wanderer under the pointer (the pointer turns green over one who can take it). Climbers climb
 walls, floaters open an umbrella, a bomber goes off after five seconds, a blocker turns the others
@@ -121,14 +121,14 @@ GREEN = hint, YELLOW = new game, BLUE = difficulty of the next game (easy / medi
 EXIT = save and back to the menu. An unfinished game continues next time; best times are kept
 per difficulty (games solved without hints).
 
-Tetris: LEFT / RIGHT = move one cell (hold to repeat), UP = turn clockwise, RED = turn the other way,
+Blocks: LEFT / RIGHT = move one cell (hold to repeat), UP = turn clockwise, RED = turn the other way,
 DOWN = drop faster (hold), OK = drop at once, GREEN = hold the piece for later, BLUE = pause,
 YELLOW = new game, EXIT = back to the menu.
 
 2048: arrows slide the tiles, RED = undo the last move, YELLOW = new game, OK = keep playing after
 2048 / new game when no moves are left, EXIT = save and back to the menu.
 
-Boulder Dash: arrows move (hold to keep walking), OK + arrow = dig or collect without moving,
+Diamond Mine: arrows move (hold to keep walking), OK + arrow = dig or collect without moving,
 RED = give up the cave (costs a life), YELLOW = choose a cave, BLUE = pause, EXIT = back to the menu.
 Collect enough gems to open the exit. Falling rocks and gems are dangerous; fireflies and
 butterflies explode when they touch you, and butterflies turn into gems. Ten caves; every cleared
@@ -148,17 +148,17 @@ off (the snake goes through the edge) / walls and obstacles (stones on the grass
 menu. Every apple makes the snake longer and a little faster; after every fifth apple a star gives
 bonus points if caught quickly. High scores are kept for each speed and wall setting.
 
-Connect Four: LEFT / RIGHT = choose a column, OK = drop the disc, RED = computer level (easy / normal /
+Four in a Row: LEFT / RIGHT = choose a column, OK = drop the disc, RED = computer level (easy / normal /
 hard), GREEN = against the computer / two players, YELLOW = new game, EXIT = back to the menu.
 The players take turns to start; wins, losses and draws are kept for each computer level.
 
-Pac-Man: arrows run (the mouse turns at the next corner), GREEN = game speed (40-100 %, remembered),
+Mouse Maze: arrows run (the mouse turns at the next corner), GREEN = game speed (40-100 %, remembered),
 RED = difficulty (easy / normal / hard, new game; each has its own high score), YELLOW = new game, BLUE = pause,
 OK = new game when the game is over, EXIT = back to the menu. Eat every cheese crumb; after a big
 piece of cheese the cats are scared and can be caught (200, 400, 800, 1600 points). A cake slice
 appears twice per level. Two mazes take turns; the cats get faster. An extra life every 10000 points.
 
-Space Invaders: LEFT / RIGHT = move (hold), OK / UP = shoot (hold to keep shooting), GREEN = game speed
+Star Defense: LEFT / RIGHT = move (hold), OK / UP = shoot (hold to keep shooting), GREEN = game speed
 (40-100 %, remembered), YELLOW = new game,
 BLUE = pause, EXIT = back to the menu. One shot in the air at a time. The formation marches faster as
 it gets smaller; shields wear away from both sides; the saucer is worth 50-300 points. An extra
@@ -190,20 +190,20 @@ ball potted after the break; a foul (white ball potted, no ball hit, wrong ball 
 other player the ball in hand (arrows move the white ball, OK puts it down). Pot the black after your
 own balls to win; potting it too early or with a foul loses. Players take turns to break.
 
-UNO: LEFT / RIGHT choose a card in your hand or the deck, OK plays the card or draws one. Play a
+Last Card: LEFT / RIGHT choose a card in your hand or the deck, OK plays the card or draws one. Play a
 card of the same colour or symbol; skip, reverse and +2 cards act on the next player, a wild card
 lets you choose the colour (LEFT / RIGHT, OK) and a wild +4 may only be played when you have no card of
 the current colour. A drawn card that fits can be played at once. The first to empty the hand wins
 the round and scores the cards left in the other hands; the first to 500 points wins the match.
 RED = computer level, GREEN = number of computer players (1-3), YELLOW = new match, EXIT = menu.
 
-Battleship: first place your fleet (5, 4, 3, 3 and 2 squares): arrows move the ship, RED turns it,
+Sea Battle: first place your fleet (5, 4, 3, 3 and 2 squares): arrows move the ship, RED turns it,
 OK puts it down, GREEN places the whole fleet at random. Ships may not touch, not even at the
 corners. Then aim at the computer's sea with the arrows and fire with OK; a hit gives another shot,
 and the water round a sunk ship is marked. YELLOW = new game, BLUE = computer level (easy / normal),
 EXIT = back to the menu.
 
-Memory: arrows move, OK turns a card up; two cards with the same picture stay open, and whoever finds a
+Pairs: arrows move, OK turns a card up; two cards with the same picture stay open, and whoever finds a
 pair goes on. RED = board size, GREEN = players, YELLOW = new game, BLUE = computer level, EXIT = save
 and back to the menu.
 
@@ -216,7 +216,7 @@ a card. After a win: RED = low (ace to 6), GREEN = high (8 to king), a seven los
 the win. Only a win of up to 20000 can be doubled. BLUE = hold good cards automatically, EXIT = save and
 back to the menu. Play money only.
 
-Yahtzee: three throws a turn, then write the result into a free row. OK rolls, holds a die or writes, 1-5
+Five Dice: three throws a turn, then write the result into a free row. OK rolls, holds a die or writes, 1-5
 hold a die, LEFT / RIGHT change between the dice and the table, UP / DOWN choose. 63 points in the upper
 part give 35 more. RED = players, GREEN = roll, YELLOW = new game, BLUE = computer level.
 
@@ -230,7 +230,7 @@ choose your colour, EXIT = save and back to the menu. In Checkers, 0 changes how
 Ludo: OK rolls the die and moves the man, LEFT / RIGHT choose a man. RED = players, GREEN = computer level,
 YELLOW = new game, BLUE = speed, EXIT = save and back to the menu.
 
-Sokoban: arrows walk and push the boxes onto the marks; boxes cannot be pulled. Forty levels, and the screen
+Box Pusher: arrows walk and push the boxes onto the marks; boxes cannot be pulled. Forty levels, and the screen
 shows a number of pushes that is enough. RED = take back a step, GREEN / BLUE = next / previous level,
 YELLOW = start the level again, OK = next level when solved.
 

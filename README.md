@@ -14,20 +14,25 @@
 
 | Group | Games |
 | --- | --- |
-| **Board** | Backgammon, Battleship, Checkers, Chess, Connect Four, Domino, Halma, Ludo, Nine Men's Morris |
-| **Cards & dice** | Black Jack, Joker Poker, Solitaire, UNO, Yahtzee |
-| **Puzzle** | 2048, Arrow Escape, eSame, Flow Free, Hex Stacks, Mahjong, Mastermind, Memory, Minesweeper, Quiz, Sliding Puzzle, Sokoban, Sudoku, Turning Rings |
-| **Action** | Balloon Flight, Boulder Dash, Bubble Shooter, Ghosts 'n Goblins, LCD Runner, Lemmings, Pac-Man, Pinball, Snake, Space Invaders, Tank Wars, Tetris |
+| **Board** | Backgammon, Checkers, Chess, Domino, Four in a Row, Halma, Ludo, Nine Men's Morris, Sea Battle |
+| **Cards & dice** | Black Jack, Five Dice, Joker Poker, Last Card, Solitaire |
+| **Puzzle** | 2048, Arrow Escape, Box Pusher, Code Breaker, Connect Dots, eSame, Hex Stacks, Mahjong, Minefield, Pairs, Quiz, Sliding Puzzle, Sudoku, Turning Rings |
+| **Action** | Balloon Flight, Blocks, Bubble Shooter, Diamond Mine, Graveyard Knight, LCD Runner, Little Wanderers, Mouse Maze, Pinball, Snake, Star Defense, Tank Wars |
 | **Sport** | Air Hockey, Billiards, Bowling, Minigolf |
+
+Some games are like well-known games whose names are registered trademarks; E2games gives them names of its own.
+Those who want the well-known names (Tetris, Pac-Man, UNO, ...) can load them on the page **Settings & info**
+(see [names/registered.json](names/registered.json)) and switch them off there again. The names are trademarks of their
+owners; E2games is not connected with them.
 
 **Key features**
 - **Start menu:** groups, favourites and the games played last
 - **Settings & info:** MENU or BLUE in the start menu
-- **Pure Python 3:** no extra libraries and no internet access; an error in a game leads back to the menu
+- **Pure Python 3:** no extra libraries; the internet is used only to load the well-known names when asked; an error in a game leads back to the menu
 - **HD, FHD and WQHD:** the pictures are SVG drawings, one packed file per game; Enigma2 draws them in the size of the screen
 - **Saved games:** leave with EXIT and go on later (`/etc/enigma2/e2games_<game>.save`)
 - **Help:** the HELP key shows the keys of every game, see also [GAMES.md](GAMES.md)
-- **Languages:** English and German complete; Finnish, Greek, Italian, Portuguese, Spanish and Swedish in part
+- **Languages:** English, Finnish, German, Greek, Italian, Portuguese, Spanish and Swedish (the quiz questions in English and German)
 
 Package: `enigma2-plugin-extensions-e2games`
 
@@ -51,12 +56,11 @@ One package for all receivers (ARM, AArch64 and MIPS). Download the `.ipk` of th
 Every game has a screen (`<game>.py`), rules without any Enigma2 import (`<game>_engine.py`) and a test
 (`tools/test_<game>.py`). New games use the common screen in `gamescreen.py`. The pictures are made by
 `tools/make_*.py`, all of a game in one packed SVG file (`tools/vector.py` takes the drawing commands of Pillow, needs
-Pillow and fontTools); only the landscapes of Lemmings are PNG files. To add a language, copy `E2games.pot` to
+Pillow and fontTools); only the landscapes of Little Wanderers are PNG files. To add a language, copy `E2games.pot` to
 `<language>.po` and fill in the texts.
 
 A new version in `src/E2games/__init__.py` makes a release when it reaches `main`: tests, tag, `.ipk` and the notes
-with this version's part of `CHANGELOG.md` and the commits since the last release. The recipe for image builders (`bitbake/`) takes the version of the package from that tag. The buildbot
-workflow keeps the translation files in step with the texts.
+with this version's part of `CHANGELOG.md` and the commits since the last release. The recipe for image builders (`bitbake/`) takes the version of the package from that tag.
 
 ---
 
@@ -65,7 +69,6 @@ workflow keeps the translation files in step with the texts.
   <tr>
     <td><b>🏗️ Build</b></td>
     <td>
-      <a href="https://github.com/onni-k/e2games/actions/workflows/buildbot.yml"><img alt="Build" src="https://github.com/onni-k/e2games/actions/workflows/buildbot.yml/badge.svg"></a>
       <a href="https://github.com/onni-k/e2games/actions/workflows/compile.yml"><img alt="Compile" src="https://github.com/onni-k/e2games/actions/workflows/compile.yml/badge.svg"></a>
       <br>
       <a href="https://github.com/onni-k/e2games/actions/workflows/pylint.yml"><img alt="Lint" src="https://github.com/onni-k/e2games/actions/workflows/pylint.yml/badge.svg"></a>
