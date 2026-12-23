@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Sokoban: push all boxes onto the marked places.  A level is a text:
+# E2games - Box Pusher: push all boxes onto the marked places.  A level is a text:
 # # wall, . place, $ box, * box on a place, @ player, + player on a place.
 STEPS = {(0, -1), (0, 1), (-1, 0), (1, 0)}
 

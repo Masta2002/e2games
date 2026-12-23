@@ -89,7 +89,7 @@ def main():
 			f.write("1")
 	row(session, settings, "delete")
 	page.refresh()
-	assert page["value3"].getText() == "6 files", page["value3"].getText()
+	assert page["value4"].getText() == "6 files", page["value4"].getText()
 	e2sim.press(session, "ok")
 	e2sim.press(session, "exit")
 	assert session.top is page and set(ours) <= set(os.listdir(folder))
@@ -99,6 +99,55 @@ def main():
 	e2sim.press(session, "ok")                                                # nothing left: only a message
 	assert session.top is not page
 	e2sim.press(session, "exit")
+
+	# the well-known names: loaded from GitHub (here from the file in the repository), kept by "delete"
+	names = importlib.import_module("E2games.names")
+	import time
+	here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "names", "registered.json")
+	answers = {"ok": True}
+
+	class Answer:
+		def __init__(self):
+			if not answers["ok"]:
+				raise OSError("no network")
+			self.f = open(here, "rb")
+
+		def read(self, n):
+			return self.f.read(n)
+
+		def __enter__(self):
+			return self
+
+		def __exit__(self, *a):
+			self.f.close()
+	names.urlopen = lambda url, timeout=0: Answer()
+
+	def loaded():
+		for _i in range(100):
+			e2sim.advance(0.25)
+			if not page.loading:
+				return
+			time.sleep(0.02)
+		raise AssertionError("the names did not load")
+	row(session, settings, "names")
+	i = settings.ROWS.index("names")
+	assert page["value%d" % i].getText() == "no" and menu.names["blocks"] == "Blocks"
+	e2sim.press(session, "ok")
+	assert page["value%d" % i].getText() == "loading..."
+	loaded()
+	assert session.top is page and page["value%d" % i].getText() == "yes"
+	assert menu.names["blocks"] == "Tetris" and menu.names["ludo"] == "Ludo" and menu.names["pinball"] == "Pinball"
+	assert os.path.exists(os.path.join(folder, "e2games_names.json"))
+	assert "e2games_names.json" not in [os.path.basename(f) for f in settings.gameFiles()]
+	e2sim.press(session, "ok")                                                # off again
+	assert page["value%d" % i].getText() == "no" and menu.names["blocks"] == "Blocks"
+	assert not os.path.exists(os.path.join(folder, "e2games_names.json"))
+	answers["ok"] = False                                                     # no network: a message, nothing kept
+	e2sim.press(session, "ok")
+	loaded()
+	assert isinstance(session.top, e2sim.MessageBox) and page["value%d" % i].getText() == "no"
+	e2sim.press(session, "exit")
+	assert session.top is page
 
 	# the group at the start
 	row(session, settings, "start")

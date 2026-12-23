@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Sokoban screen.
+# E2games - Box Pusher screen.
 from . import _
 from . import sokoban_engine as engine
 from .gamescreen import GameScreen

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Space Invaders screen (Enigma2 front end for invaders_engine).
+# E2games - Star Defense screen (Enigma2 front end for invaders_engine).
 from time import monotonic
 
 from enigma import eActionMap, ePoint, eTimer
@@ -11,6 +11,7 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .registry import gameName
 from .drawing import Drawing
 from .registry import groupName
 from .screenscale import screenScale
@@ -91,7 +92,7 @@ class E2Invaders(Drawing, Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Space Invaders"))
+		self.setTitle("E2games - " + gameName("invaders"))
 
 		for c in range(ie.COLS):
 			for r in range(ie.ROWS):
@@ -101,7 +102,7 @@ class E2Invaders(Drawing, Screen, HelpableScreen):
 		for name in ["ship", "shot", "ufo"] + ["bomb%d" % i for i in range(ie.BOMBS_MAX)] + ["boom%d" % i for i in range(BOOMS)]:
 			self[name] = Pixmap()
 		self["popup"] = Label("")
-		self["title"] = Label(_("Space Invaders"))
+		self["title"] = Label(gameName("invaders"))
 		self["game"] = Label(groupName("invaders"))
 		self["scoreCaption"] = Label(_("Score"))
 		self["score"] = Label("0")

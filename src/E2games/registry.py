@@ -62,7 +62,8 @@ GAMES = {
 }
 
 
-def gameName(game):
+def ownName(game):
+	"""The plugin's own name of a game, translated."""
 	return {
 		"2048": "2048",
 		"arrows": _("Arrow Escape"),
@@ -70,45 +71,60 @@ def gameName(game):
 		"balloon": _("Balloon Flight"),
 		"billiards": _("Billiards"),
 		"blackjack": _("Black Jack"),
-		"blocks": _("Tetris"),
+		"blocks": _("Blocks"),
 		"bowling": _("Bowling"),
 		"bubble": _("Bubble Shooter"),
 		"checkers": _("Checkers"),
 		"chess": _("Chess"),
-		"codebreak": _("Mastermind"),
-		"dice": _("Yahtzee"),
+		"codebreak": _("Code Breaker"),
+		"dice": _("Five Dice"),
 		"domino": _("Domino"),
-		"dots": _("Flow Free"),
-		"four": _("Connect Four"),
+		"dots": _("Connect Dots"),
+		"four": _("Four in a Row"),
 		"halma": _("Halma"),
 		"hexsort": _("Hex Stacks"),
 		"hockey": _("Air Hockey"),
-		"invaders": _("Space Invaders"),
+		"invaders": _("Star Defense"),
 		"jpoker": _("Joker Poker"),
-		"knight": _("Ghosts 'n Goblins"),
-		"lastcard": _("UNO"),
+		"knight": _("Graveyard Knight"),
+		"lastcard": _("Last Card"),
 		"ludo": _("Ludo"),
 		"mahjong": _("Mahjong"),
-		"maze": _("Pac-Man"),
-		"memory": _("Memory"),
+		"maze": _("Mouse Maze"),
+		"memory": _("Pairs"),
 		"mill": _("Nine Men's Morris"),
-		"mine": _("Boulder Dash"),
+		"mine": _("Diamond Mine"),
 		"minigolf": _("Minigolf"),
 		"pinball": _("Pinball"),
 		"quiz": _("Quiz"),
 		"rings": _("Turning Rings"),
 		"runner": _("LCD Runner"),
 		"same": _("eSame"),
-		"seabattle": _("Battleship"),
+		"seabattle": _("Sea Battle"),
 		"slide": _("Sliding Puzzle"),
 		"snake": _("Snake"),
-		"sokoban": _("Sokoban"),
+		"sokoban": _("Box Pusher"),
 		"solitaire": _("Solitaire"),
 		"sudoku": _("Sudoku"),
-		"sweeper": _("Minesweeper"),
+		"sweeper": _("Minefield"),
 		"tanks": _("Tank Wars"),
-		"wanderers": _("Lemmings"),
+		"wanderers": _("Little Wanderers"),
 	}[game]
+
+
+def language():
+	try:
+		from Components.Language import language as lang
+		return (lang.getLanguage() or "")[:2]
+	except Exception:
+		return ""
+
+
+def gameName(game):
+	"""The name shown for a game: the well-known one when the names file is
+	installed (page "Settings & info"), else the plugin's own."""
+	from . import names
+	return names.name(game, language(), GAMES) or ownName(game)
 
 
 def groupName(game):

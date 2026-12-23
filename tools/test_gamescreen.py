@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-# The screens of the new games: the computer's turn in Yahtzee, the cursors of
+# The screens of the new games: the computer's turn in Five Dice, the cursors of
 # Nine Men's Morris and Halma, and the cursor of eSame.
 import importlib
 import os

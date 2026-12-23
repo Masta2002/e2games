@@ -11,6 +11,7 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .registry import gameName
 from .drawing import Drawing
 from .registry import groupName
 from .screenscale import screenScale
@@ -79,7 +80,7 @@ class E2Four(Drawing, Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Connect Four"))
+		self.setTitle("E2games - " + gameName("four"))
 
 		for c in range(fe.COLS):
 			for r in range(fe.ROWS):
@@ -88,7 +89,7 @@ class E2Four(Drawing, Screen, HelpableScreen):
 			self["ring%d" % i] = Pixmap()
 		self["falling"] = Pixmap()
 		self["cursor"] = Pixmap()
-		self["title"] = Label(_("Connect Four"))
+		self["title"] = Label(gameName("four"))
 		self["game"] = Label(groupName("four"))
 		self["opponent"] = Label("")
 		self["statsCaption"] = Label("")

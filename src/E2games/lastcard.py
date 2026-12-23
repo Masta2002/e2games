@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - UNO screen (Enigma2 front end for lastcard_engine).
+# E2games - Last Card screen (Enigma2 front end for lastcard_engine).
 
 from enigma import eTimer
 
@@ -10,6 +10,7 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .registry import gameName
 from .drawing import Drawing
 from .registry import groupName
 from .screenscale import screenScale
@@ -81,7 +82,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("UNO"))
+		self.setTitle("E2games - " + gameName("lastcard"))
 
 		self.pixNames = ["deck", "pile", "colour", "frame", "pickframe"] + ["pick%d" % i for i in range(4)] + ["h%d" % i for i in range(HAND_MAX)]
 		self.pixNames += ["o%d_%d" % (p, k) for p in range(1, 4) for k in range(SHOWN_BACKS)]
@@ -89,7 +90,7 @@ class E2LastCard(Drawing, Screen, HelpableScreen):
 			self[name] = Pixmap()
 		for p in range(1, 4):
 			self["oname%d" % p] = Label("")
-		self["title"] = Label(_("UNO"))
+		self["title"] = Label(gameName("lastcard"))
 		self["game"] = Label(groupName("lastcard"))
 		self["scores"] = Label("")
 		self["direction"] = Label("")

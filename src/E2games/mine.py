@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Boulder Dash screen (Enigma2 front end for mine_engine).
+# E2games - Diamond Mine screen (Enigma2 front end for mine_engine).
 from time import monotonic
 
 from enigma import eActionMap, eTimer
@@ -11,6 +11,7 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .registry import gameName
 from .drawing import Drawing
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
@@ -76,12 +77,12 @@ class E2Mine(Drawing, Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Boulder Dash"))
+		self.setTitle("E2games - " + gameName("mine"))
 
 		for r in range(VIEW_ROWS):
 			for c in range(VIEW_COLS):
 				self["v%d_%d" % (r, c)] = Pixmap()
-		self["title"] = Label(_("Boulder Dash"))
+		self["title"] = Label(gameName("mine"))
 		self["cave"] = Label("")
 		self["gems"] = Label("")
 		self["time"] = Label("")
@@ -366,7 +367,7 @@ class E2Mine(Drawing, Screen, HelpableScreen):
 			self.setText("score", "%s %d" % (_("Score"), mine.score))
 			self.setText("lives", "♥ %d" % max(0, mine.lives))
 		if selecting:
-			msg = "%s\n\n%s %d / %d\n\n%s\n%s" % (_("Boulder Dash"), _("Cave"), self.choice + 1, count,
+			msg = "%s\n\n%s %d / %d\n\n%s\n%s" % (gameName("mine"), _("Cave"), self.choice + 1, count,
 				_("LEFT / RIGHT: choose a cave"), _("OK: start"))
 		elif self.paused:
 			msg = _("Paused") + "\n" + _("Press BLUE to continue")

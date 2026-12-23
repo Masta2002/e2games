@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Mastermind screen (Enigma2 front end for codebreak_engine).
+# E2games - Code Breaker screen (Enigma2 front end for codebreak_engine).
 
 from enigma import ePoint
 
@@ -10,6 +10,7 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .registry import gameName
 from .drawing import Drawing
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, prepareSkin
@@ -104,7 +105,7 @@ class E2CodeBreaker(Drawing, Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Mastermind"))
+		self.setTitle("E2games - " + gameName("codebreak"))
 
 		self.pixNames = ["cursor"] + ["secret%d" % i for i in range(game.pegs)] + ["legend%d" % i for i in range(8)]
 		self.pixNames += ["p%d_%d" % (r, i) for r in range(game.rows) for i in range(game.pegs)]
@@ -119,7 +120,7 @@ class E2CodeBreaker(Drawing, Screen, HelpableScreen):
 			self["n%d" % r].setText(str(r + 1))
 		for i in range(8):
 			self["legendNo%d" % i].setText(str(i + 1) if i < game.colours else "")
-		self["title"].setText(_("Mastermind"))
+		self["title"].setText(gameName("codebreak"))
 		self["helpCaption"].setText(_("Controls"))
 		self["help"] = Label("\n".join((
 			_("LEFT / RIGHT: choose a place, UP / DOWN or 1-%d: colour") % game.colours,

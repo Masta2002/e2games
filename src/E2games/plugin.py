@@ -321,6 +321,9 @@ class E2gamesMenu(Screen, HelpableScreen):
 		# (the main menu asks mainMenuEntry() each time it opens)
 		if key == "extensions":
 			showInExtensions(setting(self.data, key))
+		elif key == "names":
+			self.names = {g: registry.gameName(g) for g in registry.GAMES}
+			self.fill(self.current())
 
 	def keyOk(self):
 		game = self.current()

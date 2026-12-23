@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Ghosts 'n Goblins screen (Enigma2 front end for knight_engine).
+# E2games - Graveyard Knight screen (Enigma2 front end for knight_engine).
 from time import monotonic
 
 from enigma import eActionMap, eTimer
@@ -11,6 +11,7 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .registry import gameName
 from .drawing import Drawing
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, prepareSkin
@@ -95,7 +96,7 @@ class E2Knight(Drawing, Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Ghosts 'n Goblins"))
+		self.setTitle("E2games - " + gameName("knight"))
 
 		self["bg"] = Pixmap()
 		for name in self.spriteNames:
@@ -103,7 +104,7 @@ class E2Knight(Drawing, Screen, HelpableScreen):
 		for name in ("maskL", "maskR", "maskT", "maskB"):
 			self[name] = Label("")
 		self["message"] = Label("")
-		self["title"] = Label(_("Ghosts 'n Goblins"))
+		self["title"] = Label(gameName("knight"))
 		self["level"] = Label("")
 		self["scoreCaption"] = Label(_("Score"))
 		self["score"] = Label("")
@@ -360,7 +361,7 @@ class E2Knight(Drawing, Screen, HelpableScreen):
 		self.setText("armour", _("Armour") if game.armor else _("No armour"))
 
 		if game.state == game.TITLE:
-			msg = _("Ghosts 'n Goblins") + "\n\n"
+			msg = gameName("knight") + "\n\n"
 			if game.reached > 0:
 				msg += _("Start level: %d (LEFT / RIGHT)") % (game.start_level + 1) + "\n"
 			msg += _("Press OK to start")

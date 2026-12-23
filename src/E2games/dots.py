@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Flow Free screen (Enigma2 front end for dots_engine).
+# E2games - Connect Dots screen (Enigma2 front end for dots_engine).
 
 from enigma import gRGB
 
@@ -10,6 +10,7 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .registry import gameName
 from .drawing import Drawing
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, prepareSkin
@@ -107,13 +108,13 @@ class E2Dots(Drawing, Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Flow Free"))
+		self.setTitle("E2games - " + gameName("dots"))
 
 		for name in self.boxNames + ["message", "messageBack", "title", "puzzle", "info", "helpCaption"]:
 			self[name] = Label("")
 		for name in self.dotNames + ["cursor"]:
 			self[name] = Pixmap()
-		self["title"].setText(_("Flow Free"))
+		self["title"].setText(gameName("dots"))
 		self["helpCaption"].setText(_("Controls"))
 		self["help"] = Label("\n".join((
 			_("Arrows: move"),

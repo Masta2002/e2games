@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Yahtzee screen.
+# E2games - Five Dice screen.
 from . import _
 from . import dice_engine as engine
 from . import theme

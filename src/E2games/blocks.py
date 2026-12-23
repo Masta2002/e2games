@@ -11,6 +11,7 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .registry import gameName
 from .drawing import Drawing
 from .registry import groupName
 from .screenscale import screenScale
@@ -109,11 +110,11 @@ class E2Blocks(Drawing, Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Tetris"))
+		self.setTitle("E2games - " + gameName("blocks"))
 
 		for name in self.cellNames:
 			self[name] = Pixmap()
-		self["title"] = Label(_("Tetris"))
+		self["title"] = Label(gameName("blocks"))
 		self["game"] = Label(groupName("blocks"))
 		self["scoreCaption"] = Label(_("Score"))
 		self["score"] = Label("0")

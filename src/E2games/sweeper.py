@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Minesweeper screen (Enigma2 front end for sweeper_engine).
+# E2games - Minefield screen (Enigma2 front end for sweeper_engine).
 
 from enigma import ePoint, eTimer
 
@@ -10,6 +10,7 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .registry import gameName
 from .drawing import Drawing
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
@@ -86,14 +87,14 @@ class E2Sweeper(Drawing, Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Minesweeper"))
+		self.setTitle("E2games - " + gameName("sweeper"))
 
 		for name in self.cellNames.values():
 			self[name] = Pixmap()
 		self["cursor"] = Pixmap()
 		for name in ("message", "messageBack", "title", "level", "info", "helpCaption"):
 			self[name] = Label("")
-		self["title"].setText(_("Minesweeper"))
+		self["title"].setText(gameName("sweeper"))
 		self["helpCaption"].setText(_("Controls"))
 		self["help"] = Label("\n".join((
 			_("Arrows: move"),

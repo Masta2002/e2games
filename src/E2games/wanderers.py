@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Lemmings screen (Enigma2 front end for wanderers_engine).
+# E2games - Little Wanderers screen (Enigma2 front end for wanderers_engine).
 from time import monotonic
 
 from enigma import eActionMap, ePoint, eSize, eTimer, gRGB
@@ -11,6 +11,7 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .registry import gameName
 from .drawing import Drawing
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, prepareSkin
@@ -119,7 +120,7 @@ class E2Wanderers(Drawing, Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Lemmings"))
+		self.setTitle("E2games - " + gameName("wanderers"))
 
 		self["bg"] = Pixmap()
 		for name in self.spriteNames + ["pointer", "panel"] + ["icon%d" % i for i in range(len(we.SKILLS))]:
@@ -129,7 +130,7 @@ class E2Wanderers(Drawing, Screen, HelpableScreen):
 		for i, skill in enumerate(we.SKILLS):
 			self["skill%d" % i] = Label("%d  %s" % (i + 1, skillName(skill)))
 			self["count%d" % i] = Label("")
-		self["title"].setText(_("Lemmings"))
+		self["title"].setText(gameName("wanderers"))
 		self["help"] = Label(_("Arrows: move the pointer, OK: give the job, 1-8 or CH+ / CH-: choose the job") + "\n" + _("MENU: choose the level"))
 		keyLabels(self, self.colorKeys)
 
@@ -475,7 +476,7 @@ class E2Wanderers(Drawing, Screen, HelpableScreen):
 			self["skillMark"].instance.move(ePoint(self.px(SIDE_X - 4), self.px(mark)))
 
 		if self.choosing:
-			msg = _("Lemmings") + "\n" + "%s %d: %s" % (_("Level"), game.number + 1, levelName(game.number)) + "\n"
+			msg = gameName("wanderers") + "\n" + "%s %d: %s" % (_("Level"), game.number + 1, levelName(game.number)) + "\n"
 			msg += _("Bring %d of %d home") % (lv["need"], lv["count"]) + "\n"
 			if self.reached > 0:
 				msg += _("LEFT / RIGHT: choose the level (1-%d)") % (self.reached + 1) + "\n"

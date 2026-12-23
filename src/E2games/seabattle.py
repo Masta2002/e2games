@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# E2games - Battleship screen (Enigma2 front end for seabattle_engine).
+# E2games - Sea Battle screen (Enigma2 front end for seabattle_engine).
 
 from enigma import eTimer
 
@@ -10,6 +10,7 @@ from Screens.HelpMenu import HelpableScreen
 from Screens.Screen import Screen
 
 from . import _
+from .registry import gameName
 from .drawing import Drawing
 from .registry import groupName
 from .screenscale import screenScale
@@ -78,7 +79,7 @@ class E2SeaBattle(Drawing, Screen, HelpableScreen):
 		Screen.__init__(self, session)
 		attachSkinImages(self, lateImages)
 		HelpableScreen.__init__(self)
-		self.setTitle("E2games - " + _("Battleship"))
+		self.setTitle("E2games - " + gameName("seabattle"))
 
 		self.pixNames = ["s%d_%d" % (b, i) for b in range(2) for i in range(SHIP_CELLS)]
 		self.pixNames += ["m%d_%d_%d" % (b, c, r) for b in range(2) for r in range(se.SIZE) for c in range(se.SIZE)]
@@ -91,7 +92,7 @@ class E2SeaBattle(Drawing, Screen, HelpableScreen):
 				self["row%d_%d" % (b, i)] = Label(str(i + 1))
 			self["sea%d" % b] = Label(_("Your sea") if b == 0 else _("The computer's sea"))
 			self["left%d" % b] = Label("")
-		self["title"] = Label(_("Battleship"))
+		self["title"] = Label(gameName("seabattle"))
 		self["game"] = Label(groupName("seabattle"))
 		self["status"] = Label("")
 		self["info"] = Label("")
