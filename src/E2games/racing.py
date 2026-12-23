@@ -8,9 +8,9 @@ from . import _
 from . import racing_engine as engine
 from . import theme
 from .gamescreen import GameScreen
+from .glide import LOST_KEY
 
 TICK_MS = 30
-LOST_KEY = 0.7                # no repeat or release for this long: the key is up
 KEY_LEFT, KEY_RIGHT, KEY_DOWN = 105, 106, 108
 STRIPS = engine.FIELD_H // engine.STRIP + 2
 THINGS, SCENERY = 4, 7

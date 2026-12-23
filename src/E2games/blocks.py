@@ -13,6 +13,7 @@ from Screens.Screen import Screen
 from . import _
 from .registry import gameName
 from .drawing import Drawing
+from .glide import HELD, LOST_KEY
 from .registry import groupName
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, loadImage, prepareSkin
@@ -31,9 +32,7 @@ NEXT_X, NEXT_Y = 830, 70
 BOX_W, HOLD_H, NEXT_H = 150, 110, 330
 NEXT_SLOT = 110
 TICK_MS = 30
-KEY_TIMEOUT = 0.6             # treat a key as released if no repeat arrives
-MOVE_DELAY = 0.3              # LEFT / RIGHT: a held key starts repeating after this
-MOVE_REPEAT = 0.1             # and then moves at most one cell per this many seconds
+MOVE_REPEAT = 0.09            # LEFT / RIGHT held down: seconds for each cell
 SCORE_FILE = "/etc/enigma2/e2games_blocks.score"
 WIDE_SCORE_FILE = "/etc/enigma2/e2games_blocks_wide.score"
 SAVE_FILE = "/etc/enigma2/e2games_blocks.json"
@@ -220,7 +219,7 @@ class E2Blocks(Drawing, Screen, HelpableScreen):
 		eActionMap.getInstance().bindAction("", -0x7FFFFFFF, self.rawKey)
 		self.keysBound = True
 		self.lastTick = monotonic()
-		self.gameTimer.start(TICK_MS, False)
+		self.runTimer(self.gameTimer, TICK_MS)
 
 	def gameStop(self):
 		self.gameTimer.stop()
@@ -264,16 +263,11 @@ class E2Blocks(Drawing, Screen, HelpableScreen):
 			game = self.game
 			now = monotonic()
 			if key in (KEY_LEFT, KEY_RIGHT, KEY_DOWN):
-				# A press moves exactly one cell. Only the remote's own repeat
-				# messages (key held down) move further, one cell at a time.
+				# A press moves exactly one cell; a key held down goes on in runFrame().
 				if flag == 1:
 					self.keysHeld.pop(key, None)
 				elif key in self.keysHeld:
-					held = self.keysHeld[key]
-					held[0] = now
-					if key != KEY_DOWN and now - held[1] >= MOVE_DELAY and now - held[2] >= MOVE_REPEAT:
-						held[2] = now
-						game.move(-1 if key == KEY_LEFT else 1)
+					self.keysHeld[key][0] = now
 				elif flag == 0:
 					self.keysHeld[key] = [now, now, now]
 					if key != KEY_DOWN:
@@ -317,8 +311,12 @@ class E2Blocks(Drawing, Screen, HelpableScreen):
 			return
 		game = self.game
 		for key in list(self.keysHeld):
-			if now - self.keysHeld[key][0] > KEY_TIMEOUT:
+			held = self.keysHeld[key]
+			if now - held[0] > LOST_KEY:
 				del self.keysHeld[key]
+			elif key != KEY_DOWN and now - held[1] >= HELD and now - held[2] >= MOVE_REPEAT:
+				held[2] = now
+				game.move(-1 if key == KEY_LEFT else 1)
 		game.set_soft_drop(KEY_DOWN in self.keysHeld)
 		before = game.state
 		game.update(dt)

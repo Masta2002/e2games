@@ -22,7 +22,11 @@ PUCK_FRICTION = 0.12          # part of the speed lost every second
 WALL_BOUNCE = 0.9
 PADDLE_BOUNCE = 0.85
 PADDLE_ACCEL = 4200.0
-PLAYER_SPEED = ((360.0, 760.0), (310.0, 680.0))   # your paddle, across and up / down: at first, with the key held (glide.py)
+# Your paddle, across and up / down: at first, with the key held (glide.py).  A short
+# press must be worth it, most players tap: it moves about two paddles far.
+PLAYER_SPEED = ((520.0, 900.0), (480.0, 900.0))
+PLAYER_FLAT = 0.3             # seconds until a held key gets faster
+COAST = 0.12                  # seconds the paddle runs out after the key: one key at a time, so this makes slanting ways
 WIN = 7
 SERVE_TIME = 1.0
 GOAL_TIME = 1.6
@@ -66,7 +70,7 @@ class Game:
 		p.x = W / 2.0 - 140 if side == 0 else W / 2.0 + 140
 		p.y = H / 2.0
 		p.vx = p.vy = 0.0
-		self.player.x, self.player.y = 110.0, H / 2.0
+		self.player.x = min(self.player.x, p.x - 90.0 if side == 0 else W / 2.0 - 60)      # you stay where you are, off the puck
 		self.computer.x, self.computer.y = W - 110.0, H / 2.0
 		self.player.vx = self.player.vy = self.computer.vx = self.computer.vy = 0.0
 		self.state = self.SERVE
@@ -81,6 +85,7 @@ class Game:
 		if self.state == self.OVER:
 			return None
 		if self.state == self.GOAL_PAUSE:
+			self.move_player(dt, keys)           # already get ready for the next one
 			self.timer -= dt
 			if self.timer <= 0:
 				if self.winner is not None:
@@ -122,10 +127,16 @@ class Game:
 
 	def move_player(self, h, keys):
 		p = self.player
-		# each direction on its own: a key held speeds up, no key stops at once
+		# each direction on its own: a key held speeds up, without a key it runs out
 		for i, axis in enumerate(("vx", "vy")):
-			self.held[i], way = glide(self.held[i], keys[i], h, *PLAYER_SPEED[i])
-			setattr(p, axis, way / h)
+			self.held[i], way = glide(self.held[i], keys[i], h, *PLAYER_SPEED[i], flat=PLAYER_FLAT)
+			v = getattr(p, axis)
+			if keys[i]:
+				v = way / h
+			else:
+				less = PLAYER_SPEED[i][0] * h / COAST
+				v = max(0.0, abs(v) - less) * (1 if v > 0 else -1)
+			setattr(p, axis, v)
 		self.slide_paddle(p, h, 0)
 
 	def slide_paddle(self, p, h, side):

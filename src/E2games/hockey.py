@@ -12,6 +12,7 @@ from Screens.Screen import Screen
 
 from . import _
 from .drawing import Drawing
+from .glide import LOST_KEY
 from .screenscale import screenScale
 from .imageload import attachSkinImages, imageFolder, prepareSkin
 from .keyhelp import keyHeight, keyLabels, keySkin
@@ -25,7 +26,6 @@ PLAY_X, PLAY_Y = TABLE_X + RIM, TABLE_Y + RIM
 SIDE_X, SIDE_W = 990, 270
 BG = "#10141e"
 TICK_MS = 20
-LOST_KEY = 0.7                # no repeat or release for this long: the key is up
 SAVE_FILE = "/etc/enigma2/e2games_hockey.json"
 
 # Linux input key codes
@@ -147,7 +147,7 @@ class E2Hockey(Drawing, Screen, HelpableScreen):
 		eActionMap.getInstance().bindAction("", -0x7FFFFFFF, self.rawKey)
 		self.keysBound = True
 		self.lastTick = monotonic()
-		self.timer.start(TICK_MS, False)
+		self.runTimer(self.timer, TICK_MS)
 
 	def gameStop(self):
 		self.timer.stop()
@@ -222,7 +222,7 @@ class E2Hockey(Drawing, Screen, HelpableScreen):
 	def tick(self):
 		try:
 			now = monotonic()
-			dt = min(now - self.lastTick, 0.06)
+			dt = min(now - self.lastTick, 0.1)
 			self.lastTick = now
 			if not self.execing or self.paused or self.waiting:
 				return

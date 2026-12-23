@@ -93,7 +93,7 @@ def hockey_tests():
 	g.update(1 / 30.0, (0, 0))
 	assert g.player.vy == 0
 	# a short press, as remotes report it, moves it a little, a long one right across the table
-	for press, least, most in ((0.23, 55, 100), (0.9, 380, 440)):
+	for press, least, most in ((0.23, 100, 160), (0.9, 420, 440)):
 		g = he.Game(1, seed=4)
 		g.player.y = he.PADDLE_R
 		for i in range(int(press * 100)):

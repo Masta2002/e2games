@@ -15,7 +15,12 @@ New in the other games:
 - Last Card: house rules for 0 (everybody passes the hand on) and 7 (swap hands), BLUE switches them on
 - Ludo: start with one man out or with all at home (0)
 - Blocks: a wide field with a high score of its own (0)
-- Air Hockey: your paddle sets off at once and gets much faster while the key is held
+- All moving games: the picture no longer runs behind the keys (up to a second in WQHD); a game draws only as many pictures as the receiver shows
+- Air Hockey: your paddle sets off at once, goes further at a tap and gets much faster while the key is held; it can also move after a goal and stays where it is at the serve
+- Star Defense and Bubble Shooter: short presses move or turn a little, a held key gets fast
+- Blocks and LCD Runner: a held arrow key goes on moving, also with remotes that repeat late (it stopped after one step)
+- Diamond Mine: a held arrow key walks on sooner
+- Billiards and Minigolf: a short press still aims by one exact step, a held arrow key turns faster and faster; the same for the white ball in hand
 
 Translations:
 

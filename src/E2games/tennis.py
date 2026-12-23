@@ -8,10 +8,10 @@ from . import _
 from . import tennis_engine as engine
 from . import theme
 from .gamescreen import GameScreen
+from .glide import LOST_KEY
 
 X, Y = 30, 20
 TICK_MS = 20
-LOST_KEY = 0.7                # no repeat or release for this long: the key is up
 KEY_UP, KEY_DOWN = 103, 108
 
 
@@ -108,7 +108,7 @@ class E2Tennis(GameScreen):
 	# ---- the course of time -----------------------------------------------------------------
 	def step(self):
 		now = monotonic()
-		dt, self.lastTick = max(0.0, min(now - self.lastTick, 0.06)), now
+		dt, self.lastTick = max(0.0, min(now - self.lastTick, 0.1)), now
 		for key in list(self.held):
 			if now - self.held[key] > LOST_KEY:
 				del self.held[key]
