@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: E2games\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 20:09+0100\n"
+"POT-Creation-Date: 2026-12-23 08:13+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -488,14 +488,7 @@ msgstr ""
 msgid "Balls"
 msgstr ""
 
-#, python-format
-msgid "Based on: %s"
-msgstr ""
-
 msgid "Basher"
-msgstr ""
-
-msgid "Battleship"
 msgstr ""
 
 msgid "Beat the clock!"
@@ -575,6 +568,9 @@ msgstr ""
 msgid "Blocker"
 msgstr ""
 
+msgid "Blocks"
+msgstr ""
+
 msgid "Blow them all up (press twice)"
 msgstr ""
 
@@ -622,13 +618,13 @@ msgstr ""
 msgid "Both tanks are gone"
 msgstr ""
 
-msgid "Boulder Dash"
-msgstr ""
-
 msgid "Bowl"
 msgstr ""
 
 msgid "Bowling"
+msgstr ""
+
+msgid "Box Pusher"
 msgstr ""
 
 msgid "Break!"
@@ -760,6 +756,9 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
+msgid "Code Breaker"
+msgstr ""
+
 #, python-format
 msgid "Coins: %d / %d"
 msgstr ""
@@ -816,7 +815,7 @@ msgstr ""
 msgid "Computer: %s - %s"
 msgstr ""
 
-msgid "Connect Four"
+msgid "Connect Dots"
 msgstr ""
 
 msgid "Continue / new game"
@@ -872,6 +871,9 @@ msgid "Delete all saved games and high scores?"
 msgstr ""
 
 msgid "Delete saved games and high scores"
+msgstr ""
+
+msgid "Diamond Mine"
 msgstr ""
 
 msgid "Difficulty"
@@ -995,6 +997,9 @@ msgstr ""
 msgid "First to %d goals"
 msgstr ""
 
+msgid "Five Dice"
+msgstr ""
+
 msgid "Five of a kind"
 msgstr ""
 
@@ -1002,9 +1007,6 @@ msgid "Fives"
 msgstr ""
 
 msgid "Floater"
-msgstr ""
-
-msgid "Flow Free"
 msgstr ""
 
 msgid "Flush"
@@ -1020,6 +1022,9 @@ msgid "Foul: the white ball went in. Ball in hand."
 msgstr ""
 
 msgid "Foul: wrong ball hit first. Ball in hand."
+msgstr ""
+
+msgid "Four in a Row"
 msgstr ""
 
 msgid "Four of a kind"
@@ -1135,9 +1140,6 @@ msgstr ""
 msgid "Get four of your discs in a row - across, up and down or diagonally - before your opponent does. The players take turns to start."
 msgstr ""
 
-msgid "Ghosts 'n Goblins"
-msgstr ""
-
 msgid "Give the job to the wanderer under the pointer / start"
 msgstr ""
 
@@ -1145,6 +1147,9 @@ msgid "Give up the cave (costs a life)"
 msgstr ""
 
 msgid "Goal!"
+msgstr ""
+
+msgid "Graveyard Knight"
 msgstr ""
 
 msgid "Green"
@@ -1231,6 +1236,10 @@ msgid "Hole %d / %d"
 msgstr ""
 
 msgid "Hole in one!"
+msgstr ""
+
+#, python-format
+msgid "Home page: %s"
 msgstr ""
 
 #, python-format
@@ -1356,6 +1365,9 @@ msgstr ""
 msgid "Large straight (5)"
 msgstr ""
 
+msgid "Last Card"
+msgstr ""
+
 msgid "Last card!"
 msgstr ""
 
@@ -1366,9 +1378,6 @@ msgid "Left"
 msgstr ""
 
 msgid "Left flipper"
-msgstr ""
-
-msgid "Lemmings"
 msgstr ""
 
 msgid "Let hot air out (hold down)"
@@ -1415,6 +1424,9 @@ msgstr ""
 msgid "Lines may not cross, and every"
 msgstr ""
 
+msgid "Little Wanderers"
+msgstr ""
+
 msgid "Lives"
 msgstr ""
 
@@ -1436,19 +1448,16 @@ msgstr ""
 msgid "Mark a mine / take the mark away"
 msgstr ""
 
-msgid "Mastermind"
-msgstr ""
-
 msgid "Maze"
 msgstr ""
 
 msgid "Medium"
 msgstr ""
 
-msgid "Memory"
+msgid "Mind the gap"
 msgstr ""
 
-msgid "Mind the gap"
+msgid "Minefield"
 msgstr ""
 
 msgid "Miner"
@@ -1458,10 +1467,10 @@ msgstr ""
 msgid "Mines left: %d"
 msgstr ""
 
-msgid "Minesweeper"
+msgid "Minigolf"
 msgstr ""
 
-msgid "Minigolf"
+msgid "Mouse Maze"
 msgstr ""
 
 msgid "Move / turn left"
@@ -1846,7 +1855,7 @@ msgstr ""
 msgid "Over 21"
 msgstr ""
 
-msgid "Pac-Man"
+msgid "Pairs"
 msgstr ""
 
 #, python-format
@@ -2247,6 +2256,9 @@ msgstr ""
 msgid "Scorecard"
 msgstr ""
 
+msgid "Sea Battle"
+msgstr ""
+
 msgid "Select / go on"
 msgstr ""
 
@@ -2322,9 +2334,6 @@ msgstr ""
 msgid "Snake"
 msgstr ""
 
-msgid "Sokoban"
-msgstr ""
-
 msgid "Solids 1-7"
 msgstr ""
 
@@ -2350,7 +2359,7 @@ msgstr ""
 msgid "Solved!"
 msgstr ""
 
-msgid "Space Invaders"
+msgid "Some games are like games whose names are registered trademarks. Yes loads those names from the E2games page on GitHub (needs the internet), no goes back to the names of E2games."
 msgstr ""
 
 msgid "Speed"
@@ -2382,6 +2391,9 @@ msgid "Squares filled: %d %%"
 msgstr ""
 
 msgid "Stalemate"
+msgstr ""
+
+msgid "Star Defense"
 msgstr ""
 
 msgid "Star Lanes"
@@ -2474,9 +2486,6 @@ msgstr ""
 msgid "Technology"
 msgstr ""
 
-msgid "Tetris"
-msgstr ""
-
 msgid "The black went in"
 msgstr ""
 
@@ -2538,6 +2547,9 @@ msgid "The long way home"
 msgstr ""
 
 msgid "The menu on the BLUE key while watching TV. E2games always stays in the list of plugins."
+msgstr ""
+
+msgid "The names could not be loaded. Is the receiver connected to the internet?"
 msgstr ""
 
 msgid "The next stack"
@@ -2678,9 +2690,6 @@ msgstr ""
 msgid "Twos"
 msgstr ""
 
-msgid "UNO"
-msgstr ""
-
 msgid "UP / DOWN or 1-4: choose an answer"
 msgstr ""
 
@@ -2771,6 +2780,9 @@ msgstr ""
 msgid "Well done!"
 msgstr ""
 
+msgid "Well-known names of the games"
+msgstr ""
+
 msgid "When a pawn reaches the last row, choose the new piece with LEFT / RIGHT and OK. The game is saved and continues next time."
 msgstr ""
 
@@ -2842,9 +2854,6 @@ msgid "YELLOW: start the level again"
 msgstr ""
 
 msgid "YELLOW: start the puzzle again"
-msgstr ""
-
-msgid "Yahtzee"
 msgstr ""
 
 msgid "Yellow"
@@ -3023,6 +3032,9 @@ msgid "lake picture"
 msgstr ""
 
 msgid "left"
+msgstr ""
+
+msgid "loading..."
 msgstr ""
 
 msgid "low: ace to 6"

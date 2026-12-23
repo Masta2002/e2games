@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: E2games\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 20:09+0100\n"
+"POT-Creation-Date: 2026-12-23 08:13+0200\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -435,7 +435,7 @@ msgid "BLUE: next layout (new game)"
 msgstr "BLAU: nächstes Layout (neues Spiel)"
 
 msgid "BLUE: opponent (computer level / two players)"
-msgstr "BLAU: Gegner (Computerstärke / zwei Spieler)"
+msgstr "BLAU: Gegner (Computer / zwei Spieler)"
 
 msgid "BLUE: pause"
 msgstr "BLAU: Pause"
@@ -482,15 +482,8 @@ msgstr "Ballonflug"
 msgid "Balls"
 msgstr "Bälle"
 
-#, python-format
-msgid "Based on: %s"
-msgstr "Grundlage: %s"
-
 msgid "Basher"
 msgstr "Brecher"
-
-msgid "Battleship"
-msgstr "Schiffe versenken"
 
 msgid "Beat the clock!"
 msgstr "Schlage die Uhr!"
@@ -569,6 +562,9 @@ msgstr "Blockiert!"
 msgid "Blocker"
 msgstr "Blocker"
 
+msgid "Blocks"
+msgstr "Blöcke"
+
 msgid "Blow them all up (press twice)"
 msgstr "Alle sprengen (zweimal drücken)"
 
@@ -616,14 +612,14 @@ msgstr "Beide Spieler verwenden dieselbe Fernbedienung"
 msgid "Both tanks are gone"
 msgstr "Beide Panzer sind zerstört"
 
-msgid "Boulder Dash"
-msgstr "Boulder Dash"
-
 msgid "Bowl"
 msgstr "Mulde"
 
 msgid "Bowling"
 msgstr "Bowling"
+
+msgid "Box Pusher"
+msgstr "Kistenschieber"
 
 msgid "Break!"
 msgstr "Anstoß!"
@@ -666,7 +662,7 @@ msgid "Card to the foundation"
 msgstr "Karte auf die Ablage"
 
 msgid "Cards & dice"
-msgstr "Karten & Würfel"
+msgstr "Karten/Würfel"
 
 msgid "Cave"
 msgstr "Höhle"
@@ -754,6 +750,9 @@ msgstr "Kletterer"
 msgid "Close"
 msgstr "Schließen"
 
+msgid "Code Breaker"
+msgstr "Codeknacker"
+
 #, python-format
 msgid "Coins: %d / %d"
 msgstr "Münzen: %d / %d"
@@ -810,8 +809,8 @@ msgstr "Computer: %s"
 msgid "Computer: %s - %s"
 msgstr "Computer: %s - %s"
 
-msgid "Connect Four"
-msgstr "Vier gewinnt"
+msgid "Connect Dots"
+msgstr "Punkte verbinden"
 
 msgid "Continue / new game"
 msgstr "Weiter / neues Spiel"
@@ -867,6 +866,9 @@ msgstr "Alle Spielstände und Rekorde löschen?"
 
 msgid "Delete saved games and high scores"
 msgstr "Spielstände und Rekorde löschen"
+
+msgid "Diamond Mine"
+msgstr "Diamantenmine"
 
 msgid "Difficulty"
 msgstr "Schwierigkeit"
@@ -989,6 +991,9 @@ msgstr "Erst setzt jeder neun Steine, dann wird entlang der Linien gezogen. Drei
 msgid "First to %d goals"
 msgstr "Wer zuerst %d Tore hat"
 
+msgid "Five Dice"
+msgstr "Fünf Würfel"
+
 msgid "Five of a kind"
 msgstr "Fünfling"
 
@@ -997,9 +1002,6 @@ msgstr "Fünfer"
 
 msgid "Floater"
 msgstr "Schweber"
-
-msgid "Flow Free"
-msgstr "Flow Free"
 
 msgid "Flush"
 msgstr "Flush"
@@ -1015,6 +1017,9 @@ msgstr "Foul: Die weiße Kugel ist gefallen. Freie Lage."
 
 msgid "Foul: wrong ball hit first. Ball in hand."
 msgstr "Foul: falsche Kugel zuerst getroffen. Freie Lage."
+
+msgid "Four in a Row"
+msgstr "Vier in einer Reihe"
 
 msgid "Four of a kind"
 msgstr "Vierling"
@@ -1129,9 +1134,6 @@ msgstr "Komm näher an 21 als der Geber, aber nicht darüber. Bilder zählen 10,
 msgid "Get four of your discs in a row - across, up and down or diagonally - before your opponent does. The players take turns to start."
 msgstr "Bringe vier deiner Steine in eine Reihe - waagerecht, senkrecht oder schräg -, bevor es dein Gegner schafft. Die Spieler beginnen abwechselnd."
 
-msgid "Ghosts 'n Goblins"
-msgstr "Ghosts 'n Goblins"
-
 msgid "Give the job to the wanderer under the pointer / start"
 msgstr "Aufgabe dem Wanderer unter dem Zeiger geben / starten"
 
@@ -1140,6 +1142,9 @@ msgstr "Höhle aufgeben (kostet ein Leben)"
 
 msgid "Goal!"
 msgstr "Tor!"
+
+msgid "Graveyard Knight"
+msgstr "Friedhofsritter"
 
 msgid "Green"
 msgstr "Grün"
@@ -1226,6 +1231,10 @@ msgstr "Loch %d / %d"
 
 msgid "Hole in one!"
 msgstr "Hole-in-one!"
+
+#, python-format
+msgid "Home page: %s"
+msgstr "Webseite: %s"
 
 #, python-format
 msgid "In with %d strokes"
@@ -1350,6 +1359,9 @@ msgstr "LINKS: linker Flipper"
 msgid "Large straight (5)"
 msgstr "Große Straße (5)"
 
+msgid "Last Card"
+msgstr "Letzte Karte"
+
 msgid "Last card!"
 msgstr "Letzte Karte!"
 
@@ -1361,9 +1373,6 @@ msgstr "Links"
 
 msgid "Left flipper"
 msgstr "Linker Flipper"
-
-msgid "Lemmings"
-msgstr "Lemmings"
 
 msgid "Let hot air out (hold down)"
 msgstr "Heiße Luft ausströmen lassen (gedrückt halten)"
@@ -1409,6 +1418,9 @@ msgstr "Verbundene Linien: %d / %d"
 msgid "Lines may not cross, and every"
 msgstr "Linien dürfen sich nicht kreuzen, und jedes"
 
+msgid "Little Wanderers"
+msgstr "Kleine Wanderer"
+
 msgid "Lives"
 msgstr "Leben"
 
@@ -1419,7 +1431,7 @@ msgid "Lost:"
 msgstr "Verloren:"
 
 msgid "Ludo"
-msgstr "Mensch ärgere Dich nicht"
+msgstr "Ludo"
 
 msgid "MENU: choose the level"
 msgstr "MENU: Level wählen"
@@ -1430,20 +1442,17 @@ msgstr "Mahjong"
 msgid "Mark a mine / take the mark away"
 msgstr "Mine markieren / Markierung entfernen"
 
-msgid "Mastermind"
-msgstr "Mastermind"
-
 msgid "Maze"
 msgstr "Labyrinth"
 
 msgid "Medium"
 msgstr "Mittel"
 
-msgid "Memory"
-msgstr "Memory"
-
 msgid "Mind the gap"
 msgstr "Achtung, Lücke"
+
+msgid "Minefield"
+msgstr "Minenfeld"
 
 msgid "Miner"
 msgstr "Bergmann"
@@ -1452,11 +1461,11 @@ msgstr "Bergmann"
 msgid "Mines left: %d"
 msgstr "Minen übrig: %d"
 
-msgid "Minesweeper"
-msgstr "Minesweeper"
-
 msgid "Minigolf"
 msgstr "Minigolf"
+
+msgid "Mouse Maze"
+msgstr "Mauslabyrinth"
 
 msgid "Move / turn left"
 msgstr "Nach links bewegen / drehen"
@@ -1762,7 +1771,7 @@ msgid "OK: pick up cards / place them"
 msgstr "OK: Karten aufnehmen / ablegen"
 
 msgid "OK: place, choose or take a man"
-msgstr "OK: Stein setzen, wählen oder wegnehmen"
+msgstr "OK: Stein setzen, wählen, nehmen"
 
 msgid "OK: play    EXIT: close    CH- / CH+: group"
 msgstr "OK: spielen    EXIT: schließen    CH- / CH+: Gruppe"
@@ -1840,8 +1849,8 @@ msgstr "Draußen: %d   Daheim: %d / %d"
 msgid "Over 21"
 msgstr "Über 21"
 
-msgid "Pac-Man"
-msgstr "Pac-Man"
+msgid "Pairs"
+msgstr "Paare finden"
 
 #, python-format
 msgid "Pairs to take now: %d"
@@ -2241,6 +2250,9 @@ msgstr "Punkte: %d"
 msgid "Scorecard"
 msgstr "Ergebniskarte"
 
+msgid "Sea Battle"
+msgstr "Seeschlacht"
+
 msgid "Select / go on"
 msgstr "Wählen / weiter"
 
@@ -2316,9 +2328,6 @@ msgstr "Kleine Straße (4)"
 msgid "Snake"
 msgstr "Snake"
 
-msgid "Sokoban"
-msgstr "Sokoban"
-
 msgid "Solids 1-7"
 msgstr "Volle 1-7"
 
@@ -2344,8 +2353,8 @@ msgstr "Mit %d Schüben gelöst!"
 msgid "Solved!"
 msgstr "Gelöst!"
 
-msgid "Space Invaders"
-msgstr "Space Invaders"
+msgid "Some games are like games whose names are registered trademarks. Yes loads those names from the E2games page on GitHub (needs the internet), no goes back to the names of E2games."
+msgstr "Einige Spiele ähneln Spielen, deren Namen eingetragene Marken sind. Ja lädt diese Namen von der E2games-Seite auf GitHub (braucht Internet), nein kehrt zu den Namen von E2games zurück."
 
 msgid "Speed"
 msgstr "Tempo"
@@ -2377,6 +2386,9 @@ msgstr "Gefüllte Felder: %d %%"
 
 msgid "Stalemate"
 msgstr "Patt"
+
+msgid "Star Defense"
+msgstr "Sternenverteidigung"
 
 msgid "Star Lanes"
 msgstr "Sternenbahnen"
@@ -2468,9 +2480,6 @@ msgstr "Zielwand"
 msgid "Technology"
 msgstr "Technik"
 
-msgid "Tetris"
-msgstr "Tetris"
-
 msgid "The black went in"
 msgstr "Die Schwarze ist gefallen"
 
@@ -2533,6 +2542,9 @@ msgstr "Der lange Weg nach Hause"
 
 msgid "The menu on the BLUE key while watching TV. E2games always stays in the list of plugins."
 msgstr "Das Menü auf der BLAUEN Taste beim Fernsehen. In der Liste der Erweiterungen bleibt E2games immer."
+
+msgid "The names could not be loaded. Is the receiver connected to the internet?"
+msgstr "Die Namen konnten nicht geladen werden. Ist der Receiver mit dem Internet verbunden?"
 
 msgid "The next stack"
 msgstr "Nächster Stapel"
@@ -2672,9 +2684,6 @@ msgstr "Zwei Spieler"
 msgid "Twos"
 msgstr "Zweier"
 
-msgid "UNO"
-msgstr "UNO"
-
 msgid "UP / DOWN or 1-4: choose an answer"
 msgstr "AUF / AB oder 1-4: Antwort wählen"
 
@@ -2765,6 +2774,9 @@ msgstr "Welle geschafft!"
 msgid "Well done!"
 msgstr "Gut gemacht!"
 
+msgid "Well-known names of the games"
+msgstr "Bekannte Namen der Spiele"
+
 msgid "When a pawn reaches the last row, choose the new piece with LEFT / RIGHT and OK. The game is saved and continues next time."
 msgstr "Erreicht ein Bauer die letzte Reihe, wähle die neue Figur mit LINKS / RECHTS und OK. Das Spiel wird gespeichert und geht beim nächsten Mal weiter."
 
@@ -2837,9 +2849,6 @@ msgstr "GELB: Level neu starten"
 
 msgid "YELLOW: start the puzzle again"
 msgstr "GELB: Rätsel neu beginnen"
-
-msgid "Yahtzee"
-msgstr "Kniffel"
 
 msgid "Yellow"
 msgstr "Gelb"
@@ -3018,6 +3027,9 @@ msgstr "Seebild"
 
 msgid "left"
 msgstr "links"
+
+msgid "loading..."
+msgstr "wird geladen ..."
 
 msgid "low: ace to 6"
 msgstr "tief: Ass bis 6"
