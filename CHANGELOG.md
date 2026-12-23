@@ -9,6 +9,11 @@
 - Puzzle: **Nonogram** (158 pictures and random puzzles), **Word Guess** (English and German)
 - Action: **Brick Breaker** (10 levels)
 
+Translations:
+
+- Greek, Italian, Portuguese, Spanish and Finnish speak to the player in the informal way everywhere, as German and Swedish do
+- Shorter Greek texts where they did not fit; the score list of the dominoes has room for four players
+
 ## 0.9.000
 
 Changes since 0.8.000. Most of this version was made by Masta2002 and offered as a pull request: thank you!

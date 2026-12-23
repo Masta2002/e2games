@@ -1208,7 +1208,7 @@ msgid "First lay down 40 points of your own"
 msgstr "Laske ensin omat 40 pistettä"
 
 msgid "First place nine men each, then move them along the lines. Three in a row are a mill and take a man away. With three men left you may jump. Who has two men or no move loses."
-msgstr "Asettakaa ensin kumpikin yhdeksän nappulaa ja siirtäkää niitä sitten viivoja pitkin. Kolme rivissä on mylly, ja silloin poistetaan vastustajan nappula. Kun nappuloita on kolme jäljellä, saa hypätä. Häviäjä on se, jolla on kaksi nappulaa tai ei siirtoja."
+msgstr "Aseta ensin yhdeksän nappulaa ja siirrä niitä sitten viivoja pitkin. Kolme rivissä on mylly, ja silloin poistetaan vastustajan nappula. Kun nappuloita on kolme jäljellä, saa hypätä. Häviäjä on se, jolla on kaksi nappulaa tai ei siirtoja."
 
 #, python-format
 msgid "First to %d goals"

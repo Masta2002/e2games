@@ -2288,7 +2288,7 @@ msgid "Place the whole fleet at random"
 msgstr "Colocar toda la flota al azar"
 
 msgid "Place your bets"
-msgstr "Hagan sus apuestas"
+msgstr "Haz tus apuestas"
 
 #, python-format
 msgid "Place your ship of %d"

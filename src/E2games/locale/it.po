@@ -1521,7 +1521,7 @@ msgid "Jump forward / start"
 msgstr "Salta avanti/inizia"
 
 msgid "Jump up and hit the block above"
-msgstr "Saltate su e colpite il blocco sopra"
+msgstr "Salta su e colpisci il blocco sopra"
 
 msgid "Kings: any distance"
 msgstr "Dame: qualsiasi distanza"
@@ -2289,7 +2289,7 @@ msgid "Place the whole fleet at random"
 msgstr "Posiziona l'intera flotta in modo casuale"
 
 msgid "Place your bets"
-msgstr "Fate le vostre puntate"
+msgstr "Fai le tue puntate"
 
 #, python-format
 msgid "Place your ship of %d"
@@ -2379,10 +2379,10 @@ msgid "Press BLUE again to blow them all up"
 msgstr "Premi di nuovo BLU per farli esplodere tutti"
 
 msgid "Press BLUE to continue"
-msgstr "Premere BLU per continuare"
+msgstr "Premi BLU per continuare"
 
 msgid "Press OK"
-msgstr "Premere OK"
+msgstr "Premi OK"
 
 msgid "Press OK for a new game"
 msgstr "Premi OK per un nuovo gioco"
@@ -2403,13 +2403,13 @@ msgid "Press OK for the next puzzle"
 msgstr "Premi OK per il puzzle successivo"
 
 msgid "Press OK for the next round"
-msgstr "Premere OK per il turno successivo"
+msgstr "Premi OK per il turno successivo"
 
 msgid "Press OK to choose a cave"
 msgstr "Premi OK per scegliere una grotta"
 
 msgid "Press OK to continue"
-msgstr "Premere OK per continuare"
+msgstr "Premi OK per continuare"
 
 msgid "Press OK to go on"
 msgstr "Premi OK per continuare"
@@ -2427,10 +2427,10 @@ msgid "Press OK to roll for who starts"
 msgstr "Premi OK per lanciare il dado per chi inizia"
 
 msgid "Press OK to shuffle the tiles"
-msgstr "Premere OK per mescolare le tessere"
+msgstr "Premi OK per mescolare le tessere"
 
 msgid "Press OK to start"
-msgstr "Premere OK per iniziare"
+msgstr "Premi OK per iniziare"
 
 msgid "Press OK to try again"
 msgstr "Premi OK per riprovare"
@@ -2439,13 +2439,13 @@ msgid "Press OK to try the level again"
 msgstr "Premi OK per riprovare il livello"
 
 msgid "Press RED or OK to continue"
-msgstr "Premere ROSSO o OK per continuare"
+msgstr "Premi ROSSO o OK per continuare"
 
 msgid "Press YELLOW for a new game"
 msgstr "Premi GIALLO per una nuova partita"
 
 msgid "Press an arrow or OK to start"
-msgstr "Premere una freccia o OK per iniziare"
+msgstr "Premi una freccia o OK per iniziare"
 
 msgid "Previous card"
 msgstr "Carta precedente"
@@ -3412,7 +3412,7 @@ msgid "Yes"
 msgstr "Sì"
 
 msgid "You"
-msgstr "Voi"
+msgstr "Tu"
 
 msgid "You (red)"
 msgstr "Tu (rosso)"
