@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "about": "Well-known names for the games of E2games. Load them on the page Settings & info of the start menu; switch them off there to go back to the names of E2games. The names are trademarks of their owners; E2games is not connected with them.",
+ "names": {
+  "blocks": "Tetris",
+  "codebreak": "Mastermind",
+  "dice": {"": "Yahtzee", "de": "Kniffel"},
+  "dots": "Flow Free",
+  "four": {"": "Connect Four", "de": "Vier gewinnt"},
+  "invaders": "Space Invaders",
+  "knight": "Ghosts 'n Goblins",
+  "lastcard": "UNO",
+  "ludo": {"de": "Mensch ärgere Dich nicht"},
+  "maze": "Pac-Man",
+  "memory": "Memory",
+  "mine": "Boulder Dash",
+  "seabattle": {"": "Battleship", "de": "Schiffe versenken"},
+  "sokoban": "Sokoban",
+  "sweeper": "Minesweeper",
+  "wanderers": "Lemmings"
+ }
+}
