@@ -39,6 +39,10 @@ msgid "%d games"
 msgstr "%d peliä"
 
 #, python-format
+msgid "%d km/h"
+msgstr "%d km/h"
+
+#, python-format
 msgid "%d of %d home (%d needed)"
 msgstr "%d / %d kotona (tarvittiin %d)"
 
@@ -159,6 +163,10 @@ msgid "%s: %d of 10 there"
 msgstr "%s: %d / 10 perillä"
 
 #, python-format
+msgid "%s: Mau not said - %d cards drawn"
+msgstr "%s: Mau unohtui - %d korttia nostettu"
+
+#, python-format
 msgid "%s: OK to roll"
 msgstr "%s: heitä OK:lla"
 
@@ -225,11 +233,18 @@ msgstr "+%d pistettä"
 msgid "0: a tip (once)"
 msgstr "0: vihje (kerran)"
 
+msgid "0: all hands were passed on"
+msgstr "0: kaikki kädet kiersivät eteenpäin"
+
 msgid "0: clear the cell"
 msgstr "0: tyhjennä ruutu"
 
 msgid "0: deal new cards"
 msgstr "0: jaa uudet kortit"
+
+#, python-format
+msgid "0: everybody passes the hand on. 7: swap hands with a player of your choice. Match the colour or the symbol. First to %d points wins."
+msgstr "0: kaikki antavat kätensä seuraavalle. 7: vaihda kättä valitsemasi pelaajan kanssa. Sama väri tai merkki. Ensimmäinen %d pisteeseen voittaa."
 
 msgid "0: fields / the lines between them"
 msgstr "0: ruudut / niiden väliset viivat"
@@ -240,11 +255,17 @@ msgstr "0: kuninkaat liikkuvat pitkälle tai yhden askeleen (uusi peli)"
 msgid "0: sort by suit or rank"
 msgstr "0: järjestä maan tai arvon mukaan"
 
+msgid "0: start with one man out or all at home (new game)"
+msgstr "0: aloita yksi nappula ulkona tai kaikki kotona (uusi peli)"
+
 msgid "0: take back"
 msgstr "0: peru"
 
 msgid "0: take the last tile back"
 msgstr "0: ota viimeinen laatta takaisin"
+
+msgid "0: wide or normal field"
+msgstr "0: leveä tai tavallinen kenttä"
 
 msgid "1 / 2 / 3: choose a stack"
 msgstr "1 / 2 / 3: valitse pino"
@@ -296,6 +317,10 @@ msgstr "4/4 Voima: heitä painamalla OK"
 
 msgid "50 moves without a capture or pawn move"
 msgstr "50 siirtoa ilman lyöntiä tai sotilaan siirtoa"
+
+#, python-format
+msgid "7: %s and %s have swapped hands"
+msgstr "7: kädet vaihdettu: %s ja %s"
 
 msgid "8: across / down, 9: mix the tiles"
 msgstr "8: vaaka / pysty, 9: sekoita laatat"
@@ -536,6 +561,9 @@ msgstr "SININEN: seuraavan pelin vaikeustaso"
 msgid "BLUE: hint"
 msgstr "SININEN: vihje"
 
+msgid "BLUE: house rules 0 and 7 (new match)"
+msgstr "SININEN: säännöt 0 ja 7 (uusi ottelu)"
+
 msgid "BLUE: next layout (new game)"
 msgstr "SININEN: seuraava asetelma (uusi peli)"
 
@@ -571,6 +599,9 @@ msgstr "Takaisin valikkoon"
 
 msgid "Back to the previous step"
 msgstr "Takaisin edelliseen vaiheeseen"
+
+msgid "Back to the road!"
+msgstr "Takaisin tielle!"
 
 msgid "Back to the start menu"
 msgstr "Takaisin alkuvalikkoon"
@@ -999,6 +1030,9 @@ msgstr "Kulma"
 msgid "Countryside"
 msgstr "Maaseutu"
 
+msgid "Crash!"
+msgstr "Kolari!"
+
 msgid "Crouch / climb down"
 msgstr "Kyykisty / kiipeä alas"
 
@@ -1016,6 +1050,9 @@ msgstr "Kohdistin ylös"
 
 msgid "Cursor up / select more cards"
 msgstr "Kohdistin ylös / valitse lisää kortteja"
+
+msgid "DOWN (hold down): brake"
+msgstr "ALAS (pidä pohjassa): jarruta"
 
 msgid "DOWN: crouch / climb down"
 msgstr "ALAS: kyykisty / kiipeä alas"
@@ -1213,6 +1250,10 @@ msgstr "Aseta ensin yhdeksän nappulaa ja siirrä niitä sitten viivoja pitkin. 
 #, python-format
 msgid "First to %d goals"
 msgstr "Ensimmäinen %d maaliin voittaa"
+
+#, python-format
+msgid "First to %d points"
+msgstr "Ensimmäinen %d pisteeseen voittaa"
 
 msgid "Five Dice"
 msgstr "Viisi noppaa"
@@ -1450,6 +1491,10 @@ msgstr "Osu toiseen panssarivaunuun. Huomioi tuuli! Kolme voitettua erää voitt
 msgid "Hit the puck into the computer's"
 msgstr "Lyö kiekko oikealla olevaan"
 
+#, python-format
+msgid "Hits in a row: %d"
+msgstr "Lyöntejä peräkkäin: %d"
+
 msgid "Hold"
 msgstr "Varasto"
 
@@ -1479,6 +1524,13 @@ msgstr "Hole in one!"
 #, python-format
 msgid "Home page: %s"
 msgstr "Kotisivu: %s"
+
+msgid "House rules 0 and 7 (new match)"
+msgstr "Säännöt 0 ja 7 (uusi ottelu)"
+
+#, python-format
+msgid "House rules: %s"
+msgstr "Säännöt 0 ja 7: %s"
 
 #, python-format
 msgid "In a row: %d (best %d)"
@@ -1539,6 +1591,9 @@ msgstr "LCD-juoksija"
 
 msgid "LEFT / RIGHT (hold down): move the bat"
 msgstr "VASEN / OIKEA (pidä pohjassa): liikuta mailaa"
+
+msgid "LEFT / RIGHT (hold down): steer"
+msgstr "VASEN / OIKEA (pidä pohjassa): ohjaa"
 
 msgid "LEFT / RIGHT, OK"
 msgstr "VASEN / OIKEA, OK"
@@ -2167,6 +2222,9 @@ msgstr "OK: aloita / jatka"
 msgid "OK: start / new game"
 msgstr "OK: aloita / uusi peli"
 
+msgid "OK: start / turbo"
+msgstr "OK: aloita / turbo"
+
 msgid "OK: start the ball / go on"
 msgstr "OK: pallo liikkeelle / jatka"
 
@@ -2194,6 +2252,9 @@ msgstr "OK: kirjoita; viidellä kirjaimella: kokeile"
 msgid "Odd"
 msgstr "Pariton"
 
+msgid "Oil on the road!"
+msgstr "Öljyä tiellä!"
+
 msgid "On a line a chip counts for all numbers it touches. One number pays 35 to 1, two 17, three 11, four 8, six 5, a dozen or column 2 to 1. The chips are play money."
 msgstr "Viivalla merkki koskee kaikkia numeroita, joihin se osuu. Yksi numero maksaa 35:1, kaksi 17, kolme 11, neljä 8, kuusi 5, tusina tai sarake 2:1. Pelimerkit ovat leikkirahaa."
 
@@ -2205,6 +2266,9 @@ msgstr "Yksi maa"
 
 msgid "Ones"
 msgstr "Ykköset"
+
+msgid "Only the first three go on - OK: try again"
+msgstr "Vain kolme parasta jatkaa - OK: uudelleen"
 
 msgid "Open table"
 msgstr "Avoin pöytä"
@@ -2278,6 +2342,10 @@ msgstr "Flipperi"
 msgid "Pips: white %d, black %d"
 msgstr "Jäljellä: valkea %d, musta %d"
 
+#, python-format
+msgid "Place %d of %d"
+msgstr "Sija %d / %d"
+
 msgid "Place a man"
 msgstr "Aseta nappula"
 
@@ -2331,6 +2399,9 @@ msgstr "Pelaajat"
 
 msgid "Pocket"
 msgstr "Tasku"
+
+msgid "Point for the computer"
+msgstr "Piste tietokoneelle"
 
 #, python-format
 msgid "Points (to %d)"
@@ -2400,6 +2471,9 @@ msgstr "Paina OK seuraavaan tasoon"
 
 msgid "Press OK for the next puzzle"
 msgstr "Paina OK seuraavaan tehtävään"
+
+msgid "Press OK for the next race"
+msgstr "Paina OK seuraavaan kisaan"
 
 msgid "Press OK for the next round"
 msgstr "Paina OK seuraavaan kierrokseen"
@@ -2550,6 +2624,9 @@ msgstr "PUNAINEN: numerot tai kuva"
 msgid "RED: pause"
 msgstr "PUNAINEN: tauko"
 
+msgid "RED: say Mau"
+msgstr "PUNAINEN: sano Mau"
+
 msgid "RED: speed (starts a new game)"
 msgstr "PUNAINEN: nopeus (aloittaa uuden pelin)"
 
@@ -2576,6 +2653,10 @@ msgstr "PUNAINEN: peru, OK: uusi peli"
 
 msgid "RIGHT: right flipper"
 msgstr "OIKEA: oikea maila"
+
+#, python-format
+msgid "Race %d of %d"
+msgstr "Kisa %d / %d"
 
 msgid "Random puzzle"
 msgstr "Satunnainen pulma"
@@ -2610,6 +2691,9 @@ msgstr "Oikea maila"
 
 msgid "Right!"
 msgstr "Oikein!"
+
+msgid "Road Race"
+msgstr "Maantiekisa"
 
 #, python-format
 msgid "Roll %d of 3"
@@ -2675,6 +2759,12 @@ msgstr "Hiekkaeste"
 
 msgid "Save and back to menu"
 msgstr "Tallenna ja palaa valikkoon"
+
+msgid "Say Mau before or right after the last card but one, else you draw two."
+msgstr "Sano Mau ennen toiseksi viimeistä korttia tai heti sen jälkeen, muuten nostat kaksi."
+
+msgid "Say Mau yourself"
+msgstr "Sano Mau itse"
 
 msgid "Score"
 msgstr "Pisteet"
@@ -2868,6 +2958,10 @@ msgstr "Aloita taso alusta"
 msgid "Start the puzzle again"
 msgstr "Aloita tehtävä alusta"
 
+#, python-format
+msgid "Start: %s"
+msgstr "Aloitus: %s"
+
 msgid "Steel and bricks"
 msgstr "Terästä ja tiiliä"
 
@@ -2900,11 +2994,18 @@ msgstr "Raidalliset 9-15"
 msgid "Sudoku"
 msgstr "Sudoku"
 
+#, python-format
+msgid "Swap hands with: %s (LEFT / RIGHT, OK)"
+msgstr "Vaihda kättä: %s (VASEN / OIKEA, OK)"
+
 msgid "Swap with the next bubble"
 msgstr "Vaihda seuraavaan kuplaan"
 
 msgid "Table"
 msgstr "Pöytä"
+
+msgid "Table Tennis"
+msgstr "Pöytätennis"
 
 msgid "Take a line away"
 msgstr "Poista viiva"
@@ -2944,6 +3045,9 @@ msgstr "Musta meni pussiin virheen kanssa"
 
 msgid "The board is full."
 msgstr "Lauta on täynnä."
+
+msgid "The car drives by itself. Overtake the other cars: the first three go on to the next race. Cans bring a turbo; oil and grass cost speed."
+msgstr "Auto ajaa itsestään. Ohita muut: kolme parasta pääsee seuraavaan kisaan. Kanisterit antavat turbon, öljy ja nurmi hidastavat."
 
 msgid "The castle"
 msgstr "Linna"
@@ -3157,6 +3261,13 @@ msgstr "Valtit: kaikki Oberit, kaikki Unterit, sitten hertat. Maata ja valttia o
 msgid "Try the row / new game"
 msgstr "Kokeile riviä / uusi peli"
 
+msgid "Turbo!"
+msgstr "Turbo!"
+
+#, python-format
+msgid "Turbos: %d"
+msgstr "Turboja: %d"
+
 msgid "Turn a card from the stock"
 msgstr "Käännä kortti pakasta"
 
@@ -3214,6 +3325,9 @@ msgstr "Kaksi maata"
 
 msgid "Twos"
 msgstr "Kakkoset"
+
+msgid "UP / DOWN (hold down): move the bat"
+msgstr "YLÖS / ALAS (pidä pohjassa): liikuta mailaa"
 
 msgid "UP / DOWN or 1-4: choose an answer"
 msgstr "YLÖS / ALAS tai 1-4: valitse vastaus"
@@ -3326,6 +3440,9 @@ msgstr "Valkea voitti"
 msgid "White wins!"
 msgstr "Valkea voitti!"
 
+msgid "Wide or normal field"
+msgstr "Leveä tai tavallinen kenttä"
+
 #, python-format
 msgid "Win: %d - only up to %d can be doubled"
 msgstr "Voitto: %d - vain %d asti voi tuplata"
@@ -3340,6 +3457,9 @@ msgstr "Tuuli %d >>"
 
 msgid "Windmill"
 msgstr "Tuulimylly"
+
+msgid "With all men at home you have three throws for a six."
+msgstr "Kun kaikki ovat kotona, saat kolme heittoa kuutoseen."
 
 msgid "Won"
 msgstr "Voitettu"
@@ -3429,6 +3549,9 @@ msgstr "Lensit kaikkien tasojen läpi!"
 msgid "You found the code in %d tries!"
 msgstr "Löysit koodin %d yrityksellä!"
 
+msgid "You have the blue bat on the left. Do not let the ball past it. The edge of the bat sends the ball aside, and every hit makes it faster."
+msgstr "Sinulla on sininen maila vasemmalla. Älä päästä palloa ohi. Mailan reuna ohjaa pallon sivulle, ja jokainen lyönti nopeuttaa sitä."
+
 #, python-format
 msgid "You lose %d chips"
 msgstr "Häviät %d pelimerkkiä"
@@ -3458,6 +3581,9 @@ msgstr "Voitit ottelun!"
 msgid "You win!"
 msgstr "Voitit!"
 
+msgid "You won the last race!"
+msgstr "Selvisit viimeisestä kisasta!"
+
 msgid "You won the round!"
 msgstr "Voitit kierroksen!"
 
@@ -3486,6 +3612,9 @@ msgstr "Pelisi (tarjous: %d)?"
 
 msgid "Your move"
 msgstr "Sinun siirtosi"
+
+msgid "Your point!"
+msgstr "Piste sinulle!"
 
 msgid "Your sea"
 msgstr "Oma meri"
@@ -3518,6 +3647,9 @@ msgstr "Siksak"
 msgid "a hole ends at 7 strokes."
 msgstr "väylä päättyy 7 lyöntiin."
 
+msgid "all at home"
+msgstr "kaikki kotona"
+
 msgid "and any two seasons."
 msgstr "vuodenajat käyvät keskenään pareiksi."
 
@@ -3543,6 +3675,9 @@ msgstr "laudan koko (uusi peli)"
 msgid "change tiles / pass"
 msgstr "vaihda laattoja / passi"
 
+msgid "choose a race"
+msgstr "valitse kisa"
+
 msgid "clear of everything in the way."
 msgstr "kaikki esteet."
 
@@ -3551,6 +3686,9 @@ msgstr "värit voivat toistua"
 
 msgid "computer level (new game)"
 msgstr "tietokoneen taso (uusi peli)"
+
+msgid "computer level (new race)"
+msgstr "tietokoneen taso (uusi kisa)"
 
 msgid "delete a letter"
 msgstr "poista kirjain"
@@ -3690,6 +3828,9 @@ msgstr "päällä"
 msgid "on it and its left or right side"
 msgstr "ei ole mitään ja sen vasen tai"
 
+msgid "one man out"
+msgstr "yksi nappula ulkona"
+
 msgid "one, two or four suits (new game)"
 msgstr "yksi, kaksi tai neljä maata (uusi)"
 
@@ -3718,6 +3859,9 @@ msgstr "pelaajat (uusi peli)"
 msgid "plays"
 msgstr "pelaa"
 
+msgid "points to win (new game)"
+msgstr "pisteitä voittoon (uusi peli)"
+
 msgid "previous level"
 msgstr "edellinen taso"
 
@@ -3735,6 +3879,9 @@ msgstr "oikea"
 
 msgid "roll the dice"
 msgstr "heitä noppia"
+
+msgid "say Mau"
+msgstr "sano Mau"
 
 msgid "schneider"
 msgstr "schneider"

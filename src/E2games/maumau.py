@@ -45,20 +45,26 @@ class E2MauMau(PanelScreen):
 		return [("players", _("Computer players"), [(n, str(n)) for n in (2, 1, 3)]),
 			("level", _("Computer level"), [(1, _("normal")), (0, _("easy"))]),
 			("cards", _("Cards at the start"), [(n, str(n)) for n in (5, 6, 7)]),
-			("target", _("Points to win"), [(n, str(n)) for n in (200, 400, 100)])]
+			("target", _("Points to win"), [(n, str(n)) for n in (200, 400, 100)]),
+			("call", _("Say Mau yourself"), [(1, _("yes")), (0, _("no"))])]
 
 	def newGame(self):
-		return engine.Game(self.option("players") + 1, self.option("level"), self.option("cards"), self.option("target"))
+		return engine.Game(self.option("players") + 1, self.option("level"), self.option("cards"), self.option("target"), call=bool(self.option("call")))
 
 	def finished(self):
 		return self.game.state == engine.MATCH_OVER
 
 	def helpLines(self):
-		return [_("LEFT / RIGHT: choose a card or the deck"), _("OK: play / draw"), _("EXIT: save and back to menu"), "",
-			_("Match the suit or the rank. 7: the next one draws two (sevens add up). 8: the next one is passed over. A jack fits on everything but a jack and chooses the suit; the last card a jack counts double.")]
+		return [_("LEFT / RIGHT: choose a card or the deck"), _("OK: play / draw"), _("RED: say Mau"), _("EXIT: save and back to menu"), "",
+			_("Match the suit or the rank. 7: the next one draws two (sevens add up). 8: the next one is passed over. A jack fits on everything but a jack and chooses the suit; the last card a jack counts double."),
+			_("Say Mau before or right after the last card but one, else you draw two.")]
 
 	def gameKeys(self):
-		return {"green": (_("draw a card"), self.keyDraw)}
+		return {"red": (_("say Mau"), self.keySay), "green": (_("draw a card"), self.keyDraw)}
+
+	def keySay(self):
+		if self.game.say():
+			self.draw()
 
 	# ---- the course of the game ----------------------------------------------------
 	def begin(self):
@@ -71,7 +77,7 @@ class E2MauMau(PanelScreen):
 	def goOn(self):
 		g = self.game
 		if g.state in (engine.PLAY, engine.SUIT) and g.turn:
-			self.later(900)
+			self.later(1800 if g.silent else 900)       # time to say it
 		elif self.mine():
 			options = g.options()
 			if g.state == engine.SUIT:
@@ -132,6 +138,10 @@ class E2MauMau(PanelScreen):
 		player, what, thing = self.game.last
 		if what == "draw":
 			return _("%s: %d cards drawn") % (self.playerName(player), thing)
+		if what == "silent":
+			return _("%s: Mau not said - %d cards drawn") % (self.playerName(player), thing)
+		if player == 0 and self.game.silent:
+			return ""
 		left = len(self.game.hands[player])
 		return "%s: %s" % (self.playerName(player), _("Mau!") if left == 1 else _("Mau-Mau!")) if left < 2 else ""
 
@@ -179,7 +189,7 @@ class E2MauMau(PanelScreen):
 			if g.drawn is not None:
 				status = _("OK: play the card - GREEN: keep it")
 			elif up:
-				status = _("Your turn")
+				status = _("Your turn") + (" - " + _("Mau!") if g.said else "")
 			else:
 				status = _("Draw %d cards: OK") % g.owed if g.owed else _("No card fits - draw one: OK")
 		else:

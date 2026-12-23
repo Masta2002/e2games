@@ -5,6 +5,11 @@
 import math
 import random
 
+try:
+	from .glide import glide
+except ImportError:                    # the tests
+	from glide import glide
+
 W, H = 860, 680
 COLS, ROWS = 14, 9
 BRICK_W, BRICK_H, WALL_X, WALL_Y = 60, 26, 10, 50
@@ -12,7 +17,7 @@ BAT_Y, BAT_H = 640, 18
 BATS = (90, 130, 190)
 BALL_R = 9
 START_SPEED, MOST_SPEED = 330.0, 620.0
-BAT_SPEED = 760.0
+BAT_SPEED = 400.0, 900.0      # at first, with the key held (glide.py)
 GIFTS = ("wide", "slow", "balls", "life")
 GIFT_W, GIFT_H, GIFT_SPEED = 44, 22, 150.0
 LONG = 14.0                   # seconds a wide bat lasts
@@ -44,6 +49,7 @@ class Game:
 		self.score = 0
 		self.lives = LIVES
 		self.level = level
+		self.held = 0.0               # how long the arrow key is down
 		self.start()
 
 	def start(self):
@@ -96,7 +102,8 @@ class Game:
 		if self.state not in (READY, PLAY):
 			return
 		half = BATS[self.width] / 2.0
-		self.bat = max(half, min(W - half, self.bat + way * BAT_SPEED * dt))
+		self.held, move = glide(self.held, way, dt, *BAT_SPEED)
+		self.bat = max(half, min(W - half, self.bat + move))
 		if self.state == READY:
 			self.balls[0].x = self.bat
 			return

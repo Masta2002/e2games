@@ -8,6 +8,11 @@
 import math
 import random
 
+try:
+	from .glide import glide
+except ImportError:                    # the tests
+	from glide import glide
+
 W, H = 900, 500
 GOAL = 170                    # goal mouth width
 PUCK_R = 17
@@ -17,8 +22,7 @@ PUCK_FRICTION = 0.12          # part of the speed lost every second
 WALL_BOUNCE = 0.9
 PADDLE_BOUNCE = 0.85
 PADDLE_ACCEL = 4200.0
-PLAYER_SPEED = (480.0, 300.0)   # your paddle: across and up / down (slower, easier to stop)
-PLAYER_ACCEL = 2600.0
+PLAYER_SPEED = ((360.0, 760.0), (310.0, 680.0))   # your paddle, across and up / down: at first, with the key held (glide.py)
 WIN = 7
 SERVE_TIME = 1.0
 GOAL_TIME = 1.6
@@ -44,6 +48,7 @@ class Game:
 		self.level = level
 		self.rng = random.Random(seed)
 		self.wins = [0, 0]
+		self.held = [0.0, 0.0]
 		self.new_game()
 
 	def new_game(self):
@@ -117,19 +122,10 @@ class Game:
 
 	def move_player(self, h, keys):
 		p = self.player
-		dx, dy = keys
-		sx, sy = PLAYER_SPEED
 		# each direction on its own: a key held speeds up, no key stops at once
-		for axis, d, top in (("vx", dx, sx), ("vy", dy, sy)):
-			v = getattr(p, axis)
-			if d:
-				v += d * PLAYER_ACCEL * h
-				v = max(-top, min(top, v))
-				if v * d < 0:
-					v = 0.0          # turning: stop first
-			else:
-				v = 0.0
-			setattr(p, axis, v)
+		for i, axis in enumerate(("vx", "vy")):
+			self.held[i], way = glide(self.held[i], keys[i], h, *PLAYER_SPEED[i])
+			setattr(p, axis, way / h)
 		self.slide_paddle(p, h, 0)
 
 	def slide_paddle(self, p, h, side):

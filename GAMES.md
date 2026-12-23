@@ -123,7 +123,8 @@ per difficulty (games solved without hints).
 
 Blocks: LEFT / RIGHT = move one cell (hold to repeat), UP = turn clockwise, RED = turn the other way,
 DOWN = drop faster (hold), OK = drop at once, GREEN = hold the piece for later, BLUE = pause,
-YELLOW = new game, EXIT = back to the menu.
+YELLOW = new game, EXIT = back to the menu. 0 changes between the normal field and a wide one with 16 columns;
+each has its own saved game and high score.
 
 2048: arrows slide the tiles, RED = undo the last move, YELLOW = new game, OK = keep playing after
 2048 / new game when no moves are left, EXIT = save and back to the menu.
@@ -196,6 +197,8 @@ lets you choose the colour (LEFT / RIGHT, OK) and a wild +4 may only be played w
 the current colour. A drawn card that fits can be played at once. The first to empty the hand wins
 the round and scores the cards left in the other hands; the first to 500 points wins the match.
 RED = computer level, GREEN = number of computer players (1-3), YELLOW = new match, EXIT = menu.
+BLUE = house rules: after a 0 everybody passes the whole hand on to the next player, after a 7 the player swaps
+hands with somebody (LEFT / RIGHT, OK).
 
 Sea Battle: first place your fleet (5, 4, 3, 3 and 2 squares): arrows move the ship, RED turns it,
 OK puts it down, GREEN places the whole fleet at random. Ships may not touch, not even at the
@@ -228,7 +231,8 @@ take back a move, GREEN = opponent (three computer levels or two players), YELLO
 choose your colour, EXIT = save and back to the menu. In Checkers, 0 changes how the kings move.
 
 Ludo: OK rolls the die and moves the man, LEFT / RIGHT choose a man. RED = players, GREEN = computer level,
-YELLOW = new game, BLUE = speed, EXIT = save and back to the menu.
+YELLOW = new game, BLUE = speed, 0 = start with one man out or all at home, EXIT = save and back to the menu.
+With all men at home there are three throws for a six.
 
 Box Pusher: arrows walk and push the boxes onto the marks; boxes cannot be pulled. Forty levels, and the screen
 shows a number of pushes that is enough. RED = take back a step, GREEN / BLUE = next / previous level,
@@ -251,9 +255,19 @@ Reversi: arrows move the cursor, OK puts a disc on a marked square. RED = take b
 Brick Breaker: hold LEFT / RIGHT to move the bat, OK starts the ball. RED = pause, GREEN = game speed, YELLOW = new
 game. Ten levels; E, S, 3 and + are a wider bat, a slower ball, more balls and a life.
 
+Table Tennis: hold UP / DOWN to move the blue bat on the left, OK starts. The ball flies off the edge of the bat at an
+angle and gets faster with every hit. RED = pause, GREEN = computer level, YELLOW = new game, BLUE = 11, 21 or 5 points
+to win.
+
 Mau-Mau: LEFT / RIGHT choose a card or the deck, OK plays or draws. 7: the next player draws two, sevens add up; 8:
 the next player is passed over; a jack goes on everything but a jack and chooses the suit. Points: ace 11, jack
-20, king, queen and ten 10. YELLOW = new game with settings.
+20, king, queen and ten 10. RED = say "Mau" before or right after the last card but one, else you draw two cards.
+YELLOW = new game with settings; there the calling can be switched off.
+
+Road Race: eight races against seven cars, seen from above. The car drives by itself: hold LEFT / RIGHT to steer,
+hold DOWN to brake, OK uses a turbo. The first three go on to the next race. Cans on the road bring another turbo;
+oil, grass and other cars cost speed. RED = pause, GREEN = computer level, YELLOW = new game, BLUE = choose one of the
+races reached so far.
 
 Roulette: arrows choose a place on the table, OK puts a chip down, 1-5 or BLUE change its size, 0 changes between
 the fields and the lines between them. RED = take back, GREEN = spin, YELLOW = the same bets again. Play money only.

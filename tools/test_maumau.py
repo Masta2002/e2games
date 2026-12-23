@@ -45,6 +45,32 @@ g = table([(13, 1)], [(9, 2)], top=(9, 0))
 g.pile.append((10, 0))
 assert g.draw() and g.turn == 0 and g.options() == [(10, 0)] and not g.draw() and g.keep() and g.turn == 1
 
+# "Mau" must be said before or right after the last card but one
+def two(**more):
+	g = table([(9, 1), (13, 1)], [(9, 2), (12, 2)], top=(9, 0), **more)
+	g.call = True
+	return g
+
+
+g = two()
+assert g.play((9, 1)) and g.silent and g.computerStep() and g.last == (0, "silent", 2) and len(g.hands[0]) == 3 and g.turn == 1
+assert g.computerStep() and not g.silent
+g = two()
+assert g.say() and not g.say() and g.play((9, 1)) and not g.silent
+g = two()
+assert g.play((9, 1)) and g.say() and not g.say() and g.computerStep() and len(g.hands[0]) == 1
+g = two()
+assert g.say() and g.draw() and not g.said                        # drawing: it must be said again
+g = two()
+g.call = False
+assert not g.say() and g.play((9, 1)) and not g.silent
+g = table([(9, 1), (13, 1), (12, 1)], [(9, 2)], top=(9, 0))
+g.call = True
+assert not g.say()                                                # too early
+g = table([(8, 0), (9, 0)], [(9, 2)], top=(9, 0))                 # an eight with two players: my turn again
+g.call = True
+assert g.play((8, 0)) and g.turn == 0 and g.play((9, 0)) and g.last == (0, "silent", 2) and g.state == me.PLAY and len(g.hands[0]) == 3
+
 # points: a jack as the last card counts double
 g = table([(11, 1)], [(1, 2), (13, 0), (11, 3)], top=(9, 0))
 assert g.play((11, 1)) and g.winner == 0 and g.points == 2 * (11 + 10 + 20) and g.state == me.ROUND_OVER

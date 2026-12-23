@@ -2,12 +2,20 @@
 
 ## Unreleased
 
-12 new games (56 now), all with their own rules code and graphics, saved games and texts in every language:
+14 new games (58 now), all with their own rules code and graphics, saved games and texts in every language:
 
 - Board: **Barricade**, **Reversi**, **Word Tiles** (word lists in English and German)
 - Cards & dice: **Mau-Mau**, **Roulette**, **Rummy**, **Schafkopf**, **Skat**, **Spider**
 - Puzzle: **Nonogram** (158 pictures and random puzzles), **Word Guess** (English and German)
-- Action: **Brick Breaker** (10 levels)
+- Action: **Brick Breaker** (10 levels), **Road Race** (8 races against seven cars)
+- Sport: **Table Tennis** (two bats and a ball, three levels)
+
+New in the other games:
+
+- Last Card: house rules for 0 (everybody passes the hand on) and 7 (swap hands), BLUE switches them on
+- Ludo: start with one man out or with all at home (0)
+- Blocks: a wide field with a high score of its own (0)
+- Air Hockey: your paddle sets off at once and gets much faster while the key is held
 
 Translations:
 

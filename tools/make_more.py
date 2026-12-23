@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Generates the pictures of Mau-Mau, Roulette, Barricade, Reversi, Brick Breaker, Rummy, Spider,
-# Nonogram, Schafkopf, Skat, Word Tiles and Word Guess, and what the card
+# Nonogram, Schafkopf, Skat, Word Tiles, Word Guess, Table Tennis and Road Race, and what the card
 # tables share (see vector.py and make_suite.py).  Original artwork.
 # Usage: python3 tools/make_more.py [GAME ...]
 import math
@@ -12,7 +12,9 @@ from make_suite import GOLD, LINE, RED, WOOD_DARK, Pic, ballPic, frame, light, r
 
 import barricade_engine  # noqa: E402  (make_suite adds its folder)
 import bricks_engine  # noqa: E402
+import racing_engine  # noqa: E402
 import roulette_engine  # noqa: E402
+import tennis_engine  # noqa: E402
 import wordtiles_engine  # noqa: E402
 
 WHITE, INK, DARK = (252, 252, 246), (20, 20, 28), (200, 20, 30)
@@ -223,6 +225,23 @@ def bricks():
 		p.save("bricks", name)
 
 
+def tennis():
+	w, h, r = tennis_engine.BAT_W, tennis_engine.BAT_H, tennis_engine.BALL_R
+	for i, c in enumerate(((70, 130, 240), (232, 84, 62))):
+		p = Pic(w, h)
+		p.shade(0, 0, w, h, light(c, 46), light(c, -26), r=w / 2.0)
+		p.line([(5, 10), (5, h - 11)], light(c, 96), 1.8)
+		p.save("tennis", "bat%d" % i)
+	p = Pic(2 * r, 2 * r)
+	p.disc(r, r, r - 0.4, (190, 196, 214))
+	p.disc(r, r - 0.5, r - 1.6, (252, 252, 255))
+	p.save("tennis", "ball")
+	p = Pic(6, tennis_engine.H)
+	for y in range(10, tennis_engine.H, 34):
+		p.rect(0, y, 6, 20, (62, 82, 130), r=2)
+	p.save("tennis", "net")
+
+
 def nonogram():
 	def cell(fill):
 		p = Pic(48, 48)
@@ -331,7 +350,137 @@ def schafkopf():
 			p.save("schafkopf", "%s%d" % (s, r))
 
 
-GAMES = {"table": table, "roulette": roulette, "barricade": barricade, "reversi": reversi, "bricks": bricks, "nonogram": nonogram,
+def car(p, x, y, c, stripe=None):
+	"""A racing car of 40 x 72 from above, its middle at x, y, driving upwards."""
+	for a in (-1, 1):
+		for b, h in ((-22, 17), (21, 19)):
+			p.rect(x + a * 17 - 4, y + b - h / 2.0, 8, h, (22, 22, 26), r=2.5)
+	p.shade(x - 17, y - 35, 34, 70, light(c, 24), light(c, -24), r=11)
+	p.rect(x - 19, y + 27, 38, 7, light(c, -60), r=2.5)
+	p.rect(x - 15, y - 35, 30, 5, light(c, -46), r=2.5)
+	if stripe:
+		p.rect(x - 4, y - 30, 8, 58, stripe)
+	p.poly([(x - 12, y - 10), (x + 12, y - 10), (x + 10, y + 1), (x - 10, y + 1)], (30, 44, 66))
+	p.poly([(x - 10, y + 16), (x + 10, y + 16), (x + 12, y + 23), (x - 12, y + 23)], (30, 44, 66))
+	p.rect(x - 11, y + 1, 22, 15, light(c, 12), r=4)
+	p.poly([(x - 10, y - 9), (x - 2, y - 9), (x - 6, y), (x - 9, y)], (120, 156, 196))
+	for a in (-1, 1):
+		p.disc(x + a * 11, y - 31, 3, (255, 246, 196))
+		p.rect(x + a * 11 - 3.5, y + 30, 7, 3, (255, 70, 60))
+
+
+def racing():
+	strip, tar, grey = racing_engine.STRIP, (66, 70, 80), (74, 79, 90)
+	for i, width in enumerate(racing_engine.WIDTHS):
+		for bend in range(-racing_engine.MAX_BEND, racing_engine.MAX_BEND + 1):
+			w = width + 64
+			p = Pic(w, strip)
+
+			def band(x, wide, colour, y0=-4, y1=strip + 4):
+				"""A part of the road from y0 to y1, going aside with it.  It goes on beyond the
+				strip: a half covered first row would be a line across the road."""
+				a, b = [racing_engine.BEND * bend * (1 - y / float(strip)) + w / 2.0 + x for y in (y0, y1)]
+				p.poly([(a, y0), (a + wide, y0), (b + wide, y1), (b, y1)], colour)
+			band(-width / 2.0 - 11, width + 22, (226, 58, 52), -4, strip / 2)
+			band(-width / 2.0 - 11, width + 22, (240, 240, 240), strip / 2)
+			band(-width / 2.0, width, tar)
+			for x in (-width / 4.0 - 20, width / 4.0 - 20):
+				band(x, 40, grey)
+			for x in (-width / 2.0 + 5, width / 2.0 - 9):
+				band(x, 4, (232, 232, 232))
+			for x in (-width / 6.0, width / 6.0):
+				band(x - 2.5, 5, (232, 232, 232), 8, 30)
+			p.save("racing", "road%d_%d" % (i, bend + racing_engine.MAX_BEND))
+		p = Pic(width, strip)
+		p.rect(0, 0, width, strip, (245, 245, 245))
+		for a in range(width // 20):
+			p.rect(a * 20, 20 * (a % 2), 20, 20, (24, 24, 28))
+		p.save("racing", "finish%d" % i)
+	colours = ((40, 110, 230), (246, 196, 40), (40, 170, 90), (236, 236, 240), (150, 80, 210), (244, 130, 40), (60, 200, 210))
+	for i, c in enumerate(colours):
+		p = Pic(68, 88)
+		car(p, 34, 44, c)
+		p.save("racing", "car%d" % i)
+	for name, angle in (("me", 0), ("left", 9), ("right", -9)):
+		p = Pic(68, 88)
+		car(p, 34, 44, (220, 40, 44), (255, 255, 255))
+		if angle:
+			p.img = p.img.rotate(angle)
+		p.save("racing", name)
+	for i, long in enumerate((30, 22)):
+		p = Pic(40, 34)
+		for x in (12, 28):
+			p.poly([(x - 6, 0), (x + 6, 0), (x, long)], (255, 140, 30))
+			p.poly([(x - 3, 0), (x + 3, 0), (x, long * 0.6)], (255, 240, 130))
+		p.save("racing", "flame%d" % i)
+	p = Pic(52, 52)
+	for x, y, r in ((26, 27, 17), (13, 32, 9), (39, 22, 10), (35, 37, 9), (17, 17, 8)):
+		p.disc(x, y, r, (14, 14, 20))
+	p.disc(22, 22, 7, (70, 60, 110))
+	p.disc(33, 30, 4, (50, 90, 110))
+	p.save("racing", "oil")
+	p = Pic(52, 52)
+	p.disc(26, 26, 25, (255, 210, 60, 90))
+	p.rect(14, 13, 24, 30, (220, 50, 46), r=4, line=(255, 255, 255), width=2)
+	p.rect(19, 7, 10, 7, (240, 240, 240), r=2)
+	p.poly([(29, 17), (19, 30), (25, 30), (22, 40), (33, 26), (27, 26)], (255, 226, 80))
+	p.save("racing", "can")
+
+	def scenery(name, draw):
+		p = Pic(60, 60)
+		p.disc(33, 34, 21, (0, 0, 0, 50))
+		draw(p)
+		p.save("racing", name)
+
+	def crown(c):
+		def draw(p):
+			for x, y, r, more in ((30, 30, 24, -26), (22, 24, 13, 0), (39, 25, 12, 8), (31, 39, 13, -6), (27, 27, 9, 30)):
+				p.disc(x, y, r, light(c, more))
+		return draw
+
+	def pine(c):
+		def draw(p):
+			for r, more in ((27, -22), (19, 0), (11, 26)):
+				p.poly([(30 + math.sin(k * math.pi / 8) * r * (1 if k % 2 else 0.62), 30 - math.cos(k * math.pi / 8) * r * (1 if k % 2 else 0.62)) for k in range(16)], light(c, more))
+		return draw
+
+	def rocks(c):
+		def draw(p):
+			p.poly([(8, 34), (16, 14), (36, 9), (52, 24), (48, 45), (24, 51)], light(c, -24))
+			p.poly([(14, 31), (20, 17), (35, 14), (44, 26), (34, 38), (20, 40)], light(c, 16))
+		return draw
+
+	def flowers(p):
+		p.disc(30, 30, 20, (52, 136, 62))
+		for x, y, c in ((20, 22, (255, 220, 70)), (36, 18, (250, 120, 150)), (28, 34, (255, 255, 255)), (42, 34, (255, 220, 70)), (18, 38, (250, 120, 150))):
+			p.disc(x, y, 5, c)
+			p.disc(x, y, 1.8, (150, 90, 30))
+
+	def stump(p):
+		p.disc(30, 30, 17, (96, 62, 34))
+		p.disc(30, 30, 13, (206, 160, 104))
+		p.disc(30, 30, 8, line=(150, 104, 60), width=1.6)
+
+	def cactus(p):
+		c = (56, 140, 72)
+		for x, y, w, h in ((24, 6, 12, 48), (9, 20, 9, 20), (9, 32, 24, 8), (42, 14, 9, 20), (30, 27, 21, 8)):
+			p.rect(x, y, w, h, c, r=4)
+		p.line([(30, 10), (30, 50)], light(c, 40), 2)
+
+	def snowman(p):
+		p.disc(30, 38, 17, (250, 252, 255), (170, 186, 206), 1.2)
+		p.disc(30, 20, 12, (250, 252, 255), (170, 186, 206), 1.2)
+		p.disc(26, 18, 1.8, INK)
+		p.disc(34, 18, 1.8, INK)
+		p.poly([(30, 21), (30, 25), (40, 24)], (244, 130, 40))
+		p.rect(20, 29, 20, 4, (220, 50, 46), r=2)
+	for land, kinds in (("meadow", (crown((62, 150, 66)), crown((92, 168, 58)), flowers)), ("forest", (pine((34, 104, 56)), pine((52, 128, 60)), stump)),
+			("desert", (cactus, rocks((158, 112, 70)), cactus)), ("snow", (pine((150, 186, 190)), rocks((140, 152, 170)), snowman))):
+		for i, draw in enumerate(kinds):
+			scenery("%s%d" % (land, i), draw)
+
+
+GAMES = {"racing": racing, "table": table, "roulette": roulette, "barricade": barricade, "reversi": reversi, "bricks": bricks, "tennis": tennis, "nonogram": nonogram,
 	"wordguess": wordguess, "wordtiles": wordtiles, "schafkopf": schafkopf}
 
 

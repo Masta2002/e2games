@@ -10,13 +10,16 @@ RANKS = (7, 8, 9, 10, 11, 12, 13, 1)
 VALUES = {1: 11, 10: 10, 13: 10, 12: 10, 11: 20, 7: 7, 8: 8, 9: 9}
 TARGETS = (100, 200, 400)
 JACK = 11
+PENALTY = 2                   # cards for a forgotten "Mau"
 PLAY, SUIT, ROUND_OVER, MATCH_OVER = "play", "suit", "round", "match"
 
 
 class Game:
 	"""Player 0 is the person."""
 
-	def __init__(self, players=3, level=1, cards=5, target=200, rng=None):
+	def __init__(self, players=3, level=1, cards=5, target=200, rng=None, call=False):
+		"""call: the person must say "Mau" with the last card but one"""
+		self.call = call
 		self.players, self.level, self.cards, self.target = players, level, cards, target
 		self.rng = rng or random.Random()
 		self.scores = [0] * players
@@ -34,6 +37,8 @@ class Game:
 		self.drawn = None             # the card just drawn: it may still be played
 		self.dealer = (self.dealer + 1) % self.players
 		self.turn = (self.dealer + 1) % self.players
+		self.said = False             # "Mau" was said in this turn
+		self.silent = False           # it was forgotten, and nobody has noticed yet
 		self.state = PLAY
 		self.winner = None
 		self.points = 0
@@ -56,6 +61,8 @@ class Game:
 		return [c for c in self.hands[self.turn] if self.fits(c) and self.drawn in (None, c)]
 
 	def play(self, card):
+		if self.caught():
+			return True
 		if card not in self.options():
 			return False
 		player = self.turn
@@ -64,6 +71,9 @@ class Game:
 		self.suit = card[1]
 		self.drawn = None
 		self.last = (player, "play", card)
+		if self.call and player == 0:
+			self.silent = len(self.hands[0]) == 1 and not self.said
+			self.said = False
 		if not self.hands[player]:
 			self.finish(player)
 		elif card[0] == JACK:
@@ -72,6 +82,28 @@ class Game:
 			if card[0] == 7:
 				self.owed += 2
 			self.advance(2 if card[0] == 8 else 1)
+		return True
+
+	def say(self):
+		"""The person says "Mau": before the last card but one is played, or right after it."""
+		if not self.call or self.state not in (PLAY, SUIT):
+			return False
+		if self.silent:
+			self.silent = False
+			return True
+		if self.turn == 0 and self.state == PLAY and len(self.hands[0]) == 2 and not self.said:
+			self.said = True
+			return True
+		return False
+
+	def caught(self):
+		"""The next move after a forgotten "Mau": it costs cards."""
+		if not self.silent:
+			return False
+		self.silent = False
+		got = [c for c in (self.take() for i in range(PENALTY)) if c]
+		self.hands[0] = sorted(self.hands[0] + got, key=order)
+		self.last = (0, "silent", len(got))
 		return True
 
 	def choose(self, suit):
@@ -92,6 +124,10 @@ class Game:
 		"""Draw a card (it can be played when it fits), or all that sevens ask for."""
 		if self.state != PLAY or self.drawn is not None:
 			return False
+		if self.caught():
+			return True
+		if self.turn == 0:
+			self.said = False
 		hand = self.hands[self.turn]
 		got = [c for c in (self.take() for i in range(self.owed or 1)) if c]
 		hand += got
@@ -109,6 +145,7 @@ class Game:
 		if self.drawn is None:
 			return False
 		self.drawn = None
+		self.said = False
 		self.advance()
 		return True
 
@@ -147,6 +184,8 @@ class Game:
 
 	def computerStep(self):
 		"""One thing the computer on turn does."""
+		if self.caught():
+			return True
 		if self.state == SUIT:
 			return self.choose(self.bestSuit(self.hands[self.turn]))
 		card = self.bestCard()

@@ -46,6 +46,10 @@ msgid "%d games"
 msgstr ""
 
 #, python-format
+msgid "%d km/h"
+msgstr ""
+
+#, python-format
 msgid "%d of %d home (%d needed)"
 msgstr ""
 
@@ -166,6 +170,10 @@ msgid "%s: %d of 10 there"
 msgstr ""
 
 #, python-format
+msgid "%s: Mau not said - %d cards drawn"
+msgstr ""
+
+#, python-format
 msgid "%s: OK to roll"
 msgstr ""
 
@@ -232,10 +240,17 @@ msgstr ""
 msgid "0: a tip (once)"
 msgstr ""
 
+msgid "0: all hands were passed on"
+msgstr ""
+
 msgid "0: clear the cell"
 msgstr ""
 
 msgid "0: deal new cards"
+msgstr ""
+
+#, python-format
+msgid "0: everybody passes the hand on. 7: swap hands with a player of your choice. Match the colour or the symbol. First to %d points wins."
 msgstr ""
 
 msgid "0: fields / the lines between them"
@@ -247,10 +262,16 @@ msgstr ""
 msgid "0: sort by suit or rank"
 msgstr ""
 
+msgid "0: start with one man out or all at home (new game)"
+msgstr ""
+
 msgid "0: take back"
 msgstr ""
 
 msgid "0: take the last tile back"
+msgstr ""
+
+msgid "0: wide or normal field"
 msgstr ""
 
 msgid "1 / 2 / 3: choose a stack"
@@ -302,6 +323,10 @@ msgid "4/4 Power: press OK to throw"
 msgstr ""
 
 msgid "50 moves without a capture or pawn move"
+msgstr ""
+
+#, python-format
+msgid "7: %s and %s have swapped hands"
 msgstr ""
 
 msgid "8: across / down, 9: mix the tiles"
@@ -543,6 +568,9 @@ msgstr ""
 msgid "BLUE: hint"
 msgstr ""
 
+msgid "BLUE: house rules 0 and 7 (new match)"
+msgstr ""
+
 msgid "BLUE: next layout (new game)"
 msgstr ""
 
@@ -577,6 +605,9 @@ msgid "Back to menu"
 msgstr ""
 
 msgid "Back to the previous step"
+msgstr ""
+
+msgid "Back to the road!"
 msgstr ""
 
 msgid "Back to the start menu"
@@ -1006,6 +1037,9 @@ msgstr ""
 msgid "Countryside"
 msgstr ""
 
+msgid "Crash!"
+msgstr ""
+
 msgid "Crouch / climb down"
 msgstr ""
 
@@ -1022,6 +1056,9 @@ msgid "Cursor up"
 msgstr ""
 
 msgid "Cursor up / select more cards"
+msgstr ""
+
+msgid "DOWN (hold down): brake"
 msgstr ""
 
 msgid "DOWN: crouch / climb down"
@@ -1219,6 +1256,10 @@ msgstr ""
 
 #, python-format
 msgid "First to %d goals"
+msgstr ""
+
+#, python-format
+msgid "First to %d points"
 msgstr ""
 
 msgid "Five Dice"
@@ -1457,6 +1498,10 @@ msgstr ""
 msgid "Hit the puck into the computer's"
 msgstr ""
 
+#, python-format
+msgid "Hits in a row: %d"
+msgstr ""
+
 msgid "Hold"
 msgstr ""
 
@@ -1485,6 +1530,13 @@ msgstr ""
 
 #, python-format
 msgid "Home page: %s"
+msgstr ""
+
+msgid "House rules 0 and 7 (new match)"
+msgstr ""
+
+#, python-format
+msgid "House rules: %s"
 msgstr ""
 
 #, python-format
@@ -1545,6 +1597,9 @@ msgid "LCD Runner"
 msgstr ""
 
 msgid "LEFT / RIGHT (hold down): move the bat"
+msgstr ""
+
+msgid "LEFT / RIGHT (hold down): steer"
 msgstr ""
 
 msgid "LEFT / RIGHT, OK"
@@ -2174,6 +2229,9 @@ msgstr ""
 msgid "OK: start / new game"
 msgstr ""
 
+msgid "OK: start / turbo"
+msgstr ""
+
 msgid "OK: start the ball / go on"
 msgstr ""
 
@@ -2201,6 +2259,9 @@ msgstr ""
 msgid "Odd"
 msgstr ""
 
+msgid "Oil on the road!"
+msgstr ""
+
 msgid "On a line a chip counts for all numbers it touches. One number pays 35 to 1, two 17, three 11, four 8, six 5, a dozen or column 2 to 1. The chips are play money."
 msgstr ""
 
@@ -2211,6 +2272,9 @@ msgid "One suit"
 msgstr ""
 
 msgid "Ones"
+msgstr ""
+
+msgid "Only the first three go on - OK: try again"
 msgstr ""
 
 msgid "Open table"
@@ -2285,6 +2349,10 @@ msgstr ""
 msgid "Pips: white %d, black %d"
 msgstr ""
 
+#, python-format
+msgid "Place %d of %d"
+msgstr ""
+
 msgid "Place a man"
 msgstr ""
 
@@ -2337,6 +2405,9 @@ msgid "Players"
 msgstr ""
 
 msgid "Pocket"
+msgstr ""
+
+msgid "Point for the computer"
 msgstr ""
 
 #, python-format
@@ -2406,6 +2477,9 @@ msgid "Press OK for the next level"
 msgstr ""
 
 msgid "Press OK for the next puzzle"
+msgstr ""
+
+msgid "Press OK for the next race"
 msgstr ""
 
 msgid "Press OK for the next round"
@@ -2557,6 +2631,9 @@ msgstr ""
 msgid "RED: pause"
 msgstr ""
 
+msgid "RED: say Mau"
+msgstr ""
+
 msgid "RED: speed (starts a new game)"
 msgstr ""
 
@@ -2582,6 +2659,10 @@ msgid "RED: undo, OK: new game"
 msgstr ""
 
 msgid "RIGHT: right flipper"
+msgstr ""
+
+#, python-format
+msgid "Race %d of %d"
 msgstr ""
 
 msgid "Random puzzle"
@@ -2616,6 +2697,9 @@ msgid "Right flipper"
 msgstr ""
 
 msgid "Right!"
+msgstr ""
+
+msgid "Road Race"
 msgstr ""
 
 #, python-format
@@ -2681,6 +2765,12 @@ msgid "Sand trap"
 msgstr ""
 
 msgid "Save and back to menu"
+msgstr ""
+
+msgid "Say Mau before or right after the last card but one, else you draw two."
+msgstr ""
+
+msgid "Say Mau yourself"
 msgstr ""
 
 msgid "Score"
@@ -2875,6 +2965,10 @@ msgstr ""
 msgid "Start the puzzle again"
 msgstr ""
 
+#, python-format
+msgid "Start: %s"
+msgstr ""
+
 msgid "Steel and bricks"
 msgstr ""
 
@@ -2907,10 +3001,17 @@ msgstr ""
 msgid "Sudoku"
 msgstr ""
 
+#, python-format
+msgid "Swap hands with: %s (LEFT / RIGHT, OK)"
+msgstr ""
+
 msgid "Swap with the next bubble"
 msgstr ""
 
 msgid "Table"
+msgstr ""
+
+msgid "Table Tennis"
 msgstr ""
 
 msgid "Take a line away"
@@ -2950,6 +3051,9 @@ msgid "The black went in with a foul"
 msgstr ""
 
 msgid "The board is full."
+msgstr ""
+
+msgid "The car drives by itself. Overtake the other cars: the first three go on to the next race. Cans bring a turbo; oil and grass cost speed."
 msgstr ""
 
 msgid "The castle"
@@ -3164,6 +3268,13 @@ msgstr ""
 msgid "Try the row / new game"
 msgstr ""
 
+msgid "Turbo!"
+msgstr ""
+
+#, python-format
+msgid "Turbos: %d"
+msgstr ""
+
 msgid "Turn a card from the stock"
 msgstr ""
 
@@ -3220,6 +3331,9 @@ msgid "Two suits"
 msgstr ""
 
 msgid "Twos"
+msgstr ""
+
+msgid "UP / DOWN (hold down): move the bat"
 msgstr ""
 
 msgid "UP / DOWN or 1-4: choose an answer"
@@ -3333,6 +3447,9 @@ msgstr ""
 msgid "White wins!"
 msgstr ""
 
+msgid "Wide or normal field"
+msgstr ""
+
 #, python-format
 msgid "Win: %d - only up to %d can be doubled"
 msgstr ""
@@ -3346,6 +3463,9 @@ msgid "Wind %d >>"
 msgstr ""
 
 msgid "Windmill"
+msgstr ""
+
+msgid "With all men at home you have three throws for a six."
 msgstr ""
 
 msgid "Won"
@@ -3436,6 +3556,9 @@ msgstr ""
 msgid "You found the code in %d tries!"
 msgstr ""
 
+msgid "You have the blue bat on the left. Do not let the ball past it. The edge of the bat sends the ball aside, and every hit makes it faster."
+msgstr ""
+
 #, python-format
 msgid "You lose %d chips"
 msgstr ""
@@ -3465,6 +3588,9 @@ msgstr ""
 msgid "You win!"
 msgstr ""
 
+msgid "You won the last race!"
+msgstr ""
+
 msgid "You won the round!"
 msgstr ""
 
@@ -3492,6 +3618,9 @@ msgid "Your game (bid: %d)?"
 msgstr ""
 
 msgid "Your move"
+msgstr ""
+
+msgid "Your point!"
 msgstr ""
 
 msgid "Your sea"
@@ -3525,6 +3654,9 @@ msgstr ""
 msgid "a hole ends at 7 strokes."
 msgstr ""
 
+msgid "all at home"
+msgstr ""
+
 msgid "and any two seasons."
 msgstr ""
 
@@ -3550,6 +3682,9 @@ msgstr ""
 msgid "change tiles / pass"
 msgstr ""
 
+msgid "choose a race"
+msgstr ""
+
 msgid "clear of everything in the way."
 msgstr ""
 
@@ -3557,6 +3692,9 @@ msgid "colours can repeat"
 msgstr ""
 
 msgid "computer level (new game)"
+msgstr ""
+
+msgid "computer level (new race)"
 msgstr ""
 
 msgid "delete a letter"
@@ -3697,6 +3835,9 @@ msgstr ""
 msgid "on it and its left or right side"
 msgstr ""
 
+msgid "one man out"
+msgstr ""
+
 msgid "one, two or four suits (new game)"
 msgstr ""
 
@@ -3725,6 +3866,9 @@ msgstr ""
 msgid "plays"
 msgstr ""
 
+msgid "points to win (new game)"
+msgstr ""
+
 msgid "previous level"
 msgstr ""
 
@@ -3741,6 +3885,9 @@ msgid "right"
 msgstr ""
 
 msgid "roll the dice"
+msgstr ""
+
+msgid "say Mau"
 msgstr ""
 
 msgid "schneider"
