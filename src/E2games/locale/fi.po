@@ -92,7 +92,7 @@ msgstr "%d x %d, tehtävä %d"
 
 #, python-format
 msgid "%s bids %d - do you hold it?"
-msgstr "%s tarjoaa %d - pidätkö?"
+msgstr "%s tarjoaa %d - hyväksytkö?"
 
 #, python-format
 msgid "%s cannot move"
@@ -778,7 +778,7 @@ msgid "Box Pusher"
 msgstr "Laatikkovarasto"
 
 msgid "Break all bricks. Grey ones need two hits, dark ones stay. Catch what falls down: E a wider bat, S a slower ball, 3 more balls, + a life. The edge of the bat sends the ball aside."
-msgstr "Riko kaikki tiilet. Harmaat vaativat kaksi osumaa, tummat jäävät. Nappaa putoavat: E leveämpi maila, S hitaampi pallo, 3 lisää palloja, + elämä. Mailan reuna ohjaa pallon sivulle."
+msgstr "Riko kaikki tiilet. Harmaat vaativat kaksi osumaa, tummat jäävät. Nappaa putoavat: E leveämpi maila, S hitaampi pallo, 3 kolme palloa lisää, + elämä. Mailan reuna ohjaa pallon sivulle."
 
 msgid "Break!"
 msgstr "Aloituslyönti!"
@@ -797,7 +797,7 @@ msgid "Bring all ten pegs into the opposite point of the star. A peg goes one st
 msgstr "Vie kaikki kymmenen nappulaa tähden vastakkaiseen kärkeen. Nappula siirtyy askeleen tai hyppää muiden nappuloiden yli niin monta kertaa kuin voi samalla vuorolla."
 
 msgid "Bring one man to the top with an exact throw. Any throw brings a man out, and all of it must be used, forwards or backwards. Barricades cannot be jumped; land on one and put it somewhere else. A man that is hit starts over."
-msgstr "Vie yksi nappula ylös tasaluvulla. Millä tahansa heitolla pääsee ulos, ja koko heitto käytetään, eteen tai taakse. Esteen yli ei hypätä: osu siihen ja siirrä se muualle. Lyöty nappula aloittaa alusta."
+msgstr "Vie yksi nappula huipulle tarkalla heitolla. Millä tahansa heitolla pääsee ulos, ja koko heitto käytetään, eteen tai taakse. Esteen yli ei hypätä: osu siihen ja siirrä se muualle. Lyöty nappula aloittaa alusta."
 
 msgid "Bring your four men round the board into your goal. A six brings a man out and rolls again. A man that is hit starts over. The start field must be made free."
 msgstr "Kierrätä neljä nappulaasi laudan ympäri maaliin. Kuutonen tuo nappulan peliin ja antaa uuden heiton. Lyöty nappula aloittaa alusta. Lähtöruutu on vapautettava."
@@ -871,7 +871,7 @@ msgstr "Shakki"
 
 #, python-format
 msgid "Chip: %d"
-msgstr "Merkki: %d"
+msgstr "Pelimerkki: %d"
 
 #, python-format
 msgid "Chips: %d"
@@ -1976,7 +1976,7 @@ msgid "No cards left to deal"
 msgstr "Jaettavia kortteja ei ole"
 
 msgid "No chips left - OK brings you new ones"
-msgstr "Merkit loppuivat - OK tuo uusia"
+msgstr "Pelimerkit loppuivat - OK tuo uusia"
 
 msgid "No favourites yet - YELLOW adds the selected game."
 msgstr "Ei vielä suosikkeja - KELTAINEN lisää valitun pelin."
@@ -2253,7 +2253,7 @@ msgid "Oil on the road!"
 msgstr "Öljyä tiellä!"
 
 msgid "On a line a chip counts for all numbers it touches. One number pays 35 to 1, two 17, three 11, four 8, six 5, a dozen or column 2 to 1. The chips are play money."
-msgstr "Viivalla merkki koskee kaikkia numeroita, joihin se osuu. Yksi numero maksaa 35:1, kaksi 17, kolme 11, neljä 8, kuusi 5, tusina tai sarake 2:1. Pelimerkit ovat leikkirahaa."
+msgstr "Viivalla pelimerkki koskee kaikkia numeroita, joihin se osuu. Yksi numero maksaa 35:1, kaksi 17, kolme 11, neljä 8, kuusi 5, tusina tai sarake 2:1. Pelimerkit ovat leikkirahaa."
 
 msgid "One card must be left to discard"
 msgstr "Yhden kortin on jäätävä hylättäväksi"
@@ -2308,7 +2308,7 @@ msgid "Par %d"
 msgstr "Par %d"
 
 msgid "Partner"
-msgstr "Pari"
+msgstr "Kumppani"
 
 msgid "Pass"
 msgstr "Passi"
@@ -2360,7 +2360,7 @@ msgid "Place your ship of %d"
 msgstr "Aseta %d ruudun laivasi"
 
 msgid "Play hand"
-msgstr "Pelaa ilman"
+msgstr "Pelaa ilman skatia"
 
 msgid "Play the card / draw / next round"
 msgstr "Pelaa kortti / nosta / seuraava kierros"
@@ -3078,7 +3078,7 @@ msgid "The first time you need 40 points (now %d) - BLUE: take back"
 msgstr "Ensimmäisellä kerralla tarvitaan 40 pistettä (nyt %d) - SININEN: peru"
 
 msgid "The first word goes over the middle"
-msgstr "Ensimmäinen sana kulkee keskeltä"
+msgstr "Ensimmäisen sanan on kuljettava keskiruudun kautta"
 
 msgid "The game ends at"
 msgstr "Peli päättyy"
@@ -3253,7 +3253,7 @@ msgid "Total %d (par %d)"
 msgstr "Yhteensä %d (par %d)"
 
 msgid "Trumps: all obers, all unters, then hearts. The suit that is led must be followed, trumps too. The player calls an ace he does not have: its owner is the partner and stays hidden. 61 points win. Wenz: only the unters are trumps."
-msgstr "Valtit: kaikki Oberit, kaikki Unterit, sitten hertat. Maata ja valttia on tunnustettava. Pelaaja kutsuu ässän, jota hänellä ei ole: sen haltija on salainen pari. 61 pistettä voittaa. Wenz: vain Unterit ovat valttia."
+msgstr "Valtit: kaikki Oberit, kaikki Unterit, sitten hertat. Maata ja valttia on tunnustettava. Pelaaja kutsuu ässän, jota hänellä ei ole: sen haltija on salainen kumppani. 61 pistettä voittaa. Wenz: vain Unterit ovat valttia."
 
 msgid "Try the row / new game"
 msgstr "Kokeile riviä / uusi peli"
@@ -3579,7 +3579,7 @@ msgid "You win!"
 msgstr "Voitit!"
 
 msgid "You won the last race!"
-msgstr "Selvisit viimeisestä kisasta!"
+msgstr "Voitit viimeisen kisan!"
 
 msgid "You won the round!"
 msgstr "Voitit kierroksen!"
@@ -3857,7 +3857,7 @@ msgid "schwarz"
 msgstr "schwarz"
 
 msgid "size of the chip"
-msgstr "merkin arvo"
+msgstr "pelimerkin arvo"
 
 msgid "slow"
 msgstr "hidas"
@@ -3899,7 +3899,7 @@ msgid "take half of the win"
 msgstr "ota puolet voitosta"
 
 msgid "take the chips back"
-msgstr "ota merkit takaisin"
+msgstr "ota pelimerkit takaisin"
 
 msgid "take the tiles back"
 msgstr "ota laatat takaisin"
@@ -3939,4 +3939,4 @@ msgid "you %d, computer %d"
 msgstr "sinä %d, tietokone %d"
 
 msgid "you are the partner"
-msgstr "sinä olet pari"
+msgstr "sinä olet kumppani"
