@@ -14,6 +14,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_ipk import ROOT, version
 
 MAX_COMMITS = 100
+
+PRE = """**Pre-release for testing.** The version for everyone comes as %(final)s when it is tested.
+
+**Please tell us how it works:** your receiver, image (OpenViX, openATV, ...) and skin size (HD, FHD, WQHD), and what
+went well or wrong, in an [issue](https://github.com/%(repo)s/issues/new?title=%(tag)s%%3A%%20). For a game that closes
+with an error, the lines of `/tmp/enigma2_crash_*.log` or of the debug log help most.
+
+"""
 # commits of the buildbot and of merges tell nothing new
 SKIP = re.compile(r"^(PEP8|PO/POT update|chmod files|dos2unix files|Merge (branch|pull request|remote-tracking) .*)$")
 
@@ -79,7 +87,7 @@ def main():
 	text = TEXT.format(repo=repo, tag=tag, ipk=ipk, size=os.path.getsize(path) / 1e6, news=news(number), title=title, commits=done,
 		url="https://github.com/%s/releases/download/%s/%s" % (repo, tag, ipk))
 	if tag != "v" + number:
-		text = ("**Pre-release for testing.** The version for everyone comes as %s when it is tested.\n\n" % ("v" + number)) + text
+		text = (PRE % {"final": "v" + number, "repo": repo, "tag": tag}) + text
 	sys.stdout.buffer.write(text.encode("utf-8"))
 
 
