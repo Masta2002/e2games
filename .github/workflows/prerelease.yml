@@ -1,0 +1,60 @@
+# A pre-release for testing, by hand from the Actions tab on a branch other than main:
+# tests, the .ipk and a GitHub pre-release v<version>-pre<n>.  Its tag is on an empty
+# commit of its own that is never part of main, so the version of the packages that the
+# images build from main (git describe) does not change.  The release of the version
+# removes its pre-releases.
+name: Pre-release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  prerelease:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Which pre-release?
+        id: version
+        run: |
+          VERSION=$(python3 tools/build_ipk.py version)
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null; then
+            echo "v$VERSION is released already: raise the version first"; exit 1
+          fi
+          N=1
+          while git ls-remote --exit-code --tags origin "refs/tags/v$VERSION-pre$N" > /dev/null; do N=$((N + 1)); done
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION-pre$N" >> "$GITHUB_OUTPUT"
+      - name: Test and build
+        run: |
+          sudo apt-get -q update
+          sudo apt-get install -y gettext fonts-dejavu-core
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q pillow resvg-py fonttools setuptools
+          for test in tools/test_*.py tools/check_po.py; do
+            echo "== $test"
+            /tmp/venv/bin/python "$test" > /tmp/out.txt 2>&1 || { cat /tmp/out.txt; exit 1; }
+          done
+          python3 tools/build_ipk.py
+      - name: Publish pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          IPK=$(ls dist/*.ipk)
+          (cd dist && sha256sum -- *.ipk > SHA256SUMS)
+          python3 tools/release_notes.py "$GITHUB_REPOSITORY" "$IPK" "$TAG" > notes.md
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --allow-empty -q -m "Pre-release $TAG of ${GITHUB_REF_NAME}"
+          git tag "$TAG"
+          git push origin "refs/tags/$TAG"
+          gh release create "$TAG" "$IPK" dist/SHA256SUMS --prerelease --title "E2games $VERSION (test $TAG)" --notes-file notes.md --verify-tag
