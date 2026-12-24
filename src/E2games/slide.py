@@ -82,8 +82,7 @@ class E2Slide(Drawing, Screen, HelpableScreen):
 			_("OK: new game when solved"),
 			_("EXIT: back to menu"),
 			"",
-			_("Put the tiles in order: 1 at the top left,"),
-			_("the empty square at the bottom right."))))
+			_("Put the tiles in order: 1 at the top left, the empty square at the bottom right."))))
 		keyLabels(self, self.colorKeys)
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {

@@ -133,8 +133,7 @@ class E2Minigolf(AimKeys, Drawing, Screen, HelpableScreen):
 			_("OK: power meter, OK again: putt"),
 			_("EXIT: back to menu"),
 			"",
-			_("18 holes. Water costs a stroke;"),
-			_("a hole ends at 7 strokes."))))
+			_("18 holes. Water costs a stroke; a hole ends at 7 strokes."))))
 		keyLabels(self, self.colorKeys)
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {

@@ -303,8 +303,8 @@ msgstr "1/4 Var du står: VÄNSTER / HÖGER, sedan OK"
 msgid "100 coins: an extra balloon."
 msgstr "100 mynt: en extra ballong."
 
-msgid "18 holes. Water costs a stroke;"
-msgstr "18 hål. Vatten kostar ett slag;"
+msgid "18 holes. Water costs a stroke; a hole ends at 7 strokes."
+msgstr "18 hål. Vatten kostar ett slag; ett hål slutar efter 7 slag."
 
 msgid "2/4 Direction: LEFT / RIGHT, then OK"
 msgstr "2/4 Riktning: VÄNSTER / HÖGER, sedan OK"
@@ -361,9 +361,6 @@ msgstr "Oavgjort - inga poäng"
 
 msgid "A tie!"
 msgstr "Oavgjort!"
-
-msgid "A tile is free when nothing lies"
-msgstr "En bricka är fri när inget ligger"
 
 msgid "A wall in the way"
 msgstr "En vägg i vägen"
@@ -482,8 +479,8 @@ msgstr "Rustning"
 msgid "Arrow Escape"
 msgstr "Pilflykt"
 
-msgid "Arrows (hold down): move your"
-msgstr "Pilar (håll nere): flytta din"
+msgid "Arrows (hold down): move your red paddle, also on a slant"
+msgstr "Pilar (håll nere): flytta din röda klubba, även snett"
 
 #, python-format
 msgid "Arrows left: %d"
@@ -957,8 +954,8 @@ msgstr "Mynt: %d / %d"
 msgid "Collect enough gems to open the exit, then get out before the time runs out. Falling rocks and gems are dangerous. Fireflies and butterflies explode when they touch you; butterflies turn into gems."
 msgstr "Samla tillräckligt med ädelstenar för att öppna utgången och ta dig ut innan tiden tar slut. Fallande stenar och ädelstenar är farliga. Eldflugor och fjärilar exploderar när de rör vid dig; fjärilar blir ädelstenar."
 
-msgid "Collect the coins and keep"
-msgstr "Samla mynten och håll dig"
+msgid "Collect the coins and keep clear of everything in the way."
+msgstr "Samla mynten och håll dig undan allt som är i vägen."
 
 msgid "Colour by number"
 msgstr "Färg med siffra"
@@ -1488,8 +1485,8 @@ msgstr "Historia"
 msgid "Hit the other tank. Mind the wind! Three rounds won make the match."
 msgstr "Träffa den andra stridsvagnen. Tänk på vinden! Tre vunna rundor vinner matchen."
 
-msgid "Hit the puck into the computer's"
-msgstr "Slå pucken in i datorns"
+msgid "Hit the puck into the computer's goal on the right. The first to seven goals wins."
+msgstr "Slå pucken i datorns mål till höger. Den som först når sju mål vinner."
 
 #, python-format
 msgid "Hits in a row: %d"
@@ -1753,8 +1750,8 @@ msgstr "Rader"
 msgid "Lines joined: %d / %d"
 msgstr "Förenade linjer: %d / %d"
 
-msgid "Lines may not cross, and every"
-msgstr "Linjerna får inte korsas, och varje"
+msgid "Lines may not cross, and every square must be filled."
+msgstr "Linjerna får inte korsas, och varje ruta måste fyllas."
 
 msgid "Little Wanderers"
 msgstr "Små vandrare"
@@ -2060,8 +2057,8 @@ msgstr "OK / UPP: skjut (håll för att fortsätta skjuta)"
 msgid "OK held down: burner, rise"
 msgstr "OK nere: brännare, stig"
 
-msgid "OK on a dot: start a line,"
-msgstr "OK på en prick: börja en linje,"
+msgid "OK on a dot: start a line, arrows draw it, OK stops drawing"
+msgstr "OK på en prick: börja en linje, pilarna ritar, OK slutar rita"
 
 msgid "OK on a line: go on from there"
 msgstr "OK på en linje: fortsätt därifrån"
@@ -2560,8 +2557,8 @@ msgstr "Lägg ner stapeln / starta"
 msgid "Put the stacks on empty places. Stacks side by side with the same colour on top slide together, and ten tiles of one colour on top are cleared. Clear enough tiles before the board is full."
 msgstr "Lägg staplarna på tomma platser. Staplar bredvid varandra med samma färg överst glider ihop, och tio brickor av en färg överst försvinner. Rensa tillräckligt många brickor innan brädet är fullt."
 
-msgid "Put the tiles in order: 1 at the top left,"
-msgstr "Ordna brickorna: 1 uppe till vänster,"
+msgid "Put the tiles in order: 1 at the top left, the empty square at the bottom right."
+msgstr "Ordna brickorna: 1 uppe till vänster, den tomma rutan nere till höger."
 
 msgid "Puzzle"
 msgstr "Pussel"
@@ -2796,8 +2793,8 @@ msgstr "Granat: %s"
 msgid "Ships afloat: %d"
 msgstr "Skepp kvar: %d"
 
-msgid "Ships may not touch each other,"
-msgstr "Skeppen får inte röra varandra,"
+msgid "Ships may not touch each other, not even at the corners."
+msgstr "Skeppen får inte röra varandra, inte ens i hörnen."
 
 #, python-format
 msgid "Ships to place: %s"
@@ -3013,8 +3010,8 @@ msgstr "Ta bort en linje"
 msgid "Take away groups of equal stones. The bigger the group, the more points: 2 stones bring 2, 10 stones 90. An empty board brings 1000 more."
 msgstr "Ta bort grupper av lika stenar. Ju större grupp, desto fler poäng: 2 stenar ger 2, 10 stenar 90. Ett tomt bräde ger 1000 till."
 
-msgid "Take away pairs of free tiles."
-msgstr "Ta bort par av fria brickor."
+msgid "Take away pairs of free tiles. A tile is free when nothing lies on it and its left or right side is open. Any two flowers match, and any two seasons."
+msgstr "Ta bort par av fria brickor. En bricka är fri när inget ligger på den och dess vänstra eller högra sida är öppen. Alla blommor passar ihop, och alla årstider passar ihop."
 
 msgid "Take back a move"
 msgstr "Ta tillbaka ett drag"
@@ -3141,8 +3138,8 @@ msgstr "Brickorna som är kvar kan inte tas bort."
 msgid "The time is over"
 msgstr "Tiden är slut"
 
-msgid "The water round a sunk ship"
-msgstr "Vattnet runt ett sänkt skepp"
+msgid "The water round a sunk ship is marked for you."
+msgstr "Vattnet runt ett sänkt skepp markeras åt dig."
 
 msgid "The word must touch the others"
 msgstr "Ordet måste röra de andra"
@@ -3644,17 +3641,8 @@ msgstr "Noll"
 msgid "Zigzag"
 msgstr "Sicksack"
 
-msgid "a hole ends at 7 strokes."
-msgstr "ett hål slutar efter 7 slag."
-
 msgid "all at home"
 msgstr "alla hemma"
-
-msgid "and any two seasons."
-msgstr "och alla årstider passar ihop."
-
-msgid "arrows draw it, OK stops drawing"
-msgstr "pilarna ritar, OK slutar rita"
 
 msgid "balloon picture"
 msgstr "ballongbild"
@@ -3677,9 +3665,6 @@ msgstr "byt brickor / passa"
 
 msgid "choose a race"
 msgstr "välj ett lopp"
-
-msgid "clear of everything in the way."
-msgstr "undan allt som är i vägen."
 
 msgid "colours can repeat"
 msgstr "färger kan upprepas"
@@ -3720,9 +3705,6 @@ msgstr "framåtskruv"
 msgid "game speed"
 msgstr "spelets fart"
 
-msgid "goal on the right. The first to"
-msgstr "mål till höger. Den som först"
-
 msgid "green"
 msgstr "grön"
 
@@ -3749,12 +3731,6 @@ msgstr "träff!"
 
 msgid "hold automatically on / off"
 msgstr "behåll automatiskt på / av"
-
-msgid "is marked for you."
-msgstr "markeras åt dig."
-
-msgid "is open. Any two flowers match,"
-msgstr "är öppen. Alla blommor passar ihop,"
 
 msgid "lake picture"
 msgstr "sjöbild"
@@ -3810,9 +3786,6 @@ msgstr "normal"
 msgid "normal or big shell"
 msgstr "vanlig eller stor granat"
 
-msgid "not even at the corners."
-msgstr "inte ens i hörnen."
-
 msgid "number of colours (new game)"
 msgstr "antal färger (nytt spel)"
 
@@ -3824,9 +3797,6 @@ msgstr "av"
 
 msgid "on"
 msgstr "på"
-
-msgid "on it and its left or right side"
-msgstr "på den och dess vänstra eller högra sida"
 
 msgid "one man out"
 msgstr "en pjäs ute"
@@ -3871,9 +3841,6 @@ msgstr "röd"
 msgid "red or blue (new game)"
 msgstr "röd eller blå (nytt spel)"
 
-msgid "red paddle, also on a slant"
-msgstr "röda klubba, även snett"
-
 msgid "right"
 msgstr "höger"
 
@@ -3888,9 +3855,6 @@ msgstr "schneider"
 
 msgid "schwarz"
 msgstr "schwarz"
-
-msgid "seven goals wins."
-msgstr "till sju mål vinner."
 
 msgid "size of the chip"
 msgstr "markens värde"
@@ -3909,9 +3873,6 @@ msgstr "snurra hjulet"
 
 msgid "split a pair"
 msgstr "dela ett par"
-
-msgid "square must be filled."
-msgstr "ruta måste fyllas."
 
 msgid "stand"
 msgstr "stanna"
@@ -3942,9 +3903,6 @@ msgstr "ta tillbaka markerna"
 
 msgid "take the tiles back"
 msgstr "ta tillbaka brickorna"
-
-msgid "the empty square at the bottom right."
-msgstr "den tomma rutan nere till höger."
 
 msgid "the last trick"
 msgstr "sista sticket"

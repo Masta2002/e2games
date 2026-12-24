@@ -26,6 +26,7 @@ Translations:
 
 - Greek: new translation by giorbak, also of the quiz questions; the texts of the new games follow it
 - Italian, Portuguese, Spanish and Finnish speak to the player in the informal way everywhere, as German and Swedish do
+- Descriptions that were cut into single lines are whole sentences now (Mahjong, Air Hockey, Balloon Flight, Connect Dots, Minigolf, Sea Battle, Sliding Puzzle)
 - The score list of the dominoes has room for four players
 
 ## 0.9.000

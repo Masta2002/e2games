@@ -304,8 +304,8 @@ msgstr "1/4 Dove ti trovi: SINISTRA/DESTRA, poi OK"
 msgid "100 coins: an extra balloon."
 msgstr "100 monete: un palloncino in più."
 
-msgid "18 holes. Water costs a stroke;"
-msgstr "18 buche. L'acqua costa un colpo;"
+msgid "18 holes. Water costs a stroke; a hole ends at 7 strokes."
+msgstr "18 buche. L'acqua costa un colpo; una buca termina a 7 colpi."
 
 msgid "2/4 Direction: LEFT / RIGHT, then OK"
 msgstr "2/4 Direzione: SINISTRA/DESTRA, quindi OK"
@@ -362,9 +362,6 @@ msgstr "Pareggio - nessun punto"
 
 msgid "A tie!"
 msgstr "Un pareggio!"
-
-msgid "A tile is free when nothing lies"
-msgstr "Una tessera è libera quando non c'è nulla che giace"
 
 msgid "A wall in the way"
 msgstr "Un muro sulla strada"
@@ -483,8 +480,8 @@ msgstr "Armatura"
 msgid "Arrow Escape"
 msgstr "Fuga di frecce"
 
-msgid "Arrows (hold down): move your"
-msgstr "Frecce (tieni premute): muovi il tuo"
+msgid "Arrows (hold down): move your red paddle, also on a slant"
+msgstr "Frecce (tieni premute): muovi la tua racchetta rossa, anche in diagonale"
 
 #, python-format
 msgid "Arrows left: %d"
@@ -958,8 +955,8 @@ msgstr "Monete: %d / %d"
 msgid "Collect enough gems to open the exit, then get out before the time runs out. Falling rocks and gems are dangerous. Fireflies and butterflies explode when they touch you; butterflies turn into gems."
 msgstr "Raccogli abbastanza gemme per aprire l'uscita, quindi esci prima che scada il tempo. Le rocce e le gemme che cadono sono pericolose. Le lucciole e le farfalle esplodono quando ti toccano; le farfalle si trasformano in gemme."
 
-msgid "Collect the coins and keep"
-msgstr "Raccogli le monete e conservale"
+msgid "Collect the coins and keep clear of everything in the way."
+msgstr "Raccogli le monete ed evita tutto ciò che ti ostacola."
 
 msgid "Colour by number"
 msgstr "Colore con il numero"
@@ -1489,8 +1486,8 @@ msgstr "Storia"
 msgid "Hit the other tank. Mind the wind! Three rounds won make the match."
 msgstr "Colpisci l'altro carro armato. Attento al vento! Tre round vinti danno la partita."
 
-msgid "Hit the puck into the computer's"
-msgstr "Colpisci il disco nel computer"
+msgid "Hit the puck into the computer's goal on the right. The first to seven goals wins."
+msgstr "Manda il disco nella porta del computer, a destra. Vince chi arriva per primo a sette gol."
 
 #, python-format
 msgid "Hits in a row: %d"
@@ -1754,8 +1751,8 @@ msgstr "Linee"
 msgid "Lines joined: %d / %d"
 msgstr "Linee unite: %d / %d"
 
-msgid "Lines may not cross, and every"
-msgstr "Le linee potrebbero non incrociarsi, e ogni"
+msgid "Lines may not cross, and every square must be filled."
+msgstr "Le linee non possono incrociarsi e ogni casella deve essere riempita."
 
 msgid "Little Wanderers"
 msgstr "Piccoli viandanti"
@@ -2061,8 +2058,8 @@ msgstr "OK / SU: spara (tieni premuto per continuare a scattare)"
 msgid "OK held down: burner, rise"
 msgstr "OK tenuto premuto: bruciatore, alzata"
 
-msgid "OK on a dot: start a line,"
-msgstr "OK su un punto: inizia una riga,"
+msgid "OK on a dot: start a line, arrows draw it, OK stops drawing"
+msgstr "OK su un punto: inizia una linea, le frecce la disegnano, OK la termina"
 
 msgid "OK on a line: go on from there"
 msgstr "OK su una riga: prosegui da lì"
@@ -2561,8 +2558,8 @@ msgstr "Posa la pila / inizia"
 msgid "Put the stacks on empty places. Stacks side by side with the same colour on top slide together, and ten tiles of one colour on top are cleared. Clear enough tiles before the board is full."
 msgstr "Posa le pile nei posti vuoti. Le pile vicine con lo stesso colore in cima si uniscono, e dieci tessere di un colore in cima vengono eliminate. Elimina abbastanza tessere prima che il tabellone sia pieno."
 
-msgid "Put the tiles in order: 1 at the top left,"
-msgstr "Metti in ordine le tessere: 1 in alto a sinistra,"
+msgid "Put the tiles in order: 1 at the top left, the empty square at the bottom right."
+msgstr "Metti in ordine le tessere: 1 in alto a sinistra, la casella vuota in basso a destra."
 
 msgid "Puzzle"
 msgstr "Rompicapi"
@@ -2797,8 +2794,8 @@ msgstr "Proiettile: %s"
 msgid "Ships afloat: %d"
 msgstr "Navi a galla: %d"
 
-msgid "Ships may not touch each other,"
-msgstr "Le navi non possono toccarsi tra loro,"
+msgid "Ships may not touch each other, not even at the corners."
+msgstr "Le navi non possono toccarsi tra loro, nemmeno agli angoli."
 
 #, python-format
 msgid "Ships to place: %s"
@@ -3014,8 +3011,8 @@ msgstr "Togli una riga"
 msgid "Take away groups of equal stones. The bigger the group, the more points: 2 stones bring 2, 10 stones 90. An empty board brings 1000 more."
 msgstr "Togli gruppi di pietre uguali. Più grande il gruppo, più punti: 2 pietre danno 2, 10 pietre 90. Un tavolo vuoto dà 1000 in più."
 
-msgid "Take away pairs of free tiles."
-msgstr "Togli le coppie di tessere gratuite."
+msgid "Take away pairs of free tiles. A tile is free when nothing lies on it and its left or right side is open. Any two flowers match, and any two seasons."
+msgstr "Togli le coppie di tessere libere. Una tessera è libera quando non ha nulla sopra e il suo lato sinistro o destro è aperto. Due fiori qualsiasi formano una coppia, e così due stagioni qualsiasi."
 
 msgid "Take back a move"
 msgstr "Riprendi una mossa"
@@ -3142,8 +3139,8 @@ msgstr "Le tessere rimaste non possono essere rimosse."
 msgid "The time is over"
 msgstr "Il tempo è scaduto"
 
-msgid "The water round a sunk ship"
-msgstr "L'acqua attorno ad una nave affondata"
+msgid "The water round a sunk ship is marked for you."
+msgstr "L'acqua attorno a una nave affondata viene segnata per te."
 
 msgid "The word must touch the others"
 msgstr "La parola deve toccare le altre"
@@ -3645,17 +3642,8 @@ msgstr "Zero"
 msgid "Zigzag"
 msgstr "Zigzag"
 
-msgid "a hole ends at 7 strokes."
-msgstr "una buca termina a 7 colpi."
-
 msgid "all at home"
 msgstr "tutte a casa"
-
-msgid "and any two seasons."
-msgstr "e due stagioni qualsiasi."
-
-msgid "arrows draw it, OK stops drawing"
-msgstr "le frecce lo disegnano, OK interrompe il disegno"
 
 msgid "balloon picture"
 msgstr "immagine del palloncino"
@@ -3678,9 +3666,6 @@ msgstr "cambia tessere / passa"
 
 msgid "choose a race"
 msgstr "scegli una gara"
-
-msgid "clear of everything in the way."
-msgstr "libero da tutto ciò che ostacola."
 
 msgid "colours can repeat"
 msgstr "i colori possono ripetersi"
@@ -3721,9 +3706,6 @@ msgstr "seguire"
 msgid "game speed"
 msgstr "velocità di gioco"
 
-msgid "goal on the right. The first to"
-msgstr "obiettivo a destra. Il primo a"
-
 msgid "green"
 msgstr "verde"
 
@@ -3750,12 +3732,6 @@ msgstr "colpo!"
 
 msgid "hold automatically on / off"
 msgstr "tieni automaticamente sì / no"
-
-msgid "is marked for you."
-msgstr "è segnato per te."
-
-msgid "is open. Any two flowers match,"
-msgstr "è aperto. Due fiori qualsiasi corrispondono,"
 
 msgid "lake picture"
 msgstr "foto del lago"
@@ -3811,9 +3787,6 @@ msgstr "normale"
 msgid "normal or big shell"
 msgstr "proiettile normale o grande"
 
-msgid "not even at the corners."
-msgstr "nemmeno agli angoli."
-
 msgid "number of colours (new game)"
 msgstr "numero di colori (nuova partita)"
 
@@ -3825,9 +3798,6 @@ msgstr "no"
 
 msgid "on"
 msgstr "sì"
-
-msgid "on it and its left or right side"
-msgstr "su di esso e sul suo lato sinistro o destro"
 
 msgid "one man out"
 msgstr "una pedina fuori"
@@ -3872,9 +3842,6 @@ msgstr "rosso"
 msgid "red or blue (new game)"
 msgstr "rosso o blu (nuova partita)"
 
-msgid "red paddle, also on a slant"
-msgstr "pagaia rossa, anch'essa inclinata"
-
 msgid "right"
 msgstr "Giusto"
 
@@ -3889,9 +3856,6 @@ msgstr "schneider"
 
 msgid "schwarz"
 msgstr "schwarz"
-
-msgid "seven goals wins."
-msgstr "sette gol vinti."
 
 msgid "size of the chip"
 msgstr "valore della fiche"
@@ -3910,9 +3874,6 @@ msgstr "gira la ruota"
 
 msgid "split a pair"
 msgstr "dividi una coppia"
-
-msgid "square must be filled."
-msgstr "il quadrato deve essere riempito."
 
 msgid "stand"
 msgstr "stai"
@@ -3943,9 +3904,6 @@ msgstr "riprendi le fiche"
 
 msgid "take the tiles back"
 msgstr "riprendi le tessere"
-
-msgid "the empty square at the bottom right."
-msgstr "il quadrato vuoto in basso a destra."
 
 msgid "the last trick"
 msgstr "l'ultima presa"

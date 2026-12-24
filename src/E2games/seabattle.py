@@ -102,11 +102,9 @@ class E2SeaBattle(Drawing, Screen, HelpableScreen):
 			_("OK: put the ship down / fire"),
 			_("EXIT: back to menu"),
 			"",
-			_("Ships may not touch each other,"),
-			_("not even at the corners."),
+			_("Ships may not touch each other, not even at the corners."),
 			_("A hit gives another shot."),
-			_("The water round a sunk ship"),
-			_("is marked for you."))))
+			_("The water round a sunk ship is marked for you."))))
 		keyLabels(self, self.colorKeys)
 		self["message"] = Label("")
 

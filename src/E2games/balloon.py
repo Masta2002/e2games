@@ -131,8 +131,7 @@ class E2Balloon(Drawing, Screen, HelpableScreen):
 			_("LEFT / RIGHT: start level"),
 			_("EXIT: back to menu"),
 			"",
-			_("Collect the coins and keep"),
-			_("clear of everything in the way."),
+			_("Collect the coins and keep clear of everything in the way."),
 			_("100 coins: an extra balloon."))))
 		keyLabels(self, self.colorKeys)
 

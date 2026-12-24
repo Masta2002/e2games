@@ -303,8 +303,8 @@ msgstr "1/4 Heittopaikka: VASEN / OIKEA, sitten OK"
 msgid "100 coins: an extra balloon."
 msgstr "100 kolikkoa: lisäpallo."
 
-msgid "18 holes. Water costs a stroke;"
-msgstr "18 väylää. Vesi: +1 lyönti;"
+msgid "18 holes. Water costs a stroke; a hole ends at 7 strokes."
+msgstr "18 väylää. Vesi: +1 lyönti; väylä päättyy 7 lyöntiin."
 
 msgid "2/4 Direction: LEFT / RIGHT, then OK"
 msgstr "2/4 Suunta: VASEN / OIKEA, sitten OK"
@@ -361,9 +361,6 @@ msgstr "Tasapeli - ei pisteitä"
 
 msgid "A tie!"
 msgstr "Tasapeli!"
-
-msgid "A tile is free when nothing lies"
-msgstr "Laatta on vapaa, jos sen päällä"
 
 msgid "A wall in the way"
 msgstr "Seinä tiellä"
@@ -482,8 +479,8 @@ msgstr "Haarniska"
 msgid "Arrow Escape"
 msgstr "Nuolipako"
 
-msgid "Arrows (hold down): move your"
-msgstr "Nuolet (pidä pohjassa): liikuta"
+msgid "Arrows (hold down): move your red paddle, also on a slant"
+msgstr "Nuolet (pidä pohjassa): liikuta punaista mailaa, myös vinottain"
 
 #, python-format
 msgid "Arrows left: %d"
@@ -957,8 +954,8 @@ msgstr "Kolikot: %d / %d"
 msgid "Collect enough gems to open the exit, then get out before the time runs out. Falling rocks and gems are dangerous. Fireflies and butterflies explode when they touch you; butterflies turn into gems."
 msgstr "Kerää tarpeeksi timantteja, niin uloskäynti aukeaa, ja pääse ulos ennen kuin aika loppuu. Putoavat kivet ja timantit ovat vaarallisia. Tulikärpäset ja perhoset räjähtävät koskettaessaan sinua; perhoset muuttuvat timanteiksi."
 
-msgid "Collect the coins and keep"
-msgstr "Kerää kolikot ja väistä"
+msgid "Collect the coins and keep clear of everything in the way."
+msgstr "Kerää kolikot ja väistä kaikki esteet."
 
 msgid "Colour by number"
 msgstr "Väri numerolla"
@@ -1488,8 +1485,8 @@ msgstr "Historia"
 msgid "Hit the other tank. Mind the wind! Three rounds won make the match."
 msgstr "Osu toiseen panssarivaunuun. Huomioi tuuli! Kolme voitettua erää voittaa ottelun."
 
-msgid "Hit the puck into the computer's"
-msgstr "Lyö kiekko oikealla olevaan"
+msgid "Hit the puck into the computer's goal on the right. The first to seven goals wins."
+msgstr "Lyö kiekko oikealla olevaan tietokoneen maaliin. Seitsemään maaliin ensin päässyt voittaa."
 
 #, python-format
 msgid "Hits in a row: %d"
@@ -1753,8 +1750,8 @@ msgstr "Rivit"
 msgid "Lines joined: %d / %d"
 msgstr "Viivoja yhdistetty: %d / %d"
 
-msgid "Lines may not cross, and every"
-msgstr "Viivat eivät saa risteytyä, ja"
+msgid "Lines may not cross, and every square must be filled."
+msgstr "Viivat eivät saa risteytyä, ja jokainen ruutu on täytettävä."
 
 msgid "Little Wanderers"
 msgstr "Pikkuvaeltajat"
@@ -2060,8 +2057,8 @@ msgstr "OK / YLÖS: ammu (pohjassa pitäen ampuu jatkuvasti)"
 msgid "OK held down: burner, rise"
 msgstr "OK pohjassa: poltin, nouse"
 
-msgid "OK on a dot: start a line,"
-msgstr "OK pisteessä: aloita viiva,"
+msgid "OK on a dot: start a line, arrows draw it, OK stops drawing"
+msgstr "OK pisteessä: aloita viiva, nuolet piirtävät, OK lopettaa"
 
 msgid "OK on a line: go on from there"
 msgstr "OK viivalla: jatka siitä"
@@ -2560,8 +2557,8 @@ msgstr "Laske pino / aloita"
 msgid "Put the stacks on empty places. Stacks side by side with the same colour on top slide together, and ten tiles of one colour on top are cleared. Clear enough tiles before the board is full."
 msgstr "Laske pinot tyhjiin paikkoihin. Vierekkäiset pinot, joiden päällä on sama väri, liukuvat yhteen, ja kymmenen samanväristä laattaa päällimmäisenä poistuu. Poista tarpeeksi laattoja ennen kuin lauta täyttyy."
 
-msgid "Put the tiles in order: 1 at the top left,"
-msgstr "Järjestä laatat: 1 vasempaan yläkulmaan,"
+msgid "Put the tiles in order: 1 at the top left, the empty square at the bottom right."
+msgstr "Järjestä laatat: 1 vasempaan yläkulmaan, tyhjä ruutu oikeaan alakulmaan."
 
 msgid "Puzzle"
 msgstr "Pulmat"
@@ -2796,8 +2793,8 @@ msgstr "Ammus: %s"
 msgid "Ships afloat: %d"
 msgstr "Laivoja pinnalla: %d"
 
-msgid "Ships may not touch each other,"
-msgstr "Laivat eivät saa koskea toisiaan,"
+msgid "Ships may not touch each other, not even at the corners."
+msgstr "Laivat eivät saa koskea toisiaan, eivät edes kulmittain."
 
 #, python-format
 msgid "Ships to place: %s"
@@ -3013,8 +3010,8 @@ msgstr "Poista viiva"
 msgid "Take away groups of equal stones. The bigger the group, the more points: 2 stones bring 2, 10 stones 90. An empty board brings 1000 more."
 msgstr "Poista samanlaisten kivien ryhmiä. Mitä suurempi ryhmä, sitä enemmän pisteitä: 2 kiveä tuo 2, 10 kiveä 90. Tyhjä lauta tuo 1000 lisää."
 
-msgid "Take away pairs of free tiles."
-msgstr "Poista vapaita laattapareja."
+msgid "Take away pairs of free tiles. A tile is free when nothing lies on it and its left or right side is open. Any two flowers match, and any two seasons."
+msgstr "Poista vapaita laattapareja. Laatta on vapaa, jos sen päällä ei ole mitään ja sen vasen tai oikea reuna on auki. Kukat käyvät pareiksi keskenään, samoin vuodenajat."
 
 msgid "Take back a move"
 msgstr "Peru siirto"
@@ -3141,8 +3138,8 @@ msgstr "Jäljellä olevia laattoja ei voi poistaa."
 msgid "The time is over"
 msgstr "Aika loppui"
 
-msgid "The water round a sunk ship"
-msgstr "Upotetun laivan ympärillä oleva"
+msgid "The water round a sunk ship is marked for you."
+msgstr "Upotetun laivan ympärillä oleva vesi merkitään valmiiksi."
 
 msgid "The word must touch the others"
 msgstr "Sanan on kosketettava muita"
@@ -3644,17 +3641,8 @@ msgstr "Nolla"
 msgid "Zigzag"
 msgstr "Siksak"
 
-msgid "a hole ends at 7 strokes."
-msgstr "väylä päättyy 7 lyöntiin."
-
 msgid "all at home"
 msgstr "kaikki kotona"
-
-msgid "and any two seasons."
-msgstr "vuodenajat käyvät keskenään pareiksi."
-
-msgid "arrows draw it, OK stops drawing"
-msgstr "nuolet piirtävät, OK lopettaa"
 
 msgid "balloon picture"
 msgstr "kuumailmapallokuva"
@@ -3677,9 +3665,6 @@ msgstr "vaihda laattoja / passi"
 
 msgid "choose a race"
 msgstr "valitse kisa"
-
-msgid "clear of everything in the way."
-msgstr "kaikki esteet."
 
 msgid "colours can repeat"
 msgstr "värit voivat toistua"
@@ -3720,9 +3705,6 @@ msgstr "seuraava"
 msgid "game speed"
 msgstr "pelin nopeus"
 
-msgid "goal on the right. The first to"
-msgstr "tietokoneen maaliin. Seitsemään"
-
 msgid "green"
 msgstr "vihreä"
 
@@ -3749,12 +3731,6 @@ msgstr "osui!"
 
 msgid "hold automatically on / off"
 msgstr "automaattinen pito päälle / pois"
-
-msgid "is marked for you."
-msgstr "vesi merkitään valmiiksi."
-
-msgid "is open. Any two flowers match,"
-msgstr "oikea reuna on auki. Kukat ja"
 
 msgid "lake picture"
 msgstr "järvikuva"
@@ -3810,9 +3786,6 @@ msgstr "normaali"
 msgid "normal or big shell"
 msgstr "tavallinen tai iso ammus"
 
-msgid "not even at the corners."
-msgstr "eivät edes kulmittain."
-
 msgid "number of colours (new game)"
 msgstr "värien määrä (uusi peli)"
 
@@ -3824,9 +3797,6 @@ msgstr "pois"
 
 msgid "on"
 msgstr "päällä"
-
-msgid "on it and its left or right side"
-msgstr "ei ole mitään ja sen vasen tai"
 
 msgid "one man out"
 msgstr "yksi nappula ulkona"
@@ -3871,9 +3841,6 @@ msgstr "punainen"
 msgid "red or blue (new game)"
 msgstr "punainen tai sininen (uusi peli)"
 
-msgid "red paddle, also on a slant"
-msgstr "punaista mailaa, myös vinottain"
-
 msgid "right"
 msgstr "oikea"
 
@@ -3888,9 +3855,6 @@ msgstr "schneider"
 
 msgid "schwarz"
 msgstr "schwarz"
-
-msgid "seven goals wins."
-msgstr "maaliin ensin päässyt voittaa."
 
 msgid "size of the chip"
 msgstr "merkin arvo"
@@ -3909,9 +3873,6 @@ msgstr "pyöritä pyörää"
 
 msgid "split a pair"
 msgstr "jaa pari"
-
-msgid "square must be filled."
-msgstr "jokainen ruutu on täytettävä."
 
 msgid "stand"
 msgstr "jää"
@@ -3942,9 +3903,6 @@ msgstr "ota merkit takaisin"
 
 msgid "take the tiles back"
 msgstr "ota laatat takaisin"
-
-msgid "the empty square at the bottom right."
-msgstr "tyhjä ruutu oikeaan alakulmaan."
 
 msgid "the last trick"
 msgstr "viimeinen tikki"

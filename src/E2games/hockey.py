@@ -84,14 +84,11 @@ class E2Hockey(Drawing, Screen, HelpableScreen):
 		self["title"].setText(_("Air Hockey"))
 		self["helpCaption"].setText(_("Controls"))
 		self["help"] = Label("\n".join((
-			_("Arrows (hold down): move your"),
-			_("red paddle, also on a slant"),
+			_("Arrows (hold down): move your red paddle, also on a slant"),
 			_("OK: start / go on"),
 			_("EXIT: back to menu"),
 			"",
-			_("Hit the puck into the computer's"),
-			_("goal on the right. The first to"),
-			_("seven goals wins."))))
+			_("Hit the puck into the computer's goal on the right. The first to seven goals wins."))))
 		keyLabels(self, self.colorKeys)
 
 		self["actions"] = HelpableActionMap(self, "OkCancelActions", {

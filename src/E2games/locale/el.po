@@ -304,8 +304,8 @@ msgstr "1/4 Θέση παίκτη: ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ και μετά O
 msgid "100 coins: an extra balloon."
 msgstr "100 νομίσματα: Ένα επιπλέον αερόστατο."
 
-msgid "18 holes. Water costs a stroke;"
-msgstr "18 τρύπες. Το νερό προσθέτει μία ποινή χτυπήματος."
+msgid "18 holes. Water costs a stroke; a hole ends at 7 strokes."
+msgstr "18 τρύπες. Το νερό προσθέτει μία ποινή χτυπήματος. Η προσπάθεια σε κάθε τρύπα τελειώνει στα 7 χτυπήματα."
 
 msgid "2/4 Direction: LEFT / RIGHT, then OK"
 msgstr "2/4 Κατεύθυνση: ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ και μετά OK"
@@ -346,7 +346,7 @@ msgid "A joker can only be the last card"
 msgstr "Ο τζόκερ ρίχνεται μόνο τελευταίος"
 
 msgid "A mill! Take a man away"
-msgstr "Ντάμα! Αφαιρέστε ένα πούλι"
+msgstr "Τρίλιζα! Αφαιρέστε ένα πούλι"
 
 msgid "A new puzzle"
 msgstr "Νέος γρίφος"
@@ -362,9 +362,6 @@ msgstr "Ισοπαλία - Κανένας πόντος"
 
 msgid "A tie!"
 msgstr "Ισοπαλία!"
-
-msgid "A tile is free when nothing lies"
-msgstr "Ένα πλακίδιο είναι ελεύθερο όταν δεν"
 
 msgid "A wall in the way"
 msgstr "Ένας τοίχος εμποδίζει τον δρόμο"
@@ -483,8 +480,8 @@ msgstr "Πανοπλία"
 msgid "Arrow Escape"
 msgstr "Διαφυγή βελών"
 
-msgid "Arrows (hold down): move your"
-msgstr "Βέλη (πατημένα): Μετακινήστε τα δικά σας"
+msgid "Arrows (hold down): move your red paddle, also on a slant"
+msgstr "Βέλη (πατημένα): Κίνηση της κόκκινης ρακέτας σας, επίσης διαγώνια"
 
 #, python-format
 msgid "Arrows left: %d"
@@ -958,8 +955,8 @@ msgstr "Νομίσματα: %d/%d"
 msgid "Collect enough gems to open the exit, then get out before the time runs out. Falling rocks and gems are dangerous. Fireflies and butterflies explode when they touch you; butterflies turn into gems."
 msgstr "Συλλέξτε αρκετούς πολύτιμους λίθους για να ανοίξετε την έξοδο και βγείτε πριν τελειώσει ο χρόνος. Οι πέτρες και οι πολύτιμοι λίθοι που πέφτουν είναι επικίνδυνοι. Οι πυγολαμπίδες και οι πεταλούδες εκρήγνυνται όταν σας αγγίξουν, ενώ οι πεταλούδες μετατρέπονται σε πολύτιμους λίθους."
 
-msgid "Collect the coins and keep"
-msgstr "Μαζέψτε τα νομίσματα και αποφύγετε"
+msgid "Collect the coins and keep clear of everything in the way."
+msgstr "Μαζέψτε τα νομίσματα και αποφύγετε όλα τα εμπόδια στον δρόμο σας."
 
 msgid "Colour by number"
 msgstr "Χρώμα με αριθμό"
@@ -1489,8 +1486,8 @@ msgstr "Ιστορία"
 msgid "Hit the other tank. Mind the wind! Three rounds won make the match."
 msgstr "Πετύχετε το αντίπαλο άρμα. Προσέξτε τον άνεμο! Τρεις κερδισμένοι γύροι εξασφαλίζουν τη νίκη στον αγώνα."
 
-msgid "Hit the puck into the computer's"
-msgstr "Χτυπήστε το πακ στο τέρμα του"
+msgid "Hit the puck into the computer's goal on the right. The first to seven goals wins."
+msgstr "Χτυπήστε το πακ στο τέρμα του υπολογιστή στα δεξιά. Κερδίζει όποιος φτάσει πρώτος στα επτά γκολ."
 
 #, python-format
 msgid "Hits in a row: %d"
@@ -1754,8 +1751,8 @@ msgstr "Γραμμές"
 msgid "Lines joined: %d / %d"
 msgstr "Ενωμένες γραμμές: %d/%d"
 
-msgid "Lines may not cross, and every"
-msgstr "Οι γραμμές δεν πρέπει να τέμνονται και"
+msgid "Lines may not cross, and every square must be filled."
+msgstr "Οι γραμμές δεν πρέπει να τέμνονται και όλα τα τετράγωνα πρέπει να συμπληρωθούν."
 
 msgid "Little Wanderers"
 msgstr "Μικροί ταξιδιώτες"
@@ -2061,8 +2058,8 @@ msgstr "OK/ΠΑΝΩ: Βολή (κρατήστε πατημένο για συνε
 msgid "OK held down: burner, rise"
 msgstr "OK πατημένο: Καυστήρας, άνοδος"
 
-msgid "OK on a dot: start a line,"
-msgstr "OK σε κουκκίδα: Έναρξη γραμμής,"
+msgid "OK on a dot: start a line, arrows draw it, OK stops drawing"
+msgstr "OK σε κουκκίδα: Έναρξη γραμμής, βέλη για σχεδίαση, OK για τερματισμό"
 
 msgid "OK on a line: go on from there"
 msgstr "OK σε μια γραμμή: Συνέχιση από εκεί"
@@ -2561,8 +2558,8 @@ msgstr "Τοποθέτηση της στοίβας/έναρξη"
 msgid "Put the stacks on empty places. Stacks side by side with the same colour on top slide together, and ten tiles of one colour on top are cleared. Clear enough tiles before the board is full."
 msgstr "Τοποθετήστε τις στοίβες σε κενές θέσεις. Οι γειτονικές στοίβες με το ίδιο χρώμα στην κορυφή ενώνονται και μετακινούνται μαζί, ενώ δέκα πλακίδια του ίδιου χρώματος στην κορυφή εξαφανίζονται. Εξαφανίστε αρκετά πλακίδια πριν γεμίσει ο πίνακας."
 
-msgid "Put the tiles in order: 1 at the top left,"
-msgstr "Τοποθετήστε τα πλακίδια στη σωστή σειρά: το 1 πάνω αριστερά,"
+msgid "Put the tiles in order: 1 at the top left, the empty square at the bottom right."
+msgstr "Τοποθετήστε τα πλακίδια στη σωστή σειρά: το 1 πάνω αριστερά, το κενό τετράγωνο κάτω δεξιά."
 
 msgid "Puzzle"
 msgstr "Γρίφοι"
@@ -2797,8 +2794,8 @@ msgstr "Βλήμα: %s"
 msgid "Ships afloat: %d"
 msgstr "Πλοία που επιπλέουν: %d"
 
-msgid "Ships may not touch each other,"
-msgstr "Τα πλοία δεν πρέπει να ακουμπούν μεταξύ τους,"
+msgid "Ships may not touch each other, not even at the corners."
+msgstr "Τα πλοία δεν πρέπει να ακουμπούν μεταξύ τους, ούτε καν στις γωνίες."
 
 #, python-format
 msgid "Ships to place: %s"
@@ -3014,8 +3011,8 @@ msgstr "Αφαίρεση γραμμής"
 msgid "Take away groups of equal stones. The bigger the group, the more points: 2 stones bring 2, 10 stones 90. An empty board brings 1000 more."
 msgstr "Αφαιρέστε ομάδες από πέτρες ίδιου χρώματος. Όσο μεγαλύτερη είναι η ομάδα, τόσο περισσότεροι οι πόντοι: 2 πέτρες δίνουν 2 πόντους, 10 πέτρες 90. Αν αδειάσει ο πίνακας, κερδίζετε 1000 επιπλέον πόντους."
 
-msgid "Take away pairs of free tiles."
-msgstr "Αφαιρέστε τα ελεύθερα ζευγάρια πλακιδίων."
+msgid "Take away pairs of free tiles. A tile is free when nothing lies on it and its left or right side is open. Any two flowers match, and any two seasons."
+msgstr "Αφαιρέστε τα ελεύθερα ζευγάρια πλακιδίων. Ένα πλακίδιο είναι ελεύθερο όταν δεν υπάρχει άλλο πάνω του και η αριστερή ή η δεξιά πλευρά του είναι ελεύθερη. Οποιαδήποτε δύο λουλούδια ταιριάζουν, όπως και οποιεσδήποτε δύο εποχές."
 
 msgid "Take back a move"
 msgstr "Μια κίνηση πίσω"
@@ -3142,8 +3139,8 @@ msgstr "Τα πλακίδια που απομένουν δεν μπορούν ν
 msgid "The time is over"
 msgstr "Ο χρόνος τελείωσε"
 
-msgid "The water round a sunk ship"
-msgstr "Η περιοχή γύρω από ένα βυθισμένο πλοίο"
+msgid "The water round a sunk ship is marked for you."
+msgstr "Η περιοχή γύρω από ένα βυθισμένο πλοίο σημειώνεται για εσάς."
 
 msgid "The word must touch the others"
 msgstr "Η λέξη πρέπει να αγγίζει τις άλλες"
@@ -3645,17 +3642,8 @@ msgstr "Μηδέν"
 msgid "Zigzag"
 msgstr "Ζιγκ-ζαγκ"
 
-msgid "a hole ends at 7 strokes."
-msgstr "Η προσπάθεια σε κάθε τρύπα τελειώνει στα 7 χτυπήματα."
-
 msgid "all at home"
 msgstr "Όλα στη βάση"
-
-msgid "and any two seasons."
-msgstr "Οποιαδήποτε δύο λουλούδια ταιριάζουν, όπως και οποιεσδήποτε δύο εποχές."
-
-msgid "arrows draw it, OK stops drawing"
-msgstr "βέλη για σχεδίαση, OK για τερματισμό"
 
 msgid "balloon picture"
 msgstr "εικόνα αερόστατου"
@@ -3678,9 +3666,6 @@ msgstr "Αλλαγή πλακιδίων/πάσο"
 
 msgid "choose a race"
 msgstr "Επιλογή αγώνα"
-
-msgid "clear of everything in the way."
-msgstr "όλα τα εμπόδια στο δρόμο σας."
 
 msgid "colours can repeat"
 msgstr "Τα χρώματα επαναλαμβάνονται"
@@ -3721,9 +3706,6 @@ msgstr "Με ακολουθία"
 msgid "game speed"
 msgstr "Ταχύτητα παιχνιδιού"
 
-msgid "goal on the right. The first to"
-msgstr "υπολογιστή στα δεξιά. Κερδίζει όποιος"
-
 msgid "green"
 msgstr "Πράσινο"
 
@@ -3750,12 +3732,6 @@ msgstr "Χτύπημα!"
 
 msgid "hold automatically on / off"
 msgstr "Αυτόματο κράτημα ενεργό/ανενεργό"
-
-msgid "is marked for you."
-msgstr "σημειώνεται για εσάς."
-
-msgid "is open. Any two flowers match,"
-msgstr "η δεξιά πλευρά του είναι ελεύθερη."
 
 msgid "lake picture"
 msgstr "εικόνα λίμνης"
@@ -3811,9 +3787,6 @@ msgstr "Κανονικό"
 msgid "normal or big shell"
 msgstr "Κανονικό ή μεγάλο βλήμα"
 
-msgid "not even at the corners."
-msgstr "ούτε καν στις γωνίες."
-
 msgid "number of colours (new game)"
 msgstr "Αριθμός χρωμάτων (νέο παιχνίδι)"
 
@@ -3825,9 +3798,6 @@ msgstr "Ανενεργό"
 
 msgid "on"
 msgstr "Ενεργό"
-
-msgid "on it and its left or right side"
-msgstr "υπάρχει άλλο πάνω του και η αριστερή ή"
 
 msgid "one man out"
 msgstr "Ένα πούλι έξω"
@@ -3872,9 +3842,6 @@ msgstr "Κόκκινα"
 msgid "red or blue (new game)"
 msgstr "Κόκκινα ή μπλε (νέο παιχνίδι)"
 
-msgid "red paddle, also on a slant"
-msgstr "σας κόκκινη ρακέτα, επίσης διαγώνια"
-
 msgid "right"
 msgstr "δεξιά"
 
@@ -3889,9 +3856,6 @@ msgstr "schneider"
 
 msgid "schwarz"
 msgstr "schwarz"
-
-msgid "seven goals wins."
-msgstr "φτάσει πρώτος στα επτά γκολ."
 
 msgid "size of the chip"
 msgstr "Αξία μάρκας"
@@ -3910,9 +3874,6 @@ msgstr "Περιστροφή του τροχού"
 
 msgid "split a pair"
 msgstr "Διαχωρισμός ζεύγους"
-
-msgid "square must be filled."
-msgstr "όλα τα τετράγωνα πρέπει να συμπληρωθούν."
 
 msgid "stand"
 msgstr "Παραμονή"
@@ -3943,9 +3904,6 @@ msgstr "Επιστροφή μαρκών"
 
 msgid "take the tiles back"
 msgstr "Επιστροφή πλακιδίων"
-
-msgid "the empty square at the bottom right."
-msgstr "το κενό τετράγωνο κάτω δεξιά."
 
 msgid "the last trick"
 msgstr "Η τελευταία μπάζα"
