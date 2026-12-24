@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.9.0001
+## 0.9.001
+
+Changes since 0.9.000, again mostly by Masta2002: thank you!
 
 14 new games (58 now), all with their own rules code and graphics, saved games and texts in every language:
 
@@ -28,6 +30,15 @@ Translations:
 - Italian, Portuguese, Spanish and Finnish speak to the player in the informal way everywhere, as German and Swedish do
 - Descriptions that were cut into single lines are whole sentences now (Mahjong, Air Hockey, Balloon Flight, Connect Dots, Minigolf, Sea Battle, Sliding Puzzle)
 - The score list of the dominoes has room for four players
+- Quiz: the questions in Finnish
+- Finnish texts of the new games looked over
+
+For developers:
+
+- `tools/test_oe_build.py` builds the plugin the way the OE-Alliance recipe does and compares it with the `.ipk`;
+  the workflow "OE build" runs it for every push and pull request, because the images are built from `main`
+- The workflow "Pre-release" (by hand, on a branch other than `main`) makes a pre-release `v<version>-pre<n>` for
+  testing; its tag never becomes part of `main`, and the release of the version removes it
 
 ## 0.9.000
 
