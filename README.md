@@ -62,6 +62,12 @@ Pillow and fontTools); only the landscapes of Little Wanderers are PNG files. To
 A new version in `src/E2games/__init__.py` makes a release when it reaches `main`: tests, tag, `.ipk` and the notes
 with this version's part of `CHANGELOG.md` and the commits since the last release. The recipe for image builders (`bitbake/`) takes the version of the package from that tag.
 
+The OE-Alliance images are built from `main`, so only tested changes go there. A new version is first tested as a
+pre-release: the workflow "Pre-release", run by hand on its branch, makes `v<version>-pre<n>` with the `.ipk`; its tag
+never becomes part of `main`. `tools/test_oe_build.py` (workflow "OE build", for every push and pull request) builds the
+plugin the way the recipe does. The recipe in `bitbake/` is the same as the one in oe-alliance-core: a change of it
+goes there at the same time.
+
 ---
 
 <div align="center">

@@ -60,7 +60,7 @@ def news(number):
 
 def commits(repo, tag):
 	"""(title, list) of the commits since the last release."""
-	last = git("describe", "--tags", "--abbrev=0", "--match", "v*", "--exclude", tag)
+	last = git("describe", "--tags", "--abbrev=0", "--match", "v*", "--exclude", tag, "--exclude", "v*-pre*")
 	lines = [line for line in git("log", "--no-merges", "--format=%s%x09%h", last + "..HEAD" if last else "HEAD").splitlines()
 		if not SKIP.match(line.split("\t")[0])]
 	out = ["- %s (%s)" % tuple(line.rsplit("\t", 1)) for line in lines[:MAX_COMMITS]]
@@ -72,12 +72,14 @@ def commits(repo, tag):
 
 
 def main():
-	repo, path = sys.argv[1:]
+	repo, path = sys.argv[1:3]
 	number, ipk = version(), os.path.basename(path)
-	tag = "v" + number
+	tag = sys.argv[3] if len(sys.argv) > 3 else "v" + number            # a pre-release: v<version>-pre<n>
 	title, done = commits(repo, tag)
 	text = TEXT.format(repo=repo, tag=tag, ipk=ipk, size=os.path.getsize(path) / 1e6, news=news(number), title=title, commits=done,
 		url="https://github.com/%s/releases/download/%s/%s" % (repo, tag, ipk))
+	if tag != "v" + number:
+		text = ("**Pre-release for testing.** The version for everyone comes as %s when it is tested.\n\n" % ("v" + number)) + text
 	sys.stdout.buffer.write(text.encode("utf-8"))
 
 
