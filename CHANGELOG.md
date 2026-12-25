@@ -27,6 +27,9 @@ New in the other games:
 Translations:
 
 - Greek: new translation by giorbak, also of the new games and the quiz questions
+- Italian: all texts looked over by Lululla
+- Greek, Italian, Portuguese and Spanish: texts that were too long for their place made shorter; Skat bids in Greek are "δήλωση"
+- Skat and Schafkopf: a choice that needs two lines gets them (for example "Call: Bells" in some languages)
 - Italian, Portuguese, Spanish and Finnish speak to the player in the informal way everywhere, as German and Swedish do
 - Descriptions that were cut into single lines are whole sentences now (Mahjong, Air Hockey, Balloon Flight, Connect Dots, Minigolf, Sea Battle, Sliding Puzzle)
 - The score list of the dominoes has room for four players

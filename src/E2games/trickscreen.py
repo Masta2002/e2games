@@ -33,7 +33,7 @@ class TrickScreen(PanelScreen):
 		self.label("event", 30, 408, 860, 32, 22, theme.SOFT, "center")
 		for i in range(CHOICES):
 			self.box("choiceBack%d" % i, 0, 450, 10, 44, theme.PANEL, 20)
-			self.label("choice%d" % i, 0, 450, 10, 44, 21, theme.TEXT, "center", z=21, bg=theme.PANEL)
+			self.label("choice%d" % i, 0, 450, 10, 44, 18, theme.TEXT, "center", z=21, bg=theme.PANEL)  # two lines fit
 		self.label("ask", 30, 408, 860, 36, 24, theme.GOLD, "center")
 		for i in range(self.ROOM):
 			self.pix("h%d" % i, 0, HAND_Y, CW, CH, 24 + i)

@@ -511,7 +511,7 @@ msgid "Arrows: move the cursor"
 msgstr "Flechas: mover el cursor"
 
 msgid "Arrows: move the pointer, OK: give the job, 1-8 or CH+ / CH-: choose the job"
-msgstr "Flechas: mover el puntero, OK: dar el trabajo, 1-8 o CH+ / CH-: elegir el trabajo"
+msgstr "Flechas: puntero, OK: dar trabajo, 1-8 o CH+ / CH-: elegir trabajo"
 
 msgid "Arrows: move the ship / the aim"
 msgstr "Flechas: mover el barco / la mira"
@@ -2452,10 +2452,10 @@ msgid "Press OK"
 msgstr "Pulsa OK"
 
 msgid "Press OK for a new game"
-msgstr "Pulsa OK para una partida nueva"
+msgstr "OK: partida nueva"
 
 msgid "Press OK for a new match"
-msgstr "Pulsa OK para una partida nueva"
+msgstr "OK: partida nueva"
 
 msgid "Press OK for a new word"
 msgstr "Pulsa OK para otra palabra"

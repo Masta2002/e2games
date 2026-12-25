@@ -837,7 +837,7 @@ msgid "Cards at the start"
 msgstr "Cartas no início"
 
 msgid "Cards go on one that is one higher. Only cards of one suit in a row move together. A whole suit from king to ace is taken away. No new cards while a column is empty."
-msgstr "As cartas vão sobre a imediatamente superior. Só sequências de um naipe se movem juntas. Um naipe inteiro do rei ao ás desaparece. Com uma coluna vazia não há cartas novas."
+msgstr "Cada carta vai sobre a de valor acima. Só sequências de um naipe se movem juntas. Um naipe inteiro do rei ao ás desaparece. Com uma coluna vazia não há cartas novas."
 
 msgid "Cave"
 msgstr "Gruta"
@@ -1283,7 +1283,7 @@ msgid "Found!"
 msgstr "Encontrada!"
 
 msgid "Four in a Row"
-msgstr "Quatro em linha"
+msgstr "4 em linha"
 
 msgid "Four of a kind"
 msgstr "Póquer"
@@ -1356,7 +1356,7 @@ msgid "GREEN: opponent (computer level / two players)"
 msgstr "VERDE: adversário (nível do computador / dois jogadores)"
 
 msgid "GREEN: opponent (computer level / two players), new game"
-msgstr "VERDE: adversário (nível do computador / dois jogadores), jogo novo"
+msgstr "VERDE: adversário (computador / dois jogadores), jogo novo"
 
 msgid "GREEN: place the whole fleet at random"
 msgstr "VERDE: colocar toda a frota ao acaso"
@@ -1680,7 +1680,7 @@ msgid "Language: %s"
 msgstr "Língua: %s"
 
 msgid "Large straight (5)"
-msgstr "Sequência grande (5)"
+msgstr "Seq. grande (5)"
 
 msgid "Last Card"
 msgstr "Última carta"
@@ -2561,7 +2561,7 @@ msgid "Put the tiles in order: 1 at the top left, the empty square at the bottom
 msgstr "Ordena as peças: o 1 em cima à esquerda, a casa vazia em baixo à direita."
 
 msgid "Puzzle"
-msgstr "Quebra-cabeças"
+msgstr "Enigmas"
 
 msgid "Pyramid"
 msgstr "Pirâmide"
@@ -2846,7 +2846,7 @@ msgid "Slow"
 msgstr "Lento"
 
 msgid "Small straight (4)"
-msgstr "Sequência pequena (4)"
+msgstr "Seq. pequena (4)"
 
 msgid "Snake"
 msgstr "Cobra"
@@ -3044,7 +3044,7 @@ msgid "The board is full."
 msgstr "O tabuleiro está cheio."
 
 msgid "The car drives by itself. Overtake the other cars: the first three go on to the next race. Cans bring a turbo; oil and grass cost speed."
-msgstr "O carro anda sozinho. Ultrapassa os outros: os três primeiros passam à corrida seguinte. Os bidões dão um turbo; óleo e relva fazem perder velocidade."
+msgstr "O carro anda sozinho. Ultrapassa os outros: os três primeiros passam à corrida seguinte. Os bidões dão turbo; óleo e relva abrandam."
 
 msgid "The castle"
 msgstr "O castelo"
@@ -3718,7 +3718,7 @@ msgid "help: another question"
 msgstr "ajuda: outra pergunta"
 
 msgid "help: two answers less"
-msgstr "ajuda: menos duas respostas"
+msgstr "ajuda: menos 2 respostas"
 
 msgid "high: 8 to king"
 msgstr "alta: 8 a rei"

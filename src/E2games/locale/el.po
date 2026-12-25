@@ -93,7 +93,7 @@ msgstr "%d x %d, παζλ %d"
 
 #, python-format
 msgid "%s bids %d - do you hold it?"
-msgstr "%s ποντάρει %d - το κρατάτε;"
+msgstr "%s δηλώνει %d - το κρατάτε;"
 
 #, python-format
 msgid "%s cannot move"
@@ -305,7 +305,7 @@ msgid "100 coins: an extra balloon."
 msgstr "100 νομίσματα: ένα επιπλέον αερόστατο."
 
 msgid "18 holes. Water costs a stroke; a hole ends at 7 strokes."
-msgstr "18 τρύπες. Το νερό προσθέτει μία ποινή χτυπήματος. Η προσπάθεια σε κάθε τρύπα τελειώνει στα 7 χτυπήματα."
+msgstr "18 τρύπες. Το νερό κοστίζει ένα χτύπημα· κάθε τρύπα τελειώνει στα 7 χτυπήματα."
 
 msgid "2/4 Direction: LEFT / RIGHT, then OK"
 msgstr "2/4 Κατεύθυνση: ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ και μετά OK"
@@ -677,7 +677,7 @@ msgstr "Ποντάρισμα: %d"
 
 #, python-format
 msgid "Bid: %d"
-msgstr "Ποντάρισμα: %d"
+msgstr "Δήλωση: %d"
 
 #, python-format
 msgid "Biggest win: %d"
@@ -779,7 +779,7 @@ msgid "Box Pusher"
 msgstr "Σπρώξιμο κουτιών"
 
 msgid "Break all bricks. Grey ones need two hits, dark ones stay. Catch what falls down: E a wider bat, S a slower ball, 3 more balls, + a life. The edge of the bat sends the ball aside."
-msgstr "Σπάστε όλα τα τούβλα. Τα γκρίζα χρειάζονται δύο χτυπήματα, τα σκούρα παραμένουν. Πιάστε ό,τι πέφτει: E μεγαλύτερη ρακέτα, S πιο αργή μπάλα, 3 περισσότερες μπάλες, + μία ζωή. Η άκρη της ρακέτας στέλνει την μπάλα προς το πλάι."
+msgstr "Σπάστε όλα τα τούβλα. Τα γκρίζα θέλουν δύο χτυπήματα, τα σκούρα μένουν. Πιάστε ό,τι πέφτει: E φαρδύτερη ρακέτα, S πιο αργή μπάλα, 3 τρεις μπάλες ακόμη, + μία ζωή. Η άκρη της ρακέτας στέλνει την μπάλα στο πλάι."
 
 msgid "Break!"
 msgstr "Σπάσιμο!"
@@ -795,7 +795,7 @@ msgid "Bring %d of %d home"
 msgstr "Φέρτε %d από τους %d στο σπίτι"
 
 msgid "Bring all ten pegs into the opposite point of the star. A peg goes one step, or jumps over other pegs, as often as it can in one turn."
-msgstr "Μεταφέρετε και τα δέκα πιόνια στο απέναντι άκρο του αστεριού. Ένα πιόνι κάνει ένα βήμα ή πηδά πάνω από άλλα πιόνια, όσες φορές μπορεί σε μία κίνηση."
+msgstr "Φέρτε και τα δέκα πιόνια στο απέναντι άκρο του αστεριού. Ένα πιόνι κάνει ένα βήμα ή πηδά πάνω από άλλα πιόνια, όσες φορές μπορεί σε μία κίνηση."
 
 msgid "Bring one man to the top with an exact throw. Any throw brings a man out, and all of it must be used, forwards or backwards. Barricades cannot be jumped; land on one and put it somewhere else. A man that is hit starts over."
 msgstr "Φέρτε ένα πούλι στην κορυφή με ακριβή ζαριά. Κάθε ζαριά βγάζει ένα πούλι και παίζεται ολόκληρη, μπρος ή πίσω. Τα οδοφράγματα δεν πηδιούνται. Αν πέσετε πάνω σε ένα, βάλτε το αλλού. Όποιο πιόνι χτυπηθεί ξεκινά πάλι."
@@ -820,7 +820,7 @@ msgstr "Καυστήρας (πατημένο)/έναρξη"
 
 #, python-format
 msgid "Call: %s"
-msgstr "Κάλεσμα: %s"
+msgstr "Κλήση: %s"
 
 msgid "Cancel selection / back to menu"
 msgstr "Ακύρωση επιλογής/επιστροφή στο μενού"
@@ -1076,7 +1076,7 @@ msgstr "Μοιρασιές"
 
 #, python-format
 msgid "Deck: %d cards"
-msgstr "Τράπουλα: %d φύλλα"
+msgstr "Τράπουλα: %d"
 
 msgid "Delete all saved games and high scores?"
 msgstr "Να διαγραφούν όλα τα αποθηκευμένα παιχνίδια και τα υψηλά σκορ;"
@@ -1113,7 +1113,7 @@ msgstr "Τα πούλια που βρίσκονται ανάμεσα στο νέ
 
 #, python-format
 msgid "Do you bid %d?"
-msgstr "Ποντάρετε %d;"
+msgstr "Δηλώνετε %d;"
 
 msgid "Domino"
 msgstr "Ντόμινο"
@@ -1159,7 +1159,7 @@ msgid "EXIT: cancel selection / back to menu"
 msgstr "EXIT: ακύρωση επιλογής/επιστροφή στο μενού"
 
 msgid "EXIT: save and back to menu"
-msgstr "EXIT: αποθήκευση και επιστροφή στο μενού"
+msgstr "EXIT: αποθήκευση και μενού"
 
 msgid "Each shot that pops nothing brings a new row closer. Do not let the bubbles cross the red line."
 msgstr "Κάθε βολή που δεν εξαφανίζει καμία φούσκα φέρνει μια νέα σειρά πιο κοντά. Μην αφήσετε τις φούσκες να περάσουν την κόκκινη γραμμή."
@@ -1243,7 +1243,7 @@ msgid "First lay down 40 points of your own"
 msgstr "Κατεβάστε πρώτα 40 δικούς σας πόντους"
 
 msgid "First place nine men each, then move them along the lines. Three in a row are a mill and take a man away. With three men left you may jump. Who has two men or no move loses."
-msgstr "Αρχικά τοποθετήστε από εννέα πούλια ο καθένας και στη συνέχεια μετακινήστε τα κατά μήκος των γραμμών. Τρία πούλια στη σειρά σχηματίζουν μια τρίλιζα και αφαιρούν ένα πούλι του αντιπάλου. Όταν απομείνουν τρία πούλια, μπορείτε να πηδάτε. Χάνει όποιος μείνει με δύο πούλια ή χωρίς διαθέσιμη κίνηση."
+msgstr "Πρώτα ο καθένας βάζει εννέα πούλια και μετά τα κινεί στις γραμμές. Τρία στη σειρά είναι τρίλιζα και αφαιρούν ένα πούλι του αντιπάλου. Με τρία πούλια πηδάτε. Χάνει όποιος μείνει με δύο πούλια ή χωρίς κίνηση."
 
 #, python-format
 msgid "First to %d goals"
@@ -1284,7 +1284,7 @@ msgid "Found!"
 msgstr "Το βρήκατε!"
 
 msgid "Four in a Row"
-msgstr "Τέσσερα στη σειρά"
+msgstr "4 στη σειρά"
 
 msgid "Four of a kind"
 msgstr "Τέσσερα ίδια"
@@ -1549,7 +1549,7 @@ msgid "Invalid move"
 msgstr "Μη έγκυρη κίνηση"
 
 msgid "It cannot go here"
-msgstr "Δεν μπορεί να τοποθετηθεί εδώ"
+msgstr "Δεν χωράει εδώ"
 
 msgid "Jacks are the highest trumps: clubs, spades, hearts, diamonds. In a suit game that suit is trump too, in grand only the jacks. The suit that is led must be followed. The single player needs 61 points, in null not one trick. A lost game counts double."
 msgstr "Οι βαλέδες είναι τα ανώτερα ατού: σπαθιά, μπαστούνια, κούπες, καρό. Στο παιχνίδι χρώματος ατού είναι και το χρώμα, στο Grand μόνο οι βαλέδες. Ακολουθείτε υποχρεωτικά. Ο μονός παίκτης χρειάζεται 61 πόντους, στο Null καμία μπάζα. Η ήττα μετρά διπλά."
@@ -1588,7 +1588,7 @@ msgid "LCD Runner"
 msgstr "Δρομέας LCD"
 
 msgid "LEFT / RIGHT (hold down): move the bat"
-msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ (πατημένα): κίνηση ρακέτας"
+msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ (πατημένα): ρακέτα"
 
 msgid "LEFT / RIGHT (hold down): steer"
 msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ (πατημένα): τιμόνι"
@@ -1609,11 +1609,11 @@ msgid "LEFT / RIGHT: choose a card or the bet"
 msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ: επιλογή φύλλου ή πονταρίσματος"
 
 msgid "LEFT / RIGHT: choose a card or the deck"
-msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ: επιλογή φύλλου ή τράπουλας"
+msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ: φύλλο ή τράπουλα"
 
 #, python-format
 msgid "LEFT / RIGHT: choose a card or the deck, OK: play / draw. Match the colour or the symbol. First to %d points wins."
-msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ: επιλογή φύλλου ή τράπουλας, OK: παίξιμο/τράβηγμα φύλλου. Ταιριάξτε το χρώμα ή το σύμβολο. Κερδίζει όποιος φτάσει πρώτος τους %d βαθμούς."
+msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ: φύλλο ή τράπουλα, OK: παίξιμο/τράβηγμα. Ταιριάξτε το χρώμα ή το σύμβολο. Κερδίζει όποιος φτάσει πρώτος τους %d βαθμούς."
 
 msgid "LEFT / RIGHT: choose a cave"
 msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ: επιλογή σπηλιάς"
@@ -1640,7 +1640,7 @@ msgid "LEFT / RIGHT: choose the level (1-%d)"
 msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ: επίπεδο 1-%d"
 
 msgid "LEFT / RIGHT: choose where it goes, OK: move"
-msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ: προορισμός, OK: μετακίνηση"
+msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ: προορισμός, OK: κίνηση"
 
 msgid "LEFT / RIGHT: choose, OK: play"
 msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ: επιλογή, OK: παίξιμο"
@@ -1658,7 +1658,7 @@ msgid "LEFT / RIGHT: start level"
 msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ: επιλογή επιπέδου"
 
 msgid "LEFT / RIGHT: turn it"
-msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ: περιστροφή δακτυλίου"
+msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ: περιστροφή"
 
 msgid "LEFT / RIGHT: turn the barrel"
 msgstr "ΑΡΙΣΤΕΡΑ/ΔΕΞΙΑ: περιστροφή κάννης"
@@ -1790,7 +1790,7 @@ msgid "Mark a mine / take the mark away"
 msgstr "Σημείωση νάρκης/αφαίρεση σημείωσης"
 
 msgid "Match the suit or the rank. 7: the next one draws two (sevens add up). 8: the next one is passed over. A jack fits on everything but a jack and chooses the suit; the last card a jack counts double."
-msgstr "Ταιριάξτε το χρώμα ή την αξία. 7: ο επόμενος τραβάει δύο (τα επτάρια αθροίζονται). 8: ο επόμενος χάνει τη σειρά του. Ο βαλές μπαίνει παντού εκτός από βαλέ και επιλέγει το χρώμα. Ως τελευταίο φύλλο μετράει διπλά."
+msgstr "Ταιριάξτε χρώμα ή αξία. 7: ο επόμενος τραβά δύο (τα επτάρια αθροίζονται). 8: ο επόμενος χάνει τη σειρά του. Ο βαλές μπαίνει παντού εκτός από βαλέ και διαλέγει χρώμα· ως τελευταίο φύλλο μετρά διπλά."
 
 msgid "Mau!"
 msgstr "Μάου!"
@@ -2083,7 +2083,7 @@ msgid "OK: choose a man, then where it goes"
 msgstr "OK: επιλογή πούλιου και μετά πού θα πάει"
 
 msgid "OK: choose a peg, then where it goes"
-msgstr "OK: επιλογή πιονιού και μετά πού θα πάει"
+msgstr "OK: πιόνι, μετά προορισμός"
 
 msgid "OK: choose two cards for the skat, then RED"
 msgstr "OK: επιλογή δύο φύλλων για το skat, μετά ΚΟΚΚΙΝΟ"
@@ -2164,7 +2164,7 @@ msgid "OK: pick up cards / place them"
 msgstr "OK: επιλογή φύλλων/τοποθέτησή τους"
 
 msgid "OK: place, choose or take a man"
-msgstr "OK: τοποθέτηση, επιλογή ή αφαίρεση πούλιου"
+msgstr "OK: τοποθέτηση, επιλογή, αφαίρεση"
 
 msgid "OK: play    EXIT: close    CH- / CH+: group"
 msgstr "OK: παιχνίδι    EXIT: κλείσιμο    CH-/CH+: ομάδα"
@@ -2179,7 +2179,7 @@ msgid "OK: play the word"
 msgstr "OK: παίξιμο της λέξης"
 
 msgid "OK: power meter, OK again: putt"
-msgstr "OK: μετρητής ισχύος, ξανά OK: χτύπημα"
+msgstr "OK: ισχύς, ξανά OK: χτύπημα"
 
 msgid "OK: put a chip down"
 msgstr "OK: τοποθέτηση μάρκας"
@@ -2358,7 +2358,7 @@ msgstr "Ποντάρετε"
 
 #, python-format
 msgid "Place your ship of %d"
-msgstr "Τοποθετήστε το πλοίο μήκους %d"
+msgstr "Βάλτε το πλοίο των %d"
 
 msgid "Play hand"
 msgstr "Χωρίς skat"
@@ -2735,7 +2735,7 @@ msgid "Run right"
 msgstr "Κίνηση δεξιά"
 
 msgid "Run to the flag at the end of each world. Jump over gaps and flying shells, wait for the flames to go out and ride the lifts. Hit blocks from below for a star or an extra life."
-msgstr "Τρέξτε προς τη σημαία στο τέλος κάθε κόσμου. Πηδήξτε πάνω από κενά και ιπτάμενα κελύφη, περιμένετε να σβήσουν οι φλόγες και χρησιμοποιήστε τους ανελκυστήρες. Χτυπήστε τα μπλοκ από κάτω για να κερδίσετε ένα αστέρι ή μια επιπλέον ζωή."
+msgstr "Τρέξτε ως τη σημαία στο τέλος κάθε κόσμου. Πηδήξτε κενά και ιπτάμενα κελύφη, περιμένετε να σβήσουν οι φλόγες και ανεβείτε στους ανελκυστήρες. Χτυπήστε μπλοκ από κάτω για ένα αστέρι ή μια ζωή."
 
 msgid "Run up"
 msgstr "Κίνηση πάνω"
@@ -2759,7 +2759,7 @@ msgid "Save and back to menu"
 msgstr "Αποθήκευση και επιστροφή στο μενού"
 
 msgid "Say Mau before or right after the last card but one, else you draw two."
-msgstr "Πείτε Μάου πριν ή αμέσως μετά το προτελευταίο φύλλο, διαφορετικά τραβάτε δύο φύλλα."
+msgstr "Πείτε Μάου πριν ή αμέσως μετά το προτελευταίο φύλλο, αλλιώς τραβάτε δύο."
 
 msgid "Say Mau yourself"
 msgstr "Λέτε εσείς το Μάου"
@@ -3091,7 +3091,7 @@ msgid "The game is blocked"
 msgstr "Το παιχνίδι έχει μπλοκάρει"
 
 msgid "The game is saved when you leave and continues next time."
-msgstr "Το παιχνίδι αποθηκεύεται όταν αποχωρείτε και συνεχίζεται την επόμενη φορά."
+msgstr "Το παιχνίδι αποθηκεύεται στην έξοδο και συνεχίζεται την επόμενη φορά."
 
 msgid "The graveyard"
 msgstr "Το νεκροταφείο"
@@ -3291,7 +3291,7 @@ msgid "Turn the ring clockwise"
 msgstr "Περιστροφή του δακτυλίου δεξιόστροφα"
 
 msgid "Turn the rings until every spoke from the middle outwards is one colour. A sign between two rings means they are linked: turning the ring the arrow comes from turns the other one too, green the same way, orange the other way."
-msgstr "Περιστρέψτε τους δακτυλίους μέχρι κάθε ακτίνα, από το κέντρο προς τα έξω, να έχει ένα μόνο χρώμα. Μια ένδειξη ανάμεσα σε δύο δακτυλίους σημαίνει ότι συνδέονται: Η περιστροφή του δακτυλίου από τον οποίο ξεκινά το βέλος περιστρέφει και τον άλλο, προς την ίδια κατεύθυνση όταν η ένδειξη είναι πράσινη και προς την αντίθετη όταν είναι πορτοκαλί."
+msgstr "Περιστρέψτε τους δακτυλίους ώσπου κάθε ακτίνα από το κέντρο προς τα έξω να έχει ένα χρώμα. Ένα σήμα ανάμεσα σε δύο δακτυλίους σημαίνει ότι συνδέονται: ο δακτύλιος από τον οποίο ξεκινά το βέλος γυρίζει και τον άλλο, προς τα ίδια όταν είναι πράσινο, αντίθετα όταν είναι πορτοκαλί."
 
 msgid "Turn the ship"
 msgstr "Περιστροφή πλοίου"
@@ -3325,7 +3325,7 @@ msgid "Twos"
 msgstr "Δυάρια"
 
 msgid "UP / DOWN (hold down): move the bat"
-msgstr "ΠΑΝΩ/ΚΑΤΩ (πατημένα): κίνηση ρακέτας"
+msgstr "ΠΑΝΩ/ΚΑΤΩ (πατημένα): ρακέτα"
 
 msgid "UP / DOWN or 1-4: choose an answer"
 msgstr "ΠΑΝΩ/ΚΑΤΩ ή 1-4: επιλογή απάντησης"
@@ -3355,7 +3355,7 @@ msgid "UP: jump (on a ladder: climb)"
 msgstr "ΠΑΝΩ: άλμα (σε σκάλα: ανέβασμα)"
 
 msgid "UP: jump up and hit the block above"
-msgstr "ΠΑΝΩ: άλμα προς τα πάνω και χτύπημα του μπλοκ από κάτω"
+msgstr "ΠΑΝΩ: άλμα και χτύπημα του μπλοκ"
 
 msgid "UP: turn clockwise"
 msgstr "ΠΑΝΩ: δεξιόστροφη περιστροφή"
@@ -3548,7 +3548,7 @@ msgid "You found the code in %d tries!"
 msgstr "Βρήκατε τον κωδικό σε %d προσπάθειες!"
 
 msgid "You have the blue bat on the left. Do not let the ball past it. The edge of the bat sends the ball aside, and every hit makes it faster."
-msgstr "Έχετε την μπλε ρακέτα αριστερά. Μην αφήσετε την μπάλα να περάσει. Η άκρη της ρακέτας στέλνει την μπάλα στο πλάι και κάθε χτύπημα την κάνει πιο γρήγορη."
+msgstr "Έχετε τη μπλε ρακέτα αριστερά. Μην αφήσετε την μπάλα να περάσει. Η άκρη της ρακέτας τη στέλνει στο πλάι και κάθε χτύπημα την επιταχύνει."
 
 #, python-format
 msgid "You lose %d chips"
@@ -3561,7 +3561,7 @@ msgid "You must capture"
 msgstr "Πρέπει να φάτε"
 
 msgid "You play white and move towards the bottom right corner; take all your checkers home and off the board first. A single checker can be hit and must start again from the bar."
-msgstr "Παίζετε τα λευκά στη κάτω δεξιά γωνία. Μεταφέρετε όλα τα πούλια σας στη περιοχή εξόδου και βγάλτε τα από το ταμπλό. Ένα μεμονωμένο πούλι μπορεί να χτυπηθεί και πρέπει να ξεκινήσει από τη μπάρα."
+msgstr "Παίζετε τα λευκά προς την κάτω δεξιά γωνία. Φέρτε όλα τα πούλια σας στην περιοχή εξόδου και βγάλτε τα από το ταμπλό. Ένα μόνο πούλι μπορεί να χτυπηθεί και ξεκινά ξανά από τη μπάρα."
 
 msgid "You play. Take the skat?"
 msgstr "Παίζετε εσείς. Παίρνετε το skat;"
@@ -3606,7 +3606,7 @@ msgstr "Το καλύτερό σας: %s"
 
 #, python-format
 msgid "Your game (bid: %d)?"
-msgstr "Η παρτίδα σας (ποντάρισμα: %d);"
+msgstr "Η παρτίδα σας (δήλωση: %d);"
 
 msgid "Your move"
 msgstr "Σειρά σας"
@@ -3649,7 +3649,7 @@ msgid "balloon picture"
 msgstr "εικόνα αερόστατου"
 
 msgid "bid too high"
-msgstr "πολύ μεγάλο ποντάρισμα"
+msgstr "πολύ υψηλή δήλωση"
 
 #, python-format
 msgid "big (%d left)"

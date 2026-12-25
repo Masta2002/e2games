@@ -831,7 +831,7 @@ msgid "Card to the foundation"
 msgstr "Kort till grundhögen"
 
 msgid "Cards & dice"
-msgstr "Kort och tärning"
+msgstr "Kort/tärning"
 
 msgid "Cards at the start"
 msgstr "Kort från början"
